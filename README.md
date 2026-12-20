@@ -4,7 +4,7 @@ A Codex plugin for reviewing software projects after many rounds of development.
 
 **A general review is read-only.** You get a prioritized plan in chat. Implementation starts only when you explicitly request it. A healthy project can come back with no recommended changes.
 
-[Install](#install) · [Choose a review](#choose-a-review) · [Contribute](CONTRIBUTING.md) · [Validate](evaluations/README.md) · [Changelog](CHANGELOG.md)
+[Install](#install) · [Choose a review](#choose-a-review) · [Contribute](CONTRIBUTING.md) · [Validate](evaluations/README.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
 
 ## Install
 
