@@ -1,6 +1,8 @@
 # Project Realignment
 
-A Codex plugin for reviewing software projects after many rounds of development. It helps you decide which requirements still matter, where complexity has accumulated, and which changes are worth making.
+**0.9.2** • Skills-only plugin for reviewing software projects
+
+After many rounds of development, Project Realignment helps you decide which requirements still matter, where complexity has accumulated, and which changes are worth making.
 
 **A general review is read-only.** It starts with a short discussion about what the project needs to support. Your answers shape the prioritized plan you get in chat. Implementation starts only when you explicitly request it. A healthy project can come back with no recommended changes.
 

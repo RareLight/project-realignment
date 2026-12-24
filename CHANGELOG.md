@@ -1,5 +1,9 @@
 # Project Realignment release history
 
+## 0.9.2
+
+- Aligned the version with Prompt Workshop for the bundled RareLight marketplace release. The skills and publisher details are unchanged from 0.4.1.
+
 ## 0.4.1
 
 - Added RareLight as the publisher and linked the project website and privacy notice in the plugin details.
