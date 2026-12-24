@@ -47,4 +47,8 @@ Use one version for the plugin. Change the [manifest](plugin/plugin.json) and ad
 
 Run the release checks in a clean checkout, install the candidate and compare the installed files. Once the content is final, record the word counts and save a reviewed evaluation report. Preserve earlier reports and distinguish the first result from any retest. Documentation-only changes outside the installed package can use the current version.
 
-After publishing, [refresh the marketplace copy](https://github.com/RareLight/plugin-marketplace#maintenance) from the released `plugin/` directory.
+## Automatic marketplace publication
+
+Increase `version` in [plugin.json](plugin/plugin.json) and update the README and changelog in the same push to `main`. Once the package checks pass, GitHub Actions publishes that commit’s `plugin/` directory and updates the marketplace link. The marketplace then creates a GitHub Release with an installable ZIP. Pull requests and unchanged versions skip automatic publication.
+
+For recovery, run the package workflow manually on `main`. It revalidates the current commit and publishes only a newer version. See [marketplace maintenance](https://github.com/RareLight/plugin-marketplace#maintenance) for release retries and deploy key rotation.
