@@ -14,7 +14,7 @@ The suite contains 20 behavioral projects, 10 activation requests and 10 intervi
 
 ## Check the package
 
-From the repository root, enter `evaluations/`. The remaining commands on this page assume that working directory. Use Python 3.9 or newer. For YAML parsing the validator uses PyYAML when available or Ruby's standard YAML library. If you need PyYAML, install it in a virtual environment using `python3 -m pip install PyYAML`.
+From the repository root, enter `evaluations/`. The remaining commands on this page assume that working directory. Use Python 3.9 or newer. For YAML parsing the validator uses PyYAML when available or Ruby's standard YAML library. If you need PyYAML, install it in a virtual environment using `python3 -m pip install -r requirements.txt`.
 
 ```sh
 cd evaluations

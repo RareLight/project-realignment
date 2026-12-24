@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rl-project-realignment",
+  "version": "0.4.0",
+  "license": "AGPL-3.0-only",
+  "repository": "https://github.com/RareLight/project-realignment",
+  "description": "Review evolving software projects with a short scope discussion. Check assumptions, trace complexity across architecture and code, and prioritize worthwhile changes.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Project Realignment",
+        "shortDescription": "Review project complexity",
+        "longDescription": "Review evolving software projects with a short scope discussion. Check assumptions, trace complexity across architecture and code, and prioritize worthwhile changes.",
+        "category": "Developer Tools",
+        "logo": "./assets/light.png",
+        "composerIcon": "./assets/light.svg",
+        "logoDark": "./assets/dark.png",
+        "composerIconDark": "./assets/dark.svg",
+        "brandColor": "#4237BD",
+        "brandColorDark": "#B4B2FF",
+        "defaultPrompt": [
+          "Review this project with me. Check scope and assumptions first, then prioritize improvements. Stay read-only.",
+          "Trace the architecture of one core workflow and show where a simpler design would help.",
+          "Verify the latest changes against the agreed remediation plan and report any regressions."
+        ]
+      }
+    }
+  }
+}

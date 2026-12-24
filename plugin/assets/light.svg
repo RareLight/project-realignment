@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>Project Realignment</title>
+  <rect width="128" height="128" rx="30" fill="#4237BD"/>
+  <path fill="#90F4EB" d="M48 48 98 27Q103 25 101 30L80 80 30 101Q25 103 27 98Z"/>
+  <path fill="#FFFFFF" d="M48 48 98 27Q103 25 101 30L80 80Z"/>
+  <circle cx="64" cy="64" r="9" fill="#4237BD"/>
+</svg>

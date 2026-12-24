@@ -15,7 +15,8 @@ Start with a concrete review that went wrong. A good issue includes a short requ
 | Path | Responsibility |
 | --- | --- |
 | [Marketplace](.agents/plugins/marketplace.json) | Registers the installable directory relative to the repository root |
-| [Plugin manifest](plugin/.codex-plugin/plugin.json) | Stable identity, version, display text and starter prompts |
+| [Plugin manifest](plugin/plugin.json) | Stable identity, version, display text and starter prompts |
+| [Artwork](plugin/assets/light.svg) | Light and dark SVGs with matching 512 × 512 PNG exports |
 | `plugin/skills/<name>/` | One skill's `SKILL.md` and `agents/openai.yaml` |
 | [Evaluations](evaluations/README.md) | Fixtures, evaluation runner, scoring guide, release checks and reports |
 | [Changelog](CHANGELOG.md) | Changes users and maintainers need to know about |
@@ -42,6 +43,6 @@ Codex copies only `plugin/`. Keep runtime links inside it. Edit the source files
 
 ## Prepare a release
 
-Use one version for the plugin. Change the [manifest](plugin/.codex-plugin/plugin.json) and add the matching heading at the top of the [changelog](CHANGELOG.md). Use a patch increment for compatible fixes, a minor increment for new capabilities and a major increment for incompatible workflows. When changing a published prompt, bump the version before running release validation so the previous count record stays intact.
+Use one version for the plugin. Change the [manifest](plugin/plugin.json) and add the matching heading at the top of the [changelog](CHANGELOG.md). Use a patch increment for compatible fixes, a minor increment for new capabilities and a major increment for incompatible workflows. When changing a published prompt, bump the version before running release validation so the previous count record stays intact.
 
 Run the release checks in a clean checkout, install the candidate and compare the installed files. Once the content is final, record the word counts and save a reviewed evaluation report. Preserve earlier reports and distinguish the first result from any retest. Documentation-only changes outside the installed package can use the current version.

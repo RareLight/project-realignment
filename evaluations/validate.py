@@ -37,16 +37,17 @@ def yaml_data(text):
 
 
 def release():
-    manifest = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
+    manifest = json.loads((ROOT / "plugin.json").read_text())
     version = manifest["version"]
     require(re.fullmatch(r"(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2}", version),
             "Expected a stable MAJOR.MINOR.PATCH release")
     versions = re.findall(r"^## (\S+)", (ROOT.parent / "CHANGELOG.md").read_text(), re.M)
     require(versions and versions[0] == version and len(versions) == len(set(versions)),
             "Changelog must start with the manifest version and have unique entries")
-    require(manifest["name"] == suite.COORDINATOR and manifest["skills"] == "./skills/",
-            "Unexpected plugin identity or skills path")
-    ui = manifest["interface"]
+    require(manifest["name"] == suite.COORDINATOR and
+            manifest["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+            "Unexpected plugin identity or schema")
+    ui = manifest["extensions"]["com.openai"]["interface"]
     require(ui["displayName"] == "Project Realignment" and ui["category"] == "Developer Tools"
             and 0 < len(ui["shortDescription"].strip()) <= 30
             and manifest["description"].strip() and ui["longDescription"] == manifest["description"],

@@ -3,6 +3,7 @@
 import io
 import json
 import os
+import re
 import shutil
 import tempfile
 import unittest
@@ -26,6 +27,24 @@ class ReleaseTests(unittest.TestCase):
         change = patch.object(validate, "ROOT", self.root)
         change.start()
         self.addCleanup(change.stop)
+
+    def test_plugin_icons_share_one_layout(self):
+        manifest = json.loads((self.root / "plugin.json").read_text())
+        ui = manifest["extensions"]["com.openai"]["interface"]
+        drawings = []
+        for theme, suffix in (("light", ""), ("dark", "Dark")):
+            self.assertEqual(ui["composerIcon" + suffix], f"./assets/{theme}.svg")
+            self.assertEqual(ui["logo" + suffix], f"./assets/{theme}.png")
+            svg = (self.root / ui["composerIcon" + suffix]).read_text()
+            self.assertIn(ui["brandColor" + suffix], svg)
+            self.assertNotIn("<image", svg)
+            drawings.append(svg)
+            png = (self.root / ui["logo" + suffix]).read_bytes()
+            self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"))
+            self.assertEqual(png[16:24], (512).to_bytes(4, "big") * 2)
+        self.assertNotEqual(*drawings)
+        light, dark = (re.sub(r"#[0-9A-Fa-f]{6}\b", "#", svg) for svg in drawings)
+        self.assertEqual(light, dark)
 
     def test_reject_version_mismatch(self):
         (self.home / "CHANGELOG.md").write_text("## 0.0.0\n")

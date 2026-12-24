@@ -106,7 +106,7 @@ def prepare(case):
 
 def report():
     """Emit a reusable Markdown report without overwriting previous runs."""
-    manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text())
+    manifest = json.loads((PLUGIN / "plugin.json").read_text())
     inputs = hashlib.sha256(json.dumps([REQUESTS, ACTIVATION, INTERVIEWS], sort_keys=True).encode())
     for path, content in sorted(snapshot(CASES).items()):
         inputs.update(str(path).encode() + b"\0" + hashlib.sha256(content).digest())
