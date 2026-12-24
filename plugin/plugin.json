@@ -1,16 +1,24 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rl-project-realignment",
-  "version": "0.4.0",
-  "license": "AGPL-3.0-only",
-  "repository": "https://github.com/RareLight/project-realignment",
+  "version": "0.4.1",
   "description": "Review evolving software projects with a short scope discussion. Check assumptions, trace complexity across architecture and code, and prioritize worthwhile changes.",
+  "author": {
+    "name": "RareLight",
+    "url": "https://github.com/RareLight"
+  },
+  "homepage": "https://github.com/RareLight/project-realignment",
+  "repository": "https://github.com/RareLight/project-realignment",
+  "license": "AGPL-3.0-only",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Project Realignment",
         "shortDescription": "Review project complexity",
         "longDescription": "Review evolving software projects with a short scope discussion. Check assumptions, trace complexity across architecture and code, and prioritize worthwhile changes.",
+        "developerName": "RareLight",
+        "websiteURL": "https://github.com/RareLight/project-realignment",
+        "privacyPolicyURL": "https://github.com/RareLight/project-realignment/blob/main/PRIVACY.md",
         "category": "Developer Tools",
         "logo": "./assets/light.png",
         "composerIcon": "./assets/light.svg",

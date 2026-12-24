@@ -8,7 +8,7 @@ A Codex plugin for reviewing software projects after many rounds of development.
 
 ## Install
 
-The [RareLight marketplace](https://github.com/RareLight/plugin-marketplace) installs `plugin/` directly from `main` using the [plugin manifest](plugin/plugin.json). To use a local checkout, follow the steps below.
+The [RareLight marketplace](https://github.com/RareLight/plugin-marketplace) bundles a verified copy of [this package](plugin/plugin.json) so you can preview it before installing. To use a local checkout, follow the steps below.
 
 You need Git and a Codex CLI with `codex plugin` support. The plugin uses Markdown instructions and requires no additional server, API key, or Python environment.
 

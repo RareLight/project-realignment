@@ -1,5 +1,9 @@
 # Project Realignment release history
 
+## 0.4.1
+
+- Added RareLight as the publisher and linked the project website and privacy notice in the plugin details.
+
 ## 0.4.0
 
 - Moved to a portable plugin manifest and added matching light and dark compass icons.

@@ -22,5 +22,11 @@
     "rl-code-review": 500,
     "rl-invariant-scope-review": 479,
     "rl-project-realignment": 628
+  },
+  "0.4.1": {
+    "rl-architecture-review": 458,
+    "rl-code-review": 500,
+    "rl-invariant-scope-review": 479,
+    "rl-project-realignment": 628
   }
 }

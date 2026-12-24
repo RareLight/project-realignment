@@ -28,6 +28,16 @@ class ReleaseTests(unittest.TestCase):
         change.start()
         self.addCleanup(change.stop)
 
+    def test_publisher_details(self):
+        manifest = json.loads((self.root / "plugin.json").read_text())
+        ui = manifest["extensions"]["com.openai"]["interface"]
+        project = "https://github.com/RareLight/project-realignment"
+        self.assertEqual(manifest["author"]["name"], "RareLight")
+        self.assertEqual(ui["developerName"], manifest["author"]["name"])
+        self.assertEqual(ui["websiteURL"], project)
+        self.assertEqual(ui["privacyPolicyURL"], project + "/blob/main/PRIVACY.md")
+        self.assertTrue((Path(__file__).resolve().parents[1] / "PRIVACY.md").is_file())
+
     def test_plugin_icons_share_one_layout(self):
         manifest = json.loads((self.root / "plugin.json").read_text())
         ui = manifest["extensions"]["com.openai"]["interface"]
