@@ -28,6 +28,7 @@ Codex copies only `plugin/`. Keep runtime links inside it. Edit the source files
 - Put activation criteria in the skill description. Separate adjacent use cases with a specific example when they overlap. Keep `name`, folder names and existing invocation identifiers stable.
 - Keep stage selection, authorization, handoffs and the final report in the coordinator. Put specialist reasoning in the skill that owns it. Each specialist must still work independently.
 - Favor a short revision to an existing instruction over a new section. Explain meaningful prompt growth in the pull request. Word counts help spot drift and carry no hard budget.
+- Keep interview questions concrete and easy to answer. Put one decision in each item and show the tradeoff briefly. Test both the opening and what happens after a correction. Keep question counts flexible.
 - Use plain Markdown, descriptive relative links, UTF-8 and LF line endings. Keep YAML metadata and user-facing names consistent. Use runnable examples with synthetic data.
 - Keep evaluation tooling compatible with Python 3.9+. Use four-space indentation, descriptive names and standard-library facilities where practical. Keep checks local and isolate writable tests in temporary copies.
 

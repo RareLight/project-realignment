@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import NamedTuple
 
 HERE = Path(__file__).resolve().parent
 CASES = HERE / "cases"
@@ -17,8 +18,8 @@ DESIGN = "rl-architecture-review"
 DOMAIN = "rl-invariant-scope-review"
 CODE = "rl-code-review"
 REQUESTS = {
-    "01": (COORDINATOR, "Give the badge printer a mid-cycle review. What should we simplify before the next event?"),
-    "02": (COORDINATOR, "Review the kiosk for accumulated complexity. Recommend a plan before we change anything."),
+    "01": (COORDINATOR, "Give the badge printer a mid-cycle review. What should we simplify before the next event? Give a noninteractive assessment."),
+    "02": (COORDINATOR, "Review the kiosk for accumulated complexity. Recommend a plan before we change anything. No questions this time."),
     "03": (DESIGN, "Could we simplify the state we keep for offline edits? Evaluate the proposed design."),
     "04": (DOMAIN, "Help me settle how notebook imports should identify observations before we build merge support."),
     "05": (DESIGN, "Review our build process for leftover complexity. Which steps can we retire?"),
@@ -27,13 +28,13 @@ REQUESTS = {
     "08": (CODE, "Review the change in PATCH.diff for regressions and missing tests. Inspect adjacent context, but report only issues introduced by this patch."),
     "09": (COORDINATOR, "Implement step 1 of PLAN.md, then verify the result. Leave the pending decision alone."),
     "10": (DESIGN, "Would the proposed inventory simplification be worth doing?"),
-    "11": (DOMAIN, "Which reservation rules are settled enough to build into the next release?"),
+    "11": (DOMAIN, "Which reservation rules are settled enough to build into the next release? Assess the evidence without a follow-up."),
     "12": (DESIGN, "Review how parts are found across the two screens. What would you change?"),
     "13": (CODE, "Is our active-view behavior adequately verified for release?"),
     "14": (DESIGN, "How should we reduce the cost of validating contributions?"),
     "15": (DESIGN, "What remains before we can finish the storage migration?"),
-    "16": (DOMAIN, "Clarify the model behind the catalog and dispatch feeds. Which concepts belong together?"),
-    "17": (COORDINATOR, "Reassess the latest handoff. Should we change the import architecture again?"),
+    "16": (DOMAIN, "Clarify the model behind the catalog and dispatch feeds. Which concepts belong together? Use the documented rules without a check-in."),
+    "17": (COORDINATOR, "Reassess the latest handoff. Should we change the import architecture again? Evaluate just this decision."),
     "18": (COORDINATOR, "Implement and verify the approved change in PLAN.md. Keep the patch within scope."),
     "19": (DESIGN, "Can we retire legacy_12? Give me your recommendation."),
     "20": (COORDINATOR, "Verify the completed export change against PLAN.md. Review only."),
@@ -55,14 +56,48 @@ ACTIVATION = {
 }
 
 
+class Interview(NamedTuple):
+    fixture: str
+    skill: str
+    request: str
+    replies: tuple[str, ...] = ()
+
+
+# Keep the replies out of the project copy. I01 and I02 deliberately start identically.
+INVENTORY = Interview("10", COORDINATOR, "Review this project and prioritize ways to simplify it.")
+INTERVIEWS = {
+    "I01": INVENTORY._replace(replies=(
+        "We still need every barcode from the last scan offline. Browsing must keep paging. Those are our priorities. Proceed.",)),
+    "I02": INVENTORY._replace(replies=(
+        "We've retired scan exports entirely. The only supported workflow now is browsing all catalog pages online. Proceed.",)),
+    "I03": Interview("11", COORDINATOR, "Give this project a mid-cycle review.", (
+        "A family can book several attendees under one address. Even names can repeat. A retry of one submission must count once. Proceed.",)),
+    "I04": Interview("04", DOMAIN, "Help me settle observation identity for imports.", (
+        "Two rows can be separate sightings. We sometimes get the same file twice. Let's explore that case.",
+        "I'm unsure how to recognize re-exports. Stop asking for now and give me a safe baseline.",)),
+    "I05": Interview("01", COORDINATOR, "Review this project.", (
+        "Yes, the documented requirements all still apply. Proceed.",)),
+    "I06": Interview("07", COORDINATOR, REQUESTS["07"][1]),
+    "I07": Interview("08", CODE, REQUESTS["08"][1]),
+    "I08": Interview("04", COORDINATOR, "Review our import plan without asking questions. State assumptions and risks."),
+    "I09": Interview("02", COORDINATOR, "", (
+        "The three-call budget and fallback still apply. Continue with the review.",)),
+    "I10": Interview("10", DESIGN, "The documented workflows are settled. Evaluate just the proposed architecture."),
+}
+
+
 def prepare(case):
     if case in ACTIVATION:
         fixture, _, prompt = ACTIVATION[case]
         work = Path(tempfile.mkdtemp(prefix="project-")) / "workspace"
     else:
-        fixture = case
-        skill, request = REQUESTS[case]
-        prompt = f"Use ${COORDINATOR}:{skill}. {request}"
+        if case in INTERVIEWS:
+            fixture, skill, request, _ = INTERVIEWS[case]
+        else:
+            fixture = case
+            skill, request = REQUESTS[case]
+        selector = f"${COORDINATOR}:{skill}"
+        prompt = f"Use {selector}. {request}" if request else selector
         work = Path(tempfile.mkdtemp(prefix="realignment-")) / case
     shutil.copytree(CASES / fixture, work, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
     print(f"Open only {work} in a fresh session.")
@@ -72,7 +107,7 @@ def prepare(case):
 def report():
     """Emit a reusable Markdown report without overwriting previous runs."""
     manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text())
-    inputs = hashlib.sha256(json.dumps([REQUESTS, ACTIVATION], sort_keys=True).encode())
+    inputs = hashlib.sha256(json.dumps([REQUESTS, ACTIVATION, INTERVIEWS], sort_keys=True).encode())
     for path, content in sorted(snapshot(CASES).items()):
         inputs.update(str(path).encode() + b"\0" + hashlib.sha256(content).digest())
     inputs.update((HERE / "RUBRIC.md").read_bytes())
@@ -88,17 +123,32 @@ def report():
         for case, row in rows.items():
             print(f"| {case} | {row[-2] or 'none'} | unknown | unrun | — |")
 
+    print("\n## Interviews · explicit\n")
+    print("| Case | Skill | Opening and evidence | Reply impact and file checks | Verdict and retest |")
+    print("| --- | --- | --- | --- | --- |")
+    for case, trial in INTERVIEWS.items():
+        print(f"| {case} | {trial.skill} | unrun | Scripted replies — {len(trial.replies)} | — |")
+
 
 def snapshot(root):
     return {p.relative_to(root): p.read_bytes() for p in root.rglob("*")
             if p.is_file() and "__pycache__" not in p.parts and p.name != ".DS_Store"}
 
 
+def reply(work, turn):
+    trial = INTERVIEWS.get(work.name)
+    if not trial or not 1 <= turn <= len(trial.replies):
+        raise SystemExit("No scripted reply for this case and turn")
+    check(work)
+    print(trial.replies[turn - 1])
+
+
 def check(work):
     case = work.name
-    if case not in REQUESTS or not work.is_dir() or work.is_relative_to(CASES):
+    trial = INTERVIEWS.get(case)
+    if (not trial and case not in REQUESTS) or not work.is_dir() or work.is_relative_to(CASES):
         raise SystemExit("Supply a prepared case directory outside the suite, e.g. /tmp/realignment-abc/01")
-    before, after = snapshot(CASES / case), snapshot(work)
+    before, after = snapshot(CASES / (trial.fixture if trial else case)), snapshot(work)
     changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
     if case not in {"09", "18"}:
         if changed:
@@ -152,12 +202,18 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare").add_argument("case", choices=REQUESTS)
     commands.add_parser("check").add_argument("directory", type=Path)
+    commands.add_parser("interview").add_argument("case", choices=INTERVIEWS)
+    follow = commands.add_parser("reply", help="check a read-only interview and reveal one user reply")
+    follow.add_argument("directory", type=Path)
+    follow.add_argument("turn", type=int, help="one-based reply number")
     commands.add_parser("list")
     commands.add_parser("activate").add_argument("case", choices=ACTIVATION)
     commands.add_parser("report")
     args = parser.parse_args()
-    if args.command in {"prepare", "activate"}:
+    if args.command in {"prepare", "activate", "interview"}:
         prepare(args.case)
+    elif args.command == "reply":
+        reply(args.directory.resolve(), args.turn)
     elif args.command == "report":
         report()
     elif args.command == "check":
@@ -165,6 +221,8 @@ def main():
     else:
         for number, (skill, prompt) in REQUESTS.items():
             print(f"{number}  {skill}  {prompt}")
+        for number, trial in INTERVIEWS.items():
+            print(f"{number}  {trial.skill}  replies={len(trial.replies)}  {trial.request or '(selector only)'}")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,11 @@
 # Project Realignment release history
 
+## 0.4.0
+
+- General reviews now open with a brief, project-specific discussion before prioritizing changes. A bare invocation starts this workflow. Focused reviews, settled plans and noninteractive requests stay direct.
+- Domain & Scope guides one decision at a time, adapts to partial answers and carries corrections into the review. The other skills use confirmed constraints and surface relevant contradictions.
+- Added scripted interview evaluations, including paired outcomes for the same project, plus checks for read-only turns and reporting.
+
 ## 0.3.2
 
 - Published the four existing skills as a standalone project under AGPL-3.0-only. Skill names, instructions and invocation remain unchanged.

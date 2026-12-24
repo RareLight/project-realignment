@@ -116,6 +116,14 @@ def evaluations():
     for case, (skill, prompt) in suite.REQUESTS.items():
         require(skill in SKILLS and prompt.strip() and suite.snapshot(suite.CASES / case),
                 f"Invalid behavior case {case}")
+    interviews = re.findall(r"^\| (I\d+) ·", rubric, re.M)
+    require(sorted(interviews) == sorted(suite.INTERVIEWS), "Interview rubric mismatch")
+    for case, trial in suite.INTERVIEWS.items():
+        require(trial.fixture in cases and trial.skill in SKILLS
+                and (trial.request.strip() or (trial.skill == suite.COORDINATOR and trial.replies))
+                and isinstance(trial.replies, tuple)
+                and all(isinstance(r, str) and r.strip() for r in trial.replies),
+                f"Invalid interview {case}")
     routes = set()
     for case, (fixture, skill, prompt) in suite.ACTIVATION.items():
         require(fixture in cases and prompt.strip() and not any(n in prompt for n in SKILLS),
@@ -163,8 +171,8 @@ def main():
     if args.record and version not in history:
         history[version] = counts
         HISTORY.write_text(json.dumps(history, indent=2) + "\n")
-    print(f"Validated {version}, {len(counts)} skills, {len(suite.REQUESTS)} behavior and "
-          f"{len(suite.ACTIVATION)} activation cases.")
+    print(f"Validated {version}, {len(counts)} skills, {len(suite.REQUESTS)} behavior, "
+          f"{len(suite.ACTIVATION)} activation and {len(suite.INTERVIEWS)} interview cases.")
 
 
 if __name__ == "__main__":

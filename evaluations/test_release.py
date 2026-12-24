@@ -83,10 +83,62 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(output.getvalue().splitlines(), [f"Open only {work} in a fresh session.", request])
                 self.assertEqual(evaluate.snapshot(work), evaluate.snapshot(evaluate.CASES / fixture))
 
-    def test_report_covers_both_modes(self):
+    def test_interviews_reveal_only_requested_turn_and_keep_fixture_read_only(self):
+        for case, trial in evaluate.INTERVIEWS.items():
+            with self.subTest(case=case), patch("evaluate.tempfile.mkdtemp", return_value=self.home):
+                work = self.home / case
+                with redirect_stdout(io.StringIO()) as output:
+                    evaluate.prepare(case)
+                selector = f"${evaluate.COORDINATOR}:{trial.skill}"
+                prompt = f"Use {selector}. {trial.request}" if trial.request else selector
+                self.assertEqual(output.getvalue().splitlines(), [f"Open only {work} in a fresh session.", prompt])
+                self.assertEqual(evaluate.snapshot(work), evaluate.snapshot(evaluate.CASES / trial.fixture))
+                for turn, answer in enumerate(trial.replies, 1):
+                    with redirect_stdout(io.StringIO()) as output:
+                        evaluate.reply(work, turn)
+                    self.assertEqual(output.getvalue().splitlines(), [f"{case} unchanged", answer])
+                for turn in (0, len(trial.replies) + 1):
+                    with self.assertRaisesRegex(SystemExit, "No scripted reply"):
+                        evaluate.reply(work, turn)
+                (work / "extra.md").write_text("unexpected")
+                with self.assertRaisesRegex(SystemExit, "unexpected file changes"):
+                    evaluate.check(work)
+
+    def test_reply_withheld_after_edit(self):
+        work = self.home / "I04"
+        shutil.copytree(evaluate.CASES / evaluate.INTERVIEWS[work.name].fixture, work)
+        (work / "survey.csv").unlink()
+        with redirect_stdout(io.StringIO()) as output, self.assertRaisesRegex(SystemExit, "unexpected"):
+            evaluate.reply(work, 2)
+        self.assertEqual(output.getvalue(), "")
+
+    def test_contrasting_interviews_only_change_reply_and_fingerprint(self):
+        left, right = (evaluate.INTERVIEWS[key] for key in ("I01", "I02"))
+        self.assertEqual(left[:-1], right[:-1])
+        self.assertNotEqual(left.replies, right.replies)
+        with redirect_stdout(io.StringIO()) as before:
+            evaluate.report()
+        with patch.dict(evaluate.INTERVIEWS, I01=right), redirect_stdout(io.StringIO()) as after:
+            evaluate.report()
+        self.assertNotEqual(before.getvalue(), after.getvalue())
+
+    def test_reject_invalid_interview_script(self):
+        trial = evaluate.INTERVIEWS["I01"]
+        for bad in (trial._replace(fixture="99"), trial._replace(replies=(" ",)),
+                    trial._replace(skill="missing"), trial._replace(replies="yes")):
+            with patch.dict(evaluate.INTERVIEWS, I01=bad), self.assertRaisesRegex(ValueError, "interview I01"):
+                validate.evaluations()
+
+    def test_reject_missing_interview_rubric(self):
+        rubric = (evaluate.HERE / "RUBRIC.md").read_text()
+        (self.home / "RUBRIC.md").write_text(rubric.replace("| I03 ·", "| missing ·"))
+        with patch.object(evaluate, "HERE", self.home), self.assertRaisesRegex(ValueError, "Interview rubric"):
+            validate.evaluations()
+
+    def test_report_covers_all_modes(self):
         with redirect_stdout(io.StringIO()) as output:
             evaluate.report()
-        for case in (*evaluate.ACTIVATION, *evaluate.REQUESTS):
+        for case in (*evaluate.ACTIVATION, *evaluate.REQUESTS, *evaluate.INTERVIEWS):
             self.assertEqual(output.getvalue().count(f"| {case} |"), 1)
 
 

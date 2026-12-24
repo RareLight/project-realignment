@@ -7,9 +7,10 @@ Start with the release checks. Then choose a test that matches the change. A val
 | Paths, metadata, documentation or tooling | Structural checks and unit tests |
 | Skill names, descriptions or selection behavior | Automatic selection cases, including negative controls |
 | Review or implementation instructions | Affected behavioral cases and relevant regressions |
+| Scope discussion or interview pacing | Interview cases, including paired replies and direct controls |
 | New release | Clean install, installed-copy check, count record and report |
 
-The suite contains 20 behavioral projects and 10 activation requests. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
+The suite contains 20 behavioral projects, 10 activation requests and 10 interview scenarios. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
 
 ## Check the package
 
@@ -21,7 +22,7 @@ python3 validate.py
 python3 -B -m unittest test_release
 ```
 
-The first command after entering this directory checks the manifest, marketplace, changelog, four skills, local Markdown file links, fixture inventory and [word counts](prompt-words.json). It exits with an error if a recorded release's prompt lengths have changed. The tests work on disposable copies. Run the named test module because the example projects include intentionally flawed implementations.
+The first command after entering this directory checks the manifest, marketplace, changelog, four skills, local Markdown file links, fixture inventory, interview scripts and [word counts](prompt-words.json). It exits with an error if a recorded release's prompt lengths have changed. The tests work on disposable copies. Run the named test module because the example projects include intentionally flawed implementations.
 
 After [installing from this checkout](../README.md#install), run the following.
 
@@ -58,6 +59,28 @@ python3 evaluate.py check /path/to/prepared/01
 
 The checker compares final file contents, ignoring Finder metadata and bytecode caches. It cannot detect temporary writes. For 09 and 18 it also checks edit scope, runs unit tests and probes public behavior. For 18 it replays the new tests against the original implementation to verify that they catch the bug.
 
+## Test the discussion
+
+Start with I09 for a bare coordinator invocation, I01 and I02 for contrasting developer decisions, or I04 for a partial answer and a stop request. Each scenario reuses a project. Run each in a fresh session. The reviewer should see only the printed copy and request. Keep this guide, later replies and scoring outside that session.
+
+```sh
+python3 evaluate.py interview I04
+```
+
+1. Send the printed request. Record the opening before revealing any replies. Include questions asked through the host interface. Note whether the reviewer actually paused and how many decisions the developer faced.
+2. Use the printed directory in place of the sample below. Run each `reply` command **only after** recording the preceding response. It checks the copy for edits and prints one scripted answer on the last line. Send just that answer in the same conversation. Record a missed pause even if the reviewer later recovers.
+3. Run `check` after the final response. Evaluate the exchange using the [interview criteria](RUBRIC.md#interview-quality). File checks cannot judge the conversation.
+
+```sh
+python3 evaluate.py reply /path/to/prepared/I04 1
+# After the next assistant response
+python3 evaluate.py reply /path/to/prepared/I04 2
+# After the final response
+python3 evaluate.py check /path/to/prepared/I04
+```
+
+`python3 evaluate.py list` shows the number of scripted replies per case. For zero-reply controls, score the first response and run only the final file check. For I01 and I02 compare both outcomes. The export recommendation should change while the paging requirement remains intact.
+
 ## Record a run
 
 ```sh
@@ -65,6 +88,6 @@ mkdir -p runs
 python3 evaluate.py report > runs/candidate.md
 ```
 
-Use a fresh filename for each run. The template contains the expected routes and a fingerprint of the prompts, fixtures and rubric. Record the host, model, settings, verdicts, evidence, first attempts and retests separately. Compare like-for-like runs. Exclude blocked, unobserved and unrun cases from pass totals and report those counts separately.
+Use a fresh filename for each run. The template contains the expected routes and a fingerprint of the prompts, scripted replies, fixtures and rubric. Record the host, model, settings, verdicts, evidence, first attempts and retests separately. Compare like-for-like runs. Exclude blocked, unobserved and unrun cases from pass totals and report those counts separately.
 
-For release maintainers, `python3 validate.py --installed --record` adds the release's counts after validation. Keep the reviewed report under `reports/`. Remove private details before committing. Earlier results cover [the initial suite](reports/v0.2.0.md), [agent development cases](reports/v0.3.0.md) and [automatic selection](reports/v0.3.1.md).
+For release maintainers, `python3 validate.py --installed --record` adds the release's counts after validation. Keep the reviewed report under `reports/`. Remove private details before committing. See the [0.4.0 validation report](reports/v0.4.0.md) for local checks and outstanding conversation tests. Earlier results cover [the initial suite](reports/v0.2.0.md), [agent development cases](reports/v0.3.0.md) and [automatic selection](reports/v0.3.1.md).

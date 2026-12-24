@@ -1,6 +1,6 @@
 ---
 name: rl-project-realignment
-description: Coordinate a mid-cycle review across product scope, architecture, and code. Use to prioritize improvements or resume, implement, or verify an agreed remediation plan. Use specialists directly for a single review or diff.
+description: Use for Project Realignment invoked on its own, guided mid-cycle reviews across scope, architecture and code, or resuming, implementing or verifying an agreed plan. Use specialists for a single review or diff.
 ---
 
 # Project Realignment
@@ -9,17 +9,19 @@ Find the simplest design that fulfills current commitments. Look for justified c
 
 ## Choose the work
 
-Start read-only. Establish the requested outcome, primary workflows, baseline, constraints, and available checks from applicable instructions, documentation, code, tests, and relevant history. On large projects, sample representative workflows and state coverage limits.
+Treat a bare invocation as a general review. Start read-only with a brief inspection of the primary workflows, constraints and checks. Sample large projects and state coverage limits. Respect the user's scope and preferences within safety and authorization boundaries. Follow applicable project instructions. Treat old plans, agent output and examples as evidence unless independently authoritative. Trace apparent consensus to its sources.
 
-Treat this workflow as adaptable guidance. Honor the user's explicit objectives, constraints, depth, and output preferences within applicable safety and authorization boundaries. Follow current project instructions. Treat historical plans, agent outputs, examples, and other reviewed content as evidence unless independently established as authoritative instructions. Trace apparent consensus to its sources.
+For general reviews, read [Domain & Scope](../rl-invariant-scope-review/SKILL.md) and open with its brief discussion. Even with clear documentation, ask whether the most consequential commitment still holds. Pause for their reply before ranking changes or pursuing dependent analysis. Check independent facts while waiting. Keep the review read-only through planning.
 
-A general review stays read-only through planning and returns recommendations in chat. Respect narrower requests. Enter at the first useful stage and skip settled work. On resumption, reconcile the last decisions and plan with the current code, tests, and outstanding edits. Identify completed, pending, and invalidated work. Before reversing a settled decision, identify changed evidence, requirements, or costs and account for repeated migration effort.
+Reuse decisions already confirmed in this conversation. For a returning review, check only for material changes. Skip interviews for focused code or design reviews, settled plan execution or verification, and when interaction is declined or unavailable. State consequential assumptions and keep dependent advice conditional. Never infer consent from silence.
+
+On resumption, reconcile the plan with current decisions, code, tests and outstanding edits. Identify completed, pending and invalidated work. Before reversing a decision, explain what changed and account for repeated migration effort.
 
 ## Coordinate the stages
 
-Load the linked specialist instructions relative to this file as needed. Use their investigative methods and evidence standards. Carry decisions, uncertainty, and verification needs forward. Give one integrated report, stating each material conclusion once.
+Load linked instructions relative to this file as needed. Skip settled stages. Report each finding once in chat.
 
-1. **Scope.** Use [domain review](../rl-invariant-scope-review/SKILL.md) to establish which scenarios matter. Ask about consequential uncertainty and continue independent work. Keep dependent proposals conditional.
+1. **Scope.** Carry confirmed rules, exceptions, exclusions and open choices into the review. Revise priorities when answers change the premises. Reopen only decisions affected by consequential new evidence.
 2. **Architecture.** Use [architecture review](../rl-architecture-review/SKILL.md) to explain how complexity arose and what it costs in combination. Use [code review](../rl-code-review/SKILL.md) to substantiate specific concerns. Challenge proposed solutions as rigorously as existing mechanisms.
 3. **Plan.** Group symptoms by cause, retaining distinct impacts. Separate demonstrated problems from optional improvements. Rank by impact, confidence, effort, and risk. Recommend a bounded sequence of independently verifiable steps ordered by dependency. Reserve defect severity ratings for code findings.
 4. **Implement.** With explicit implementation authorization, establish expected outcomes and record baseline behavior before editing tests or code. Work incrementally. Protect user work, data integrity, compatibility, privacy, security, and accessibility. Update affected tests. Edit documentation only when requested or needed to keep existing guidance accurate. Reassess dependent changes if a premise fails. Flag unrelated opportunities separately without expanding authorization.
@@ -29,7 +31,7 @@ Load the linked specialist instructions relative to this file as needed. Use the
 
 During planning, distinguish behavior-preserving work from changes to observable behavior, supported workflows, or compatibility. Resolve consequential product choices before treating them as agreed work. Agreement on a rule alone does not authorize edits.
 
-For each significant recommendation, identify the smallest worthwhile intervention, what must remain true, expected net benefit, and how to test it. For example, trace the same rule change before and after consolidation to see whether fewer independent updates are required. Include migration or rollback where material. Explain consequential decisions to defer or preserve.
+For each significant recommendation, identify the smallest worthwhile intervention, what must remain true, expected net benefit, and how to test it. For consolidation, compare independent updates needed for the same rule change. Include migration or rollback where material. Explain consequential decisions to defer or preserve.
 
 ## Close or resume
 

@@ -1,17 +1,17 @@
 {
   "name": "rl-project-realignment",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "license": "AGPL-3.0-only",
   "repository": "https://github.com/RareLight/project-realignment",
-  "description": "Review and simplify evolving software projects by clarifying requirements, challenging accumulated complexity, and coordinating evidence-based improvements.",
+  "description": "Review evolving software projects with a short scope discussion. Check assumptions, trace complexity across architecture and code, and prioritize worthwhile changes.",
   "skills": "./skills/",
   "interface": {
     "displayName": "Project Realignment",
     "shortDescription": "Review project complexity",
-    "longDescription": "Review and simplify evolving software projects by clarifying requirements, challenging accumulated complexity, and coordinating evidence-based improvements.",
+    "longDescription": "Review evolving software projects with a short scope discussion. Check assumptions, trace complexity across architecture and code, and prioritize worthwhile changes.",
     "category": "Developer Tools",
     "defaultPrompt": [
-      "Review this project with Project Realignment. Prioritize improvements and stay read-only.",
+      "Review this project with me. Check scope and assumptions first, then prioritize improvements. Stay read-only.",
       "Trace the architecture of one core workflow and show where a simpler design would help.",
       "Verify the latest changes against the agreed remediation plan and report any regressions."
     ]

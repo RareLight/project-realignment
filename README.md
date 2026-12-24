@@ -2,7 +2,7 @@
 
 A Codex plugin for reviewing software projects after many rounds of development. It helps you decide which requirements still matter, where complexity has accumulated, and which changes are worth making.
 
-**A general review is read-only.** You get a prioritized plan in chat. Implementation starts only when you explicitly request it. A healthy project can come back with no recommended changes.
+**A general review is read-only.** It starts with a short discussion about what the project needs to support. Your answers shape the prioritized plan you get in chat. Implementation starts only when you explicitly request it. A healthy project can come back with no recommended changes.
 
 [Install](#install) · [Choose a review](#choose-a-review) · [Contribute](CONTRIBUTING.md) · [Validate](evaluations/README.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
 
@@ -26,7 +26,13 @@ The local marketplace tracks the checkout directory. Keep it in place. If you mo
 
 ## Try a review
 
-Start with one workflow you know well. For example, a team has added retries in a network client and again in the calling application. Each layer looks reasonable on its own. Together, they might make nine requests against a three-request budget.
+Invoke **Project Realignment** on its own for a guided review. After inspecting the project, the coordinator summarizes its understanding and pauses for your input. Expect one question if the scope is clear, or a short round of two to four decisions. For example, a review of a library app might start here.
+
+> **Does the export still need to work offline?** The local reader keeps a complete scan available when the catalog service is down.
+
+You can confirm several answers together, correct an assumption, explore one exception or say “continue with what we know.” Unresolved choices stay conditional. Returning reviews reuse confirmed decisions. Focused code and design reviews and verification of an agreed plan skip the general interview. For a single response, add “No questions. State your assumptions.”
+
+You can also start with one workflow you know well. For example, a team has added retries in a network client and again in the calling application. Each layer looks reasonable on its own. Together, they might make nine requests against a three-request budget.
 
 > Review our refresh workflow from the user action through the provider call. Check which retry guarantees we actually need. Rank the smallest worthwhile changes and tell me how to verify them. Keep this read-only.
 

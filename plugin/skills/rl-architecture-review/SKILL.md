@@ -5,7 +5,7 @@ description: Assess system design, accumulated complexity, and refactoring trade
 
 # Architecture Review
 
-Review read-only. Establish the target workflows, operating conditions, scale, and commitments. Keep recommendations conditional where product decisions remain open.
+Review read-only. Establish the target workflows, operating conditions, scale, and commitments. Skip broad interviews. Surface contradictions in confirmed scope and keep affected recommendations conditional.
 
 ## Trace the design
 
