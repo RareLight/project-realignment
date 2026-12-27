@@ -1,5 +1,10 @@
 # Project Realignment release history
 
+## 1.0.0
+
+- The plugin and coordinator now use `project-realignment`. The specialists use `architecture-review`, `code-review` and `invariant-scope-review`. The local catalog is `project-realignment-local`.
+- Existing installations and saved selectors need a [one-time migration](README.md#moving-from-0x). The review instructions are unchanged apart from names and links.
+
 ## 0.9.4
 
 - The coordinator checks what each change supersedes and reviews the combined diff against the original baseline before closing implementation.

@@ -40,6 +40,17 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(ui["privacyPolicyURL"], project + "/blob/main/PRIVACY.md")
         self.assertTrue((Path(__file__).resolve().parents[1] / "PRIVACY.md").is_file())
 
+    def test_documented_selectors_match_prepared_requests(self):
+        readme = (evaluate.PLUGIN.parent / "README.md").read_text()
+        for skill in validate.SKILLS:
+            case = next(k for k, (name, _) in evaluate.REQUESTS.items() if name == skill)
+            with self.subTest(skill=skill), patch("evaluate.tempfile.mkdtemp", return_value=self.home), \
+                    redirect_stdout(io.StringIO()) as output:
+                evaluate.prepare(case)
+                selector = f"$project-realignment:{skill}"
+                self.assertIn(f"`{selector}`", readme)
+                self.assertEqual(output.getvalue().splitlines()[-1], f"Use {selector}. {evaluate.REQUESTS[case][1]}")
+
     def test_plugin_icons_share_one_layout(self):
         manifest = json.loads((self.root / "plugin.json").read_text())
         ui = manifest["extensions"]["com.openai"]["interface"]

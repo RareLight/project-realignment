@@ -1,9 +1,9 @@
 {
-  "name": "rl-local",
-  "interface": { "displayName": "RL Local" },
+  "name": "project-realignment-local",
+  "interface": { "displayName": "Project Realignment Local" },
   "plugins": [
     {
-      "name": "rl-project-realignment",
+      "name": "project-realignment",
       "source": { "source": "local", "path": "./plugin" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Developer Tools"

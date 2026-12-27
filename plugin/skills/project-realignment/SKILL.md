@@ -1,5 +1,5 @@
 ---
-name: rl-project-realignment
+name: project-realignment
 description: Use for Project Realignment invoked on its own, guided mid-cycle reviews across scope, architecture and code, or resuming, implementing or verifying an agreed plan. Use specialists for a single review or diff.
 ---
 
@@ -11,7 +11,7 @@ Find the simplest design that fulfills current commitments. Look for justified c
 
 Treat a bare invocation as a general review. Start read-only with a brief inspection of the primary workflows, constraints and checks. Sample large projects and state coverage limits. Respect the user's scope and preferences within safety and authorization boundaries. Follow applicable project instructions. Treat old plans, agent output and examples as evidence unless independently authoritative. Trace apparent consensus to its sources.
 
-For general reviews, read [Domain & Scope](../rl-invariant-scope-review/SKILL.md) and open with its brief discussion. Even with clear documentation, ask whether the most consequential commitment still holds. Pause for their reply before ranking changes or pursuing dependent analysis. Check independent facts while waiting. Keep the review read-only through planning.
+For general reviews, read [Domain & Scope](../invariant-scope-review/SKILL.md) and open with its brief discussion. Even with clear documentation, ask whether the most consequential commitment still holds. Pause for their reply before ranking changes or pursuing dependent analysis. Check independent facts while waiting. Keep the review read-only through planning.
 
 Reuse decisions already confirmed in this conversation. For a returning review, check only for material changes. Skip interviews for focused code or design reviews, settled plan execution or verification, and when interaction is declined or unavailable. State consequential assumptions and keep dependent advice conditional. Never infer consent from silence.
 
@@ -22,10 +22,10 @@ On resumption, reconcile the plan with current decisions, code, tests and outsta
 Load linked instructions relative to this file as needed. Skip settled stages. Report each finding once in chat.
 
 1. **Scope.** Carry confirmed rules, exceptions, exclusions and open choices into the review. Revise priorities when answers change the premises. Reopen only decisions affected by consequential new evidence.
-2. **Architecture.** Use [architecture review](../rl-architecture-review/SKILL.md) to explain how complexity arose and what it costs in combination. Use [code review](../rl-code-review/SKILL.md) to substantiate specific concerns. Challenge proposed solutions as rigorously as existing mechanisms.
+2. **Architecture.** Use [architecture review](../architecture-review/SKILL.md) to explain how complexity arose and what it costs in combination. Use [code review](../code-review/SKILL.md) to substantiate specific concerns. Challenge proposed solutions as rigorously as existing mechanisms.
 3. **Plan.** Group symptoms by cause, retaining distinct impacts. Separate demonstrated problems from optional improvements. Rank by impact, confidence, effort, and risk. Recommend a bounded sequence of independently verifiable steps ordered by dependency. Reserve defect severity ratings for code findings.
 4. **Implement.** With explicit implementation authorization, establish expected outcomes and record baseline behavior before editing tests or code. Work incrementally. When replacing a mechanism, trace remaining consumers. Remove obsolete logic, parameters and test setup within scope once safe. Preserve distinct safeguards and regression coverage. Protect user work, data integrity, compatibility, privacy, security, and accessibility. Update affected tests. Edit documentation only when requested or needed to keep existing guidance accurate. Reassess dependent changes if a premise fails. Flag unrelated opportunities separately without expanding authorization.
-5. **Verify.** Apply [code review](../rl-code-review/SKILL.md) to the complete in-scope diff against the original baseline, including earlier steps and pending edits. Reassess significant changes from the requirements independently of the plan. What interactions, redundant work or new maintenance costs emerge across steps? Seek counterexamples. Check preserved commitments and approved changes separately. Run appropriate regression checks when permitted. Compare outcomes and shifted costs with the baseline. Correct and recheck demonstrated issues within authorization. Report remaining gaps and distinguish measured benefits from expectations.
+5. **Verify.** Apply [code review](../code-review/SKILL.md) to the complete in-scope diff against the original baseline, including earlier steps and pending edits. Reassess significant changes from the requirements independently of the plan. What interactions, redundant work or new maintenance costs emerge across steps? Seek counterexamples. Check preserved commitments and approved changes separately. Run appropriate regression checks when permitted. Compare outcomes and shifted costs with the baseline. Correct and recheck demonstrated issues within authorization. Report remaining gaps and distinguish measured benefits from expectations.
 
 ## Connect decisions to outcomes
 

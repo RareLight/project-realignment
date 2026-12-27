@@ -26,7 +26,7 @@ Codex copies only `plugin/`. Keep runtime links inside it. Edit the source files
 ## Style requirements
 
 - Write direct, concrete instructions. State the decision a reviewer must make, the evidence to examine and the condition for stopping. Avoid generic expertise claims, exhaustive checklists and arbitrary quotas.
-- Put activation criteria in the skill description. Separate adjacent use cases with a specific example when they overlap. Keep `name`, folder names and existing invocation identifiers stable.
+- Put activation criteria in the skill description. Separate adjacent use cases with a specific example when they overlap. Use lowercase, hyphenated IDs without a publisher prefix. Match each skill folder to its `name` and keep published selectors stable.
 - Keep stage selection, authorization, handoffs and the final report in the coordinator. Put specialist reasoning in the skill that owns it. Each specialist must still work independently.
 - Favor a short revision to an existing instruction over a new section. Explain meaningful prompt growth in the pull request. Word counts help spot drift and carry no hard budget.
 - Keep interview questions concrete and easy to answer. Put one decision in each item and show the tradeoff briefly. Test both the opening and what happens after a correction. Keep question counts flexible.

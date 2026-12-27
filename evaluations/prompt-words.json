@@ -1,50 +1,56 @@
 {
   "0.3.0": {
-    "rl-architecture-review": 457,
-    "rl-code-review": 492,
-    "rl-invariant-scope-review": 415,
-    "rl-project-realignment": 567
+    "architecture-review": 457,
+    "code-review": 492,
+    "invariant-scope-review": 415,
+    "project-realignment": 567
   },
   "0.3.1": {
-    "rl-architecture-review": 453,
-    "rl-code-review": 492,
-    "rl-invariant-scope-review": 412,
-    "rl-project-realignment": 603
+    "architecture-review": 453,
+    "code-review": 492,
+    "invariant-scope-review": 412,
+    "project-realignment": 603
   },
   "0.3.2": {
-    "rl-architecture-review": 453,
-    "rl-code-review": 492,
-    "rl-invariant-scope-review": 412,
-    "rl-project-realignment": 603
+    "architecture-review": 453,
+    "code-review": 492,
+    "invariant-scope-review": 412,
+    "project-realignment": 603
   },
   "0.4.0": {
-    "rl-architecture-review": 458,
-    "rl-code-review": 500,
-    "rl-invariant-scope-review": 479,
-    "rl-project-realignment": 628
+    "architecture-review": 458,
+    "code-review": 500,
+    "invariant-scope-review": 479,
+    "project-realignment": 628
   },
   "0.4.1": {
-    "rl-architecture-review": 458,
-    "rl-code-review": 500,
-    "rl-invariant-scope-review": 479,
-    "rl-project-realignment": 628
+    "architecture-review": 458,
+    "code-review": 500,
+    "invariant-scope-review": 479,
+    "project-realignment": 628
   },
   "0.9.2": {
-    "rl-architecture-review": 458,
-    "rl-code-review": 500,
-    "rl-invariant-scope-review": 479,
-    "rl-project-realignment": 628
+    "architecture-review": 458,
+    "code-review": 500,
+    "invariant-scope-review": 479,
+    "project-realignment": 628
   },
   "0.9.3": {
-    "rl-architecture-review": 550,
-    "rl-code-review": 500,
-    "rl-invariant-scope-review": 479,
-    "rl-project-realignment": 628
+    "architecture-review": 550,
+    "code-review": 500,
+    "invariant-scope-review": 479,
+    "project-realignment": 628
   },
   "0.9.4": {
-    "rl-architecture-review": 550,
-    "rl-code-review": 590,
-    "rl-invariant-scope-review": 479,
-    "rl-project-realignment": 686
+    "architecture-review": 550,
+    "code-review": 590,
+    "invariant-scope-review": 479,
+    "project-realignment": 686
+  },
+  "1.0.0": {
+    "architecture-review": 550,
+    "code-review": 590,
+    "invariant-scope-review": 479,
+    "project-realignment": 686
   }
 }

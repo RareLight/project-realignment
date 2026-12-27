@@ -58,7 +58,7 @@ def release():
             "Invalid starter prompts")
     market = json.loads((ROOT.parent / ".agents/plugins/marketplace.json").read_text())
     sources = [p["source"] for p in market["plugins"] if p["name"] == manifest["name"]]
-    require(market["name"] == "rl-local" and len(sources) == 1 and sources[0]["source"] == "local"
+    require(market["name"] == "project-realignment-local" and len(sources) == 1 and sources[0]["source"] == "local"
             and sources[0]["path"].startswith("./") and (ROOT.parent / sources[0]["path"]).resolve() == ROOT,
             "Expected one local marketplace entry resolving to this plugin")
     return version, market["name"]

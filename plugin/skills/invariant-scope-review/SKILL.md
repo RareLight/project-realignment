@@ -1,5 +1,5 @@
 ---
-name: rl-invariant-scope-review
+name: invariant-scope-review
 description: Guide a developer through product scope, domain rules, exceptions and non-goals. Use to uncover or challenge assumptions about what the product must support. Use architecture review for design tradeoffs under settled requirements.
 ---
 

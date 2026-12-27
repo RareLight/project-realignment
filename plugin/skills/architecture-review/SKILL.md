@@ -1,5 +1,5 @@
 ---
-name: rl-architecture-review
+name: architecture-review
 description: Assess system design, accumulated complexity, and refactoring tradeoffs across components. Use domain review for unsettled product rules and code review for individual patches.
 ---
 

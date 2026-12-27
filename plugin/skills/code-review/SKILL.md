@@ -1,5 +1,5 @@
 ---
-name: rl-code-review
+name: code-review
 description: Review a diff, pull request, or specific implementation for defects, regressions, test gaps, and practical improvements. Use the coordinator for verification against a broader remediation plan.
 ---
 
