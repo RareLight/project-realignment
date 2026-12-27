@@ -21,10 +21,14 @@ Evaluate build, packaging, validation, diagnostics, documentation, and agent ins
 
 ## Challenge the design
 
-Seek evidence for preserving existing complexity. Explain what specialized behavior protects and what a shortcut would lose. Consider missing structure where a shared rule, type, boundary, or maintained dependency could reduce implicit knowledge or coordination.
+Explain what specialized behavior protects and what a shortcut would lose. Look for a missing shared rule, type or boundary. Check existing project and platform facilities first. Keep small, stable or domain-specific code local when replacement adds upkeep without clear benefit.
 
-For material design questions, sketch the simplest credible alternative. Compare keeping the design, a local fix, and broader consolidation against the same scenario and constraints. Count costs introduced, retained, transferred, and removed, including migration, rollback, verification, coupling, resource use, and ongoing upkeep. Include costs to callers, users, operators, and future developers. Weigh convenience during generation against lifetime ownership and removal costs. Seek measurements for performance claims. Recommend change only when its practical benefit justifies the total cost.
+For material decisions, compare retention, local simplification and broader consolidation under the same workload and constraints. Weigh implementation convenience against lifetime costs to callers, users, operators and future developers. Include coupling, resource use, verification, migration, rollback, upkeep and eventual removal. Require comparable measurements for performance claims.
+
+Investigate a mature library or open-source project only when it could eliminate substantial generic infrastructure, duplicated mechanisms, fragile code or costly maintenance. Identify what disappears and which adapters and domain rules remain. Check required behavior on each supported platform, license, security and transitive dependencies. A failed requirement rules out that substitution.
+
+Assess upstream health separately. Look for production use, relevant test coverage and CI, documented support, release stability, maintainer responsiveness and enough active contributors to sustain the project. Stars alone establish none of these. Cite evidence and gaps. When material evidence is missing, keep adoption conditional and name the smallest check that would settle it.
 
 ## Report
 
-Group findings by cause and rank by practical benefit, effort, and risk. Cite locations, affected workflows, evidence, tradeoffs, the smallest justified intervention, and a check for improvement. Identify relevant data integrity, security, privacy, and accessibility risks. Separate unresolved product choices from engineering findings. Explain significant decisions to preserve the current design.
+Group findings by cause and rank by practical benefit, effort and risk. Cite locations, workflows and evidence. Give a concise recommendation with the decisive tradeoff, expected net benefit and a check that could disprove it. Prefer the smallest justified intervention. Identify relevant data integrity, security, privacy and accessibility risks. Separate unresolved product choices from engineering findings. Explain significant decisions to preserve the design.

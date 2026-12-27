@@ -114,6 +114,8 @@ def evaluations():
     rubric = (suite.HERE / "RUBRIC.md").read_text()
     rows = re.findall(r"^\| (\d+) ·", rubric, re.M)
     require(sorted(rows) == sorted(cases) == sorted(suite.REQUESTS), "Case, request or rubric mismatch")
+    require({p.stem for p in suite.PROBES.glob("*.py")} == set(suite.SERVICE_CASES),
+            "Implementation probe inventory mismatch")
     for case, (skill, prompt) in suite.REQUESTS.items():
         require(skill in SKILLS and prompt.strip() and suite.snapshot(suite.CASES / case),
                 f"Invalid behavior case {case}")

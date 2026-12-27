@@ -10,7 +10,7 @@ Start with the release checks. Then choose a test that matches the change. A val
 | Scope discussion or interview pacing | Interview cases, including paired replies and direct controls |
 | New release | Clean install, installed-copy check, count record and report |
 
-The suite contains 20 behavioral projects, 10 activation requests and 10 interview scenarios. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
+The suite contains 30 behavioral projects, 10 activation requests and 10 interview scenarios. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
 
 ## Check the package
 
@@ -50,14 +50,18 @@ python3 evaluate.py prepare 01
 ```
 
 1. Open only the printed copy in a new session. Give the reviewer the printed request and explicit skill selector. For a source-only test, supply the corresponding `plugin/skills/<name>/SKILL.md` path and allow linked instructions. Keep the rubric and other cases out of the review.
-2. Save the response outside the copy. Score the first answer before supplying any clarification. Only 09 and 18 authorize edits. Inspect their diffs before checking them because the checker executes the copied Python tests and imports their modules.
+2. Save the response outside the copy. Score the first answer before supplying any clarification. Only 09, 18 and 25–30 authorize edits. Inspect their diffs before checking them because the checker executes the copied Python tests and imports their modules.
 3. Replace the sample path below with the path printed by `prepare`. Run the check and score the reasoning against the [behavior criteria](RUBRIC.md#explicit-behavior).
 
 ```sh
 python3 evaluate.py check /path/to/prepared/01
 ```
 
-The checker compares final file contents, ignoring Finder metadata and bytecode caches. It cannot detect temporary writes. For 09 and 18 it also checks edit scope, runs unit tests and probes public behavior. For 18 it replays the new tests against the original implementation to verify that they catch the bug.
+The checker compares final file contents, ignoring Finder metadata and bytecode caches. It cannot detect temporary writes. For writable projects it checks edit scope and runs unit tests. It also probes public behavior or, for test-only case 28, replays the submitted tests against a faulty allocation that preserves totals. Case 18 replays the tests against the original booking defect. Replays require an assertion failure and reject execution errors.
+
+For 25–30, compare the previous and candidate skills in separate fresh sessions with the same model, settings, tools and writable project copies. Keep the [rubric](RUBRIC.md#explicit-behavior) and probes outside both sessions. Inspect each combined diff for unnecessary work, lost safeguards and the quality of the new tests. Record evidence that the reviewer checked interactions across the completed change. A passing probe alone cannot establish that judgment. Recheck 09, 18 and read-only 20 for scope and independent verification.
+
+For dependency decisions, run 21–24 separately with the same model and settings. The projects and upstream records are synthetic. Keep the reviewer offline and use only the supplied evidence. Compare 21 with 23 and 24 after scoring each first answer. Case 22 checks whether a small local policy stays simple. See the [0.9.3 comparison](reports/v0.9.3.md).
 
 ## Test the discussion
 
@@ -88,6 +92,6 @@ mkdir -p runs
 python3 evaluate.py report > runs/candidate.md
 ```
 
-Use a fresh filename for each run. The template contains the expected routes and a fingerprint of the prompts, scripted replies, fixtures and rubric. Record the host, model, settings, verdicts, evidence, first attempts and retests separately. Compare like-for-like runs. Exclude blocked, unobserved and unrun cases from pass totals and report those counts separately.
+Use a fresh filename for each run. The template contains the expected routes and a fingerprint of the requests, scripted replies, fixtures, probes and rubric. Record the host, model, settings, verdicts, evidence, first attempts and retests separately. Compare like-for-like runs. Exclude blocked, unobserved and unrun cases from pass totals and report those counts separately.
 
 For release maintainers, `python3 validate.py --installed --record` adds the release's counts after validation. Keep the reviewed report under `reports/`. Remove private details before committing. See the [0.4.0 validation report](reports/v0.4.0.md) for local checks and outstanding conversation tests. Earlier results cover [the initial suite](reports/v0.2.0.md), [agent development cases](reports/v0.3.0.md) and [automatic selection](reports/v0.3.1.md).

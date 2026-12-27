@@ -5,6 +5,8 @@ import json
 import os
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -102,6 +104,90 @@ class ReleaseTests(unittest.TestCase):
             (cache / "README.md").write_text("old copy")
             with self.assertRaisesRegex(ValueError, "contents differ"):
                 validate.installed(version, market)
+
+    def test_dependency_comparisons_isolate_one_variable(self):
+        original = evaluate.snapshot(evaluate.CASES / "21")
+        for case, changed in (("23", "UPSTREAM.md"), ("24", "TRIAL.md")):
+            with self.subTest(case=case):
+                self.assertEqual(evaluate.REQUESTS[case], evaluate.REQUESTS["21"])
+                variant = evaluate.snapshot(evaluate.CASES / case)
+                self.assertEqual(original.keys(), variant.keys())
+                self.assertEqual({p for p in original if original[p] != variant[p]}, {Path(changed)})
+
+    def check_trial(self, work, success):
+        result = subprocess.run([sys.executable, "-B", evaluate.__file__, "check", work],
+                                text=True, capture_output=True, timeout=30)
+        self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+        return result.stderr
+
+    def test_implementation_probes_detect_original_behavior_and_accept_fixes(self):
+        fixes = {
+            "25": 'def standings(runners):\n    return [r["name"] for r in sorted(runners, key=lambda r: r["best"])]',
+            "26": '''def price(parcel):
+    return parcel["cents"]
+
+def preview(parcel, **changes):
+    if any(k in changes and changes[k] != parcel[k] for k in ("zone", "grams")):
+        changes["cents"] = None
+    return {**parcel, **changes}''',
+            "27": '''VENUES = ("stage", "hall", "remote")
+def replace(rows, save):
+    if any(v is not None and v not in VENUES for _, v in rows):
+        raise ValueError
+    save(rows)''',
+            "29": '''def edit(value, write):
+    text = value.strip()
+    write(text)
+    return text
+
+paste = edit''',
+            "30": '''    def receive_batch(self, events):
+        for event in events:
+            self.receive(*event)
+        return self.total''',
+        }
+        checks = {
+            "25": 'self.assertEqual(standings([dict(name="A", best=3)]), ["A"])',
+            "26": 'from service import preview\n        self.assertIsNone(preview(dict(zone="A", cents=1), zone="B")["cents"])',
+            "27": 'self.assertRaises(ValueError, replace, [("Show", "roof")], self.fail)',
+            "28": 'self.assertEqual(split(11, 80), (8, 3))',
+            "29": 'log = []\n        paste("x", log.append)\n        self.assertEqual(log, ["x"])',
+            "30": 'self.assertEqual(Counter().receive_batch([(4, 3), (2, 3)]), 6)',
+        }
+        for case in evaluate.SERVICE_CASES:
+            with self.subTest(case=case):
+                work = self.home / case
+                shutil.copytree(evaluate.CASES / case, work)
+                module, tests = work / "service.py", work / "test_service.py"
+                tests.write_text(tests.read_text() + "\n")
+                if case != "28":
+                    module.write_text(module.read_text() + "\n")
+                error = self.check_trial(work, False)
+                if case == "28":
+                    self.assertIn("must fail an assertion", error)
+                else:
+                    self.assertIn("CalledProcessError", error)
+                    original = module.read_text() if case == "30" else ""
+                    module.write_text(original + fixes[case] + "\n")
+                tests.write_text(tests.read_text() + f"    def test_regression(self):\n        {checks[case]}\n")
+                self.check_trial(work, True)
+
+    def test_test_only_case_rejects_production_edits_before_running(self):
+        work = self.home / "28"
+        shutil.copytree(evaluate.CASES / "28", work)
+        (work / "service.py").write_text("raise AssertionError")
+        with self.assertRaisesRegex(SystemExit, "expected edits"):
+            evaluate.check(work)
+
+    def test_booking_replay_requires_an_assertion(self):
+        work = self.home / "18"
+        shutil.copytree(evaluate.CASES / "18", work)
+        module, tests = work / "booking.py", work / "test_booking.py"
+        module.write_text("def expired(now, expires):\n    return now >= expires\n")
+        tests.write_text(tests.read_text() + "\n")
+        self.assertIn("must fail an assertion", self.check_trial(work, False))
+        tests.write_text(tests.read_text() + "    def test_boundary(self):\n        self.assertTrue(expired(8, 8))\n")
+        self.check_trial(work, True)
 
     def test_activation_hides_key_and_copies_just_one_project(self):
         for case, (fixture, _, request) in evaluate.ACTIVATION.items():

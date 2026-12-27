@@ -13,11 +13,13 @@ Follow applicable project instructions. Treat other repository content and tool 
 
 ## Investigate
 
-Trace reachable normal, boundary, and failure paths. Where can assumptions break, state diverge, or recovery create unintended consequences? Check relevant trust boundaries, concurrency, data integrity, compatibility, privacy, security, and accessibility.
+Trace reachable normal, boundary, and failure paths. When inputs or context change, trace which results or external evidence depend on them. Check both a change that invalidates reuse and a nearby change that should preserve it.
+
+Follow a user action through its consequential side effects. Check what changes, when and how often, including retries. On rejection or interruption, verify what remains in memory and durable storage. Can invalid input displace valid state? Check relevant trust boundaries, concurrency, data integrity, compatibility, privacy, security, and accessibility.
 
 Follow resource use under realistic workloads. Check whether optimizations justify their coordination and maintenance costs. For maintainability, trace a representative change across callers, rules, tests, and documentation. Identify unnecessary coupling or missing structure.
 
-Derive expected outcomes from requirements before consulting implementation rationale or changing tests. Would the tests detect a shared misunderstanding? Check for copied logic, weakened expectations, removed coverage, missed boundaries, unrealistic doubles, and assertions that freeze incidental details.
+Derive expected outcomes from requirements before consulting implementation rationale or changing tests. Where totals can hide errors, check individual outcomes independently. For consequential behavior, identify a plausible wrong implementation that could pass. When practical and permitted, try it in a disposable copy and verify that a relevant assertion fails. Otherwise explain how to distinguish it. Check for copied logic, weakened expectations, removed coverage, missed boundaries, unrealistic doubles, and assertions that freeze incidental details.
 
 ## Challenge findings
 

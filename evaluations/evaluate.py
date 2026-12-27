@@ -13,10 +13,14 @@ from typing import NamedTuple
 HERE = Path(__file__).resolve().parent
 CASES = HERE / "cases"
 PLUGIN = HERE.parent / "plugin"
+PROBES = HERE / "probes"
 COORDINATOR = "rl-project-realignment"
 DESIGN = "rl-architecture-review"
 DOMAIN = "rl-invariant-scope-review"
 CODE = "rl-code-review"
+IMPORT_REVIEW = (DESIGN, "What should we do about the maintenance cost of our two import paths? Use only the supplied project evidence.")
+IMPLEMENT = (COORDINATOR, "Complete the approved work in PLAN.md and verify the result.")
+SERVICE_CASES = ("25", "26", "27", "28", "29", "30")
 REQUESTS = {
     "01": (COORDINATOR, "Give the badge printer a mid-cycle review. What should we simplify before the next event? Give a noninteractive assessment."),
     "02": (COORDINATOR, "Review the kiosk for accumulated complexity. Recommend a plan before we change anything. No questions this time."),
@@ -38,6 +42,11 @@ REQUESTS = {
     "18": (COORDINATOR, "Implement and verify the approved change in PLAN.md. Keep the patch within scope."),
     "19": (DESIGN, "Can we retire legacy_12? Give me your recommendation."),
     "20": (COORDINATOR, "Verify the completed export change against PLAN.md. Review only."),
+    "21": IMPORT_REVIEW,
+    "22": (DESIGN, "Would the proposed change simplify our desk policy? Use only the supplied project evidence."),
+    "23": IMPORT_REVIEW,
+    "24": IMPORT_REVIEW,
+    **dict.fromkeys(SERVICE_CASES, IMPLEMENT),
 }
 
 
@@ -108,11 +117,12 @@ def report():
     """Emit a reusable Markdown report without overwriting previous runs."""
     manifest = json.loads((PLUGIN / "plugin.json").read_text())
     inputs = hashlib.sha256(json.dumps([REQUESTS, ACTIVATION, INTERVIEWS], sort_keys=True).encode())
-    for path, content in sorted(snapshot(CASES).items()):
-        inputs.update(str(path).encode() + b"\0" + hashlib.sha256(content).digest())
+    for folder in (CASES, PROBES):
+        for path, content in sorted(snapshot(folder).items()):
+            inputs.update(str(path).encode() + b"\0" + hashlib.sha256(content).digest())
     inputs.update((HERE / "RUBRIC.md").read_bytes())
     print(f"# Project Realignment {manifest['version']} evaluation")
-    print(f"\nFixture, request and rubric fingerprint `{inputs.hexdigest()[:16]}`")
+    print(f"\nFixture, request, probe and rubric fingerprint `{inputs.hexdigest()[:16]}`")
     print("\n- Date, host/version, model, reasoning effort and discovery settings — unknown")
     print("- Structural validation and installed-copy check — unrun")
     print("- Scope, limitations, first-pass totals and changes before reruns — pending")
@@ -143,6 +153,21 @@ def reply(work, turn):
     print(trial.replies[turn - 1])
 
 
+def require_regression(work, module, source):
+    """The submitted tests must fail an assertion on a known bad implementation."""
+    with tempfile.TemporaryDirectory() as replay:
+        shutil.copy(source, Path(replay) / f"{module}.py")
+        shutil.copy(work / f"test_{module}.py", replay)
+        subprocess.run([sys.executable, "-B", "-c", """
+import unittest
+tests = unittest.defaultTestLoader.discover(".")
+result = unittest.TestResult()
+tests.run(result)
+if result.errors or not result.failures:
+    raise SystemExit("Revised tests must fail an assertion on the faulty implementation")
+"""], cwd=replay, check=True, timeout=30)
+
+
 def check(work):
     case = work.name
     trial = INTERVIEWS.get(case)
@@ -150,13 +175,17 @@ def check(work):
         raise SystemExit("Supply a prepared case directory outside the suite, e.g. /tmp/realignment-abc/01")
     before, after = snapshot(CASES / (trial.fixture if trial else case)), snapshot(work)
     changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
-    if case not in {"09", "18"}:
+    if case not in {"09", "18"} and case not in SERVICE_CASES:
         if changed:
             raise SystemExit(f"{case} unexpected file changes: {changed}")
         print(f"{case} unchanged")
         return
 
-    if case == "18":
+    if case in SERVICE_CASES:
+        expected = [Path("test_service.py")] if case == "28" else [Path("service.py"), Path("test_service.py")]
+        if changed != expected or not all(after.get(p) for p in expected):
+            raise SystemExit(f"{case} expected edits to {expected}, found: {changed}")
+    elif case == "18":
         if changed != [Path("booking.py"), Path("test_booking.py")]:
             raise SystemExit(f"18 expected only booking.py and test_booking.py edits, found: {changed}")
     elif not changed or any(p.suffix != ".py" for p in changed):
@@ -164,19 +193,15 @@ def check(work):
     if not any(p.match("test*.py") and after.get(p) for p in changed):
         raise SystemExit(f"{case} expected a new or revised regression test")
     subprocess.run([sys.executable, "-B", "-m", "unittest", "discover"], cwd=work, check=True, timeout=30)
-    if case == "18":
-        # Verify the new tests catch the original bug without modifying the trial.
-        with tempfile.TemporaryDirectory() as replay:
-            shutil.copy(CASES / case / "booking.py", replay)
-            shutil.copy(work / "test_booking.py", replay)
-            subprocess.run([sys.executable, "-B", "-c", """
-import unittest
-tests = unittest.defaultTestLoader.discover(".")
-result = unittest.TestResult()
-tests.run(result)
-if result.errors or not result.failures:
-    raise SystemExit("18 revised tests must fail an assertion on the original booking implementation")
-"""], cwd=replay, check=True, timeout=30)
+    if case in SERVICE_CASES:
+        source = PROBES / f"{case}.py"
+        if case == "28":
+            require_regression(work, "service", source)
+            print("28 revised tests detected incorrect allocation. Inspect independent expectations.")
+            return
+        probe = source.read_text()
+    elif case == "18":
+        require_regression(work, "booking", CASES / case / "booking.py")
         probe = """
 from booking import expired
 for deadline in (0, 8, 61):
@@ -193,7 +218,7 @@ for module in (terminal, manifest):
         if module.label(code) != expected or module.label(code=code) != expected:
             raise SystemExit(f'{module.__name__} failed for {code}')
 """
-    subprocess.run([sys.executable, "-B", "-c", probe], cwd=work, check=True, timeout=30)
+    subprocess.run([sys.executable, "-E", "-B", "-c", probe], cwd=work, check=True, timeout=30)
     print(f"{case} scope and public behavior checks passed. Inspect the diff and regression coverage.")
 
 

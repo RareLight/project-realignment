@@ -1,6 +1,6 @@
 # Project Realignment
 
-**0.9.2** • Skills-only plugin for reviewing software projects
+**0.9.4** • Skills-only plugin for reviewing software projects
 
 After many rounds of development, Project Realignment helps you decide which requirements still matter, where complexity has accumulated, and which changes are worth making.
 
@@ -42,6 +42,8 @@ You can also start with one workflow you know well. For example, a team has adde
 
 The coordinator can clarify requirements, trace the design, plan remediation, implement authorized changes, and verify the outcome. It skips stages you've already settled. It should explain what to preserve, which decisions need your input, and how to check whether a change helped.
 
+During implementation, the coordinator looks for work each change makes obsolete. It then reviews the combined changes against the original baseline. Code Review checks when prior results remain valid, what happens to saved state on failure and whether tests catch plausible errors even when totals still match.
+
 ## Choose a review
 
 | Choose this skill | When you want to know |
@@ -50,6 +52,8 @@ The coordinator can clarify requirements, trace the design, plan remediation, im
 | [Domain & Scope](plugin/skills/rl-invariant-scope-review/SKILL.md) | What must the product support? Which assumptions are unconfirmed? |
 | [Architecture Review](plugin/skills/rl-architecture-review/SKILL.md) | Would a simpler design reduce the cost of future changes? |
 | [Code Review](plugin/skills/rl-code-review/SKILL.md) | What could break in this implementation or patch? Which tests are missing? |
+
+**Considering a dependency?** Ask Architecture Review what code a library could retire, what your team would still own and what evidence would justify switching. It checks project health separately from whether the library preserves required behavior. A small, stable local rule may be cheaper to keep.
 
 **Resuming a plan?** Select the coordinator explicitly. In [activation testing](evaluations/reports/v0.3.1.md), Codex sometimes treated a request to resume remediation as a direct coding task. Give it the plan and the precise boundary for edits.
 

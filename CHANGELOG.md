@@ -1,5 +1,16 @@
 # Project Realignment release history
 
+## 0.9.4
+
+- The coordinator checks what each change supersedes and reviews the combined diff against the original baseline before closing implementation.
+- Code Review traces dependent assumptions and side effects, checks individual results behind totals and can try a plausible fault in a disposable copy when permitted.
+- Added six implementation cases covering redundant work, reuse, failed replacement, allocation tests, repeated writes and necessary replay tracking.
+
+## 0.9.3
+
+- Architecture Review now weighs replacing costly custom infrastructure against keeping or simplifying it. It checks required behavior and upstream maintenance separately and identifies evidence needed before adoption.
+- Added four review cases covering a credible replacement, a small local rule, uncertain maintenance and a platform-specific loss of data.
+
 ## 0.9.2
 
 - Aligned the version with Prompt Workshop for the bundled RareLight marketplace release. The skills and publisher details are unchanged from 0.4.1.
