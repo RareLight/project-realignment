@@ -24,7 +24,7 @@ python3 -B -m unittest test_release
 
 The first command after entering this directory checks the manifest, marketplace, changelog, four skills, local Markdown file links, fixture inventory, interview scripts and [word counts](prompt-words.json). Counts include each skill’s Markdown references, even when a particular review skips them. The count history uses the current skill IDs across versions so earlier measurements remain comparable. The validator exits with an error if a recorded release's prompt lengths have changed. The tests work on disposable copies. Run the named test module because the example projects include intentionally flawed implementations.
 
-After [installing from this checkout](../README.md#install), run the following.
+After [installing from this checkout](../README.md#local-development), run the following.
 
 ```sh
 python3 validate.py --installed
