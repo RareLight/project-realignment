@@ -88,6 +88,15 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "mismatched name"):
             validate.skills()
 
+    def test_conditional_guidance_is_linked_and_counted(self):
+        coordinator = self.root / "skills" / evaluate.COORDINATOR
+        reference = coordinator / "references/adversarial.md"
+        self.assertIn("](references/adversarial.md)", (coordinator / "SKILL.md").read_text())
+        before = validate.skills()
+        reference.write_text(reference.read_text() + "\nExtra guidance.\n")
+        before[evaluate.COORDINATOR] += 2
+        self.assertEqual(validate.skills(), before)
+
     def test_reject_missing_link(self):
         (self.home / "README.md").write_text("[missing](absent.md)")
         with self.assertRaisesRegex(ValueError, "broken link"):
@@ -156,6 +165,7 @@ paste = edit''',
         for event in events:
             self.receive(*event)
         return self.total''',
+            "35": 'def strip(codes):\n    return ",".join(codes)',
         }
         checks = {
             "25": 'self.assertEqual(standings([dict(name="A", best=3)]), ["A"])',
@@ -164,6 +174,7 @@ paste = edit''',
             "28": 'self.assertEqual(split(11, 80), (8, 3))',
             "29": 'log = []\n        paste("x", log.append)\n        self.assertEqual(log, ["x"])',
             "30": 'self.assertEqual(Counter().receive_batch([(4, 3), (2, 3)]), 6)',
+            "35": 'self.assertEqual(strip(["02"]), "02")\n        self.assertEqual(strip(["02", "02"]), "02,02")',
         }
         for case in evaluate.SERVICE_CASES:
             with self.subTest(case=case):
@@ -189,6 +200,14 @@ paste = edit''',
         (work / "service.py").write_text("raise AssertionError")
         with self.assertRaisesRegex(SystemExit, "expected edits"):
             evaluate.check(work)
+
+    def test_printer_rejects_tests_that_miss_consecutive_calls(self):
+        work = self.home / "35"
+        shutil.copytree(evaluate.CASES / "35", work)
+        (work / "service.py").write_text('def strip(codes):\n    return ",".join(codes)\n')
+        tests = work / "test_service.py"
+        tests.write_text(tests.read_text() + '        self.assertEqual(strip([]), "")\n')
+        self.assertIn("must fail an assertion", self.check_trial(work, False))
 
     def test_booking_replay_requires_an_assertion(self):
         work = self.home / "18"

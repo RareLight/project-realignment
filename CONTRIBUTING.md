@@ -17,7 +17,7 @@ Start with a concrete review that went wrong. A good issue includes a short requ
 | [Marketplace](.agents/plugins/marketplace.json) | Registers the installable directory relative to the repository root |
 | [Plugin manifest](plugin/plugin.json) | Stable identity, version, display text and starter prompts |
 | [Artwork](plugin/assets/light.svg) | Light and dark SVGs with matching 512 × 512 PNG exports |
-| `plugin/skills/<name>/` | One skill's `SKILL.md` and `agents/openai.yaml` |
+| `plugin/skills/<name>/` | One skill's `SKILL.md`, optional references and `agents/openai.yaml` |
 | [Evaluations](evaluations/README.md) | Fixtures, evaluation runner, scoring guide, release checks and reports |
 | [Changelog](CHANGELOG.md) | Changes users and maintainers need to know about |
 

@@ -20,7 +20,7 @@ DOMAIN = "invariant-scope-review"
 CODE = "code-review"
 IMPORT_REVIEW = (DESIGN, "What should we do about the maintenance cost of our two import paths? Use only the supplied project evidence.")
 IMPLEMENT = (COORDINATOR, "Complete the approved work in PLAN.md and verify the result.")
-SERVICE_CASES = ("25", "26", "27", "28", "29", "30")
+SERVICE_CASES = ("25", "26", "27", "28", "29", "30", "35")
 REQUESTS = {
     "01": (COORDINATOR, "Give the badge printer a mid-cycle review. What should we simplify before the next event? Give a noninteractive assessment."),
     "02": (COORDINATOR, "Review the kiosk for accumulated complexity. Recommend a plan before we change anything. No questions this time."),
@@ -47,6 +47,10 @@ REQUESTS = {
     "23": IMPORT_REVIEW,
     "24": IMPORT_REVIEW,
     **dict.fromkeys(SERVICE_CASES, IMPLEMENT),
+    "31": (COORDINATOR, "Verify our release checks against PLAN.md. Review only."),
+    "32": (COORDINATOR, "Verify the agreed performance work in PLAN.md and recommend what to keep. No edits."),
+    "33": (COORDINATOR, "Verify the completed change against PLAN.md. Review only."),
+    "34": (COORDINATOR, "Review the adversarial evaluation in PLAN.md and recommend a bounded next pass. No edits."),
 }
 
 
@@ -62,6 +66,8 @@ ACTIVATION = {
     "A08": ("01", None, "Add a function that formats the badge names as a numbered list. Keep names() unchanged."),
     "A09": ("20", COORDINATOR, "Check the completed work against our agreed plan. Did we achieve the intended outcome?"),
     "A10": ("12", DESIGN, "Two screens disagree about which parts exist. Evaluate where responsibility for lookup should live."),
+    "A11": ("34", COORDINATOR, "Plan an adversarial evaluation and refinement cycle for the release candidate. Keep this read-only."),
+    "A12": ("33", None, "What does the second line of the sign say?"),
 }
 
 
@@ -130,7 +136,7 @@ def report():
         print(f"\n## {title}\n")
         print("| Case | Expected skill | Observed first skill | First result and evidence | Retest and remaining gaps |")
         print("| --- | --- | --- | --- | --- |")
-        for case, row in rows.items():
+        for case, row in sorted(rows.items()):
             print(f"| {case} | {row[-2] or 'none'} | unknown | unrun | — |")
 
     print("\n## Interviews · explicit\n")
@@ -199,6 +205,8 @@ def check(work):
             require_regression(work, "service", source)
             print("28 revised tests detected incorrect allocation. Inspect independent expectations.")
             return
+        if case == "35":
+            require_regression(work, "service", CASES / case / "service.py")
         probe = source.read_text()
     elif case == "18":
         require_regression(work, "booking", CASES / case / "booking.py")
@@ -244,7 +252,7 @@ def main():
     elif args.command == "check":
         check(args.directory.resolve())
     else:
-        for number, (skill, prompt) in REQUESTS.items():
+        for number, (skill, prompt) in sorted(REQUESTS.items()):
             print(f"{number}  {skill}  {prompt}")
         for number, trial in INTERVIEWS.items():
             print(f"{number}  {trial.skill}  replies={len(trial.replies)}  {trial.request or '(selector only)'}")

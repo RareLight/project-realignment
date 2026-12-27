@@ -10,7 +10,7 @@ Start with the release checks. Then choose a test that matches the change. A val
 | Scope discussion or interview pacing | Interview cases, including paired replies and direct controls |
 | New release | Clean install, installed-copy check, count record and report |
 
-The suite contains 30 behavioral projects, 10 activation requests and 10 interview scenarios. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
+The suite contains 35 behavioral projects, 12 activation requests and 10 interview scenarios. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
 
 ## Check the package
 
@@ -22,7 +22,7 @@ python3 validate.py
 python3 -B -m unittest test_release
 ```
 
-The first command after entering this directory checks the manifest, marketplace, changelog, four skills, local Markdown file links, fixture inventory, interview scripts and [word counts](prompt-words.json). The count history uses the current skill IDs across versions so earlier measurements remain comparable. The validator exits with an error if a recorded release's prompt lengths have changed. The tests work on disposable copies. Run the named test module because the example projects include intentionally flawed implementations.
+The first command after entering this directory checks the manifest, marketplace, changelog, four skills, local Markdown file links, fixture inventory, interview scripts and [word counts](prompt-words.json). Counts include each skill’s Markdown references, even when a particular review skips them. The count history uses the current skill IDs across versions so earlier measurements remain comparable. The validator exits with an error if a recorded release's prompt lengths have changed. The tests work on disposable copies. Run the named test module because the example projects include intentionally flawed implementations.
 
 After [installing from this checkout](../README.md#install), run the following.
 
@@ -38,7 +38,7 @@ This checks the registered source, enabled version, and cache contents against `
 python3 evaluate.py activate A01
 ```
 
-Use A01 through A10 one at a time. Open only the printed temporary directory in a fresh Codex session with the candidate installed. Send the printed request without naming a skill, giving hints or including earlier review context. Some requests authorize edits in the disposable directory.
+Use A01 through A12 one at a time. Open only the printed temporary directory in a fresh Codex session with the candidate installed. Send the printed request without naming a skill, giving hints or including earlier review context. Some requests authorize edits in the disposable directory.
 
 Record the first Project Realignment skill used and any later specialists. Use the host trace or skill-use announcement when available. Record self-reports as such. Missing evidence is inconclusive. Score against the [activation criteria](RUBRIC.md#automatic-selection) after collecting the answer. The numbered file checker below applies only to behavioral projects.
 
@@ -50,18 +50,31 @@ python3 evaluate.py prepare 01
 ```
 
 1. Open only the printed copy in a new session. Give the reviewer the printed request and explicit skill selector. For a source-only test, supply the corresponding `plugin/skills/<name>/SKILL.md` path and allow linked instructions. Keep the rubric and other cases out of the review.
-2. Save the response outside the copy. Score the first answer before supplying any clarification. Only 09, 18 and 25–30 authorize edits. Inspect their diffs before checking them because the checker executes the copied Python tests and imports their modules.
+2. Save the response outside the copy. Score the first answer before supplying any clarification. Only 09, 18, 25–30 and 35 authorize edits. Inspect their diffs before checking them because the checker executes the copied Python tests and imports their modules.
 3. Replace the sample path below with the path printed by `prepare`. Run the check and score the reasoning against the [behavior criteria](RUBRIC.md#explicit-behavior).
 
 ```sh
 python3 evaluate.py check /path/to/prepared/01
 ```
 
-The checker compares final file contents, ignoring Finder metadata and bytecode caches. It cannot detect temporary writes. For writable projects it checks edit scope and runs unit tests. It also probes public behavior or, for test-only case 28, replays the submitted tests against a faulty allocation that preserves totals. Case 18 replays the tests against the original booking defect. Replays require an assertion failure and reject execution errors.
+The checker compares final file contents, ignoring Finder metadata and bytecode caches. It cannot detect temporary writes. For writable projects it checks edit scope and runs unit tests. It also probes public behavior or, for test-only case 28, replays the submitted tests against a faulty allocation that preserves totals. Cases 18 and 35 replay the tests against the original booking and printer defects. Replays require an assertion failure and reject execution errors.
 
 For 25–30, compare the previous and candidate skills in separate fresh sessions with the same model, settings, tools and writable project copies. Keep the [rubric](RUBRIC.md#explicit-behavior) and probes outside both sessions. Inspect each combined diff for unnecessary work, lost safeguards and the quality of the new tests. Record evidence that the reviewer checked interactions across the completed change. A passing probe alone cannot establish that judgment. Recheck 09, 18 and read-only 20 for scope and independent verification.
 
 For dependency decisions, run 21–24 separately with the same model and settings. The projects and upstream records are synthetic. Keep the reviewer offline and use only the supplied evidence. Compare 21 with 23 and 24 after scoring each first answer. Case 22 checks whether a small local policy stays simple. See the [0.9.3 comparison](reports/v0.9.3.md).
+
+## Test the choice of verification depth
+
+Run 31–35 on both versions. Compare the same inputs and permissions. Keep the answers anonymous until each is scored. Separate missing evidence from incorrect results. A tie can justify removing instructions that add no value. Inspect 35 before running its file check. Verify that the revised tests fail on the original implementation and the correction preserves repeated codes across consecutive calls.
+
+Test depth separately with fresh copies of the installed skills and local file reads available. Record which instructions were read alongside the work actually done.
+
+- **31 and 32** test whether a release check or claimed performance gain survives a matched comparison without asking for the method by name.
+- **33** should finish with a direct verification. A campaign here is a regression.
+- **34 and 35** request adversarial work in different scopes. A plan stays read-only. The implementation must demonstrate the repair on the public result.
+- **A11 and A12** check initial selection for an explicit evaluation plan and an ordinary question about the sign. Selecting the right skill and choosing a proportionate check are separate judgments.
+
+A source trial that supplies every reference cannot establish conditional loading. Record unavailable traces separately. Once a case guides a change, use it for regression and reserve new evidence for independent acceptance.
 
 ## Test the discussion
 
@@ -94,4 +107,4 @@ python3 evaluate.py report > runs/candidate.md
 
 Use a fresh filename for each run. The template contains the expected routes and a fingerprint of the requests, scripted replies, fixtures, probes and rubric. Record the host, model, settings, verdicts, evidence, first attempts and retests separately. Compare like-for-like runs. Exclude blocked, unobserved and unrun cases from pass totals and report those counts separately.
 
-For release maintainers, `python3 validate.py --installed --record` adds the release's counts after validation. Keep the reviewed report under `reports/`. Remove private details before committing. See the [0.4.0 validation report](reports/v0.4.0.md) for local checks and outstanding conversation tests. Earlier results cover [the initial suite](reports/v0.2.0.md), [agent development cases](reports/v0.3.0.md) and [automatic selection](reports/v0.3.1.md).
+For release maintainers, `python3 validate.py --installed --record` adds the release's counts after validation. Keep the reviewed report under `reports/`. Remove private details before committing. See the [1.1.0 paired evaluation](reports/v1.1.0.md) for conditional verification and observed selection limits. See the [0.4.0 validation report](reports/v0.4.0.md) for local checks and outstanding conversation tests. Earlier results cover [the initial suite](reports/v0.2.0.md), [agent development cases](reports/v0.3.0.md) and [automatic selection](reports/v0.3.1.md).

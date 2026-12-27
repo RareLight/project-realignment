@@ -1,6 +1,6 @@
 ---
 name: project-realignment
-description: Use for Project Realignment invoked on its own, guided mid-cycle reviews across scope, architecture and code, or resuming, implementing or verifying an agreed plan. Use specialists for a single review or diff.
+description: Plan or run adversarial evaluations and refinement cycles. Resume, implement or verify an agreed remediation plan. Use for Project Realignment on its own or a guided review across scope, architecture and code. Use specialists for a single design question or patch.
 ---
 
 # Project Realignment
@@ -13,9 +13,13 @@ Treat a bare invocation as a general review. Start read-only with a brief inspec
 
 For general reviews, read [Domain & Scope](../invariant-scope-review/SKILL.md) and open with its brief discussion. Even with clear documentation, ask whether the most consequential commitment still holds. Pause for their reply before ranking changes or pursuing dependent analysis. Check independent facts while waiting. Keep the review read-only through planning.
 
-Reuse decisions already confirmed in this conversation. For a returning review, check only for material changes. Skip interviews for focused code or design reviews, settled plan execution or verification, and when interaction is declined or unavailable. State consequential assumptions and keep dependent advice conditional. Never infer consent from silence.
+Reuse decisions already confirmed in this conversation. For a returning review, check only for material changes. Skip interviews for focused reviews and evaluations, settled plan execution or verification, and when interaction is declined or unavailable. State consequential assumptions and keep dependent advice conditional. Never infer consent from silence.
 
 On resumption, reconcile the plan with current decisions, code, tests and outstanding edits. Identify completed, pending and invalidated work. Before reversing a decision, explain what changed and account for repeated migration effort.
+
+## Choose the depth of verification
+
+For routine changes, check the expected result and a relevant boundary, then stop. Read [adversarial evaluation](references/adversarial.md) when requested or when comparison could change a consequential decision about interacting fixes, uncertain benefits or suspect checks. Decide before editing. Respect review-only and plan-only limits.
 
 ## Coordinate the stages
 

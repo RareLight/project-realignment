@@ -1,5 +1,10 @@
 # Project Realignment release history
 
+## 1.1.0
+
+- The coordinator can compare a candidate with its baseline, challenge the checks, and refine authorized changes. It selects this workflow on request or when the evidence could change a consequential decision. Routine work keeps a focused check.
+- Added five behavioral projects and two automatic selection controls, including a test replay against the original printer defect.
+
 ## 1.0.0
 
 - The plugin and coordinator now use `project-realignment`. The specialists use `architecture-review`, `code-review` and `invariant-scope-review`. The local catalog is `project-realignment-local`.

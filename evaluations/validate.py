@@ -105,7 +105,8 @@ def skills():
         require(ui.get("default_prompt") is None or f"${name}" in ui["default_prompt"],
                 f"{name} default prompt must identify this skill")
         displays.add(display)
-        counts[name] = len(text.split())
+        references = (path.parent / "references").rglob("*.md")
+        counts[name] = len(text.split()) + sum(len(ref.read_text().split()) for ref in references)
     return counts
 
 

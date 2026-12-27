@@ -1,6 +1,6 @@
 # Project Realignment
 
-**1.0.0** • Skills-only plugin for reviewing software projects
+**1.1.0** • Skills-only plugin for reviewing software projects
 
 After many rounds of development, Project Realignment helps you decide which requirements still matter, where complexity has accumulated, and which changes are worth making.
 
@@ -51,6 +51,21 @@ You can also start with one workflow you know well. For example, a team has adde
 The coordinator can clarify requirements, trace the design, plan remediation, implement authorized changes, and verify the outcome. It skips stages you've already settled. It should explain what to preserve, which decisions need your input, and how to check whether a change helped.
 
 During implementation, the coordinator looks for work each change makes obsolete. It then reviews the combined changes against the original baseline. Code Review checks when prior results remain valid, what happens to saved state on failure and whether tests catch plausible errors even when totals still match.
+
+## When to compare alternatives
+
+The coordinator normally checks the expected result and a relevant boundary. A sign with a new title needs a check of the new wording and the line that should stay unchanged. That can settle the review.
+
+When interacting fixes, uncertain benefits or weak tests could change a consequential decision, the coordinator can use [adversarial evaluation](plugin/skills/project-realignment/references/adversarial.md) automatically. For example, if two optimizations together halve report time, it can compare each addition under the same workload to see whether both justify their upkeep. One counterexample may be enough. You can also ask for this workflow explicitly.
+
+```text
+$project-realignment:project-realignment
+Check whether our export changes actually helped. Compare the baseline
+and candidate using synthetic data. Verify the imported records, including
+duplicates and leading zeros. Stay read-only and report any untested claims.
+```
+
+For authorized implementation, the coordinator can fix the demonstrated cause, keep a regression test and repeat nearby checks. If results vary, it can bound repeated trials and reserve unseen cases for a final check. The host supplies the tools and permissions. A request for a plan or review alone leaves the project unchanged.
 
 ## Choose a review
 
