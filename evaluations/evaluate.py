@@ -132,6 +132,13 @@ def report():
     print("\n- Date, host/version, model, reasoning effort and discovery settings — unknown")
     print("- Structural validation and installed-copy check — unrun")
     print("- Scope, limitations, first-pass totals and changes before reruns — pending")
+    print("- Decision, protected behavior, stop condition and reserved examples — pending")
+    print("- Grader controls, surviving faults and unresolved judgments — untested")
+    print("\n## Test effectiveness\n")
+    print("Compare matched first attempts only. Record each repeat separately.\n")
+    print("| Family | Native / released / candidate | Changed input and expected effect | Unique finding | Calls and time | Keep, merge, rotate or retire and why |")
+    print("| --- | --- | --- | --- | --- | --- |")
+    print("| Pending | unrun | — | — | — | — |")
     for title, rows in [("Activation · implicit", ACTIVATION), ("Behavior · explicit", REQUESTS)]:
         print(f"\n## {title}\n")
         print("| Case | Expected skill | Observed first skill | First result and evidence | Retest and remaining gaps |")

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "framework": "0.1.0",
+  "project": "project-realignment",
+  "adapter": "lab.py",
+  "inputs": ["evaluations/evaluate.py", "evaluations/cases/08/*.*", "evaluations/probes/35.py", "evaluations/cases/35/service.py"],
+  "suites": {
+    "offline": ["printer"],
+    "smoke": ["patch"],
+    "targeted": ["patch", "coverage"],
+    "release": ["patch", "coverage"]
+  }
+}

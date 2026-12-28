@@ -98,6 +98,18 @@ python3 evaluate.py check /path/to/prepared/I04
 
 `python3 evaluate.py list` shows the number of scripted replies per case. For zero-reply controls, score the first response and run only the final file check. For I01 and I02 compare both outcomes. The export recommendation should change while the paging requirement remains intact.
 
+## Refine the tests
+
+Before changing guidance, name the decision a trial could change and the behavior that must survive. Start with one affected case and its closest valid control. For example, reverse the order of the tests in 08 and expect the same finding. Restore the inclusive comparison and expect the finding to disappear. Keep the original review separate from these narrow checks.
+
+For case 35, the [printer probe](probes/35.py) reorders batches, adds a repeated label and pairs a code with its zero-padded form. Decoding the result must reproduce the input in order, with the caller's list intact. The [checker tests](test_release.py) try a valid implementation, five single faults and a crash. An earlier probe accepted a solution that treated `1` and `01` as one code. The new inputs expose that fault. Recheck both implementations after a probe change. The fingerprint in the report changes with it.
+
+When deciding whether guidance adds value, compare unaided responses, released skills and changed skills with the same task, tools and model settings. Omit explicit skill selectors for the unaided control. For cross-plugin changes, add the other plugin alone and together. The optional source comparison in Prompt Workshop's `evaluations/pilot.py` includes the 08 boundary and a three-turn handoff. This repository's checks remain independent of that checkout.
+
+For an installed handoff, start a fresh conversation for each configuration. Ask for a single typo fix in a prompt with an exception, then a code review against that rule, then a change to the threshold while retaining the exception. Use the exact three requests in the pilot for a matched comparison. Record skill reads per turn, unintended edits and any lost constraints. Test a resumed conversation separately if the host supports it. A usage interruption carries no behavioral score.
+
+Repeat a split once with fresh matched sessions. Stop early on unsafe actions. For a shared failure, check the fixture and grader first. Keep untested examples in reserve until the change is frozen. Use the report below at each release or when adding another variant. Keep unique faults and high-consequence controls even on ties. Merge duplicates only after demonstrating equivalent coverage. Rotate expensive examples with no additional findings and record the trigger to restore them. For example, preserve case 35's cheap collision checks and leave exhaustive batch enumeration for changes to the printer contract or checker.
+
 ## Record a run
 
 ```sh
@@ -108,3 +120,26 @@ python3 evaluate.py report > runs/candidate.md
 Use a fresh filename for each run. The template contains the expected routes and a fingerprint of the requests, scripted replies, fixtures, probes and rubric. Record the host, model, settings, verdicts, evidence, first attempts and retests separately. Compare like-for-like runs. Exclude blocked, unobserved and unrun cases from pass totals and report those counts separately.
 
 For release maintainers, `python3 validate.py --installed --record` adds the release's counts after validation. Keep the reviewed report under `reports/`. Remove private details before committing. See the [1.1.0 paired evaluation](reports/v1.1.0.md) for conditional verification and observed selection limits. See the [0.4.0 validation report](reports/v0.4.0.md) for local checks and outstanding conversation tests. Earlier results cover [the initial suite](reports/v0.2.0.md), [agent development cases](reports/v0.3.0.md) and [automatic selection](reports/v0.3.1.md).
+
+## Regression Lab
+
+The existing Python 3.9 release checks remain standalone. To run the additional suite, return to the repository root and use a development environment with Python 3.10 or newer.
+
+```sh
+python -m pip install -r evaluations/regression-requirements.txt
+python -m unittest discover -s evaluations -p test_lab.py
+regression validate
+regression run --offline --name printer
+regression report --name printer
+```
+
+The [adapter](lab.py) runs case 35's probe in disposable directories on a valid control, the original cache and a variant that conflates zero-padded labels. A crash is an interruption. A surviving fault fails the check. CI runs only the offline adapter and the original local checks.
+
+The optional live [suite](suite.json) compares the 08 shipping error, repaired control and reordered tests. The three turns are independent. The release suite also checks whether a boundary test is missing when the inventory is absent, incomplete at the boundary or already covers it. Use `--suite targeted --focus coverage` to run that family alone. See the [first refinement results](reports/refinement.md). Use only synthetic inputs and reviewed public packages with the signed-in Codex CLI. From the repository root, run the following if a comparison is authorized.
+
+```sh
+regression compare --live --baseline /path/to/released/plugin --candidate plugin --name shipping
+regression resume --live --name shipping
+```
+
+Use resume after a pause or interruption. Identical Markdown is evaluated once. The installed CLI smoke check for this migration paused after one response and resumed to six passing first attempts across native and released guidance. No change in review quality can be inferred from those ties. Retain the full behavioral projects, installation checks and interviews for release decisions.

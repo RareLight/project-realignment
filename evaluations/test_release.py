@@ -201,6 +201,29 @@ paste = edit''',
         with self.assertRaisesRegex(SystemExit, "expected edits"):
             evaluate.check(work)
 
+    def test_printer_transformations_distinguish_faults_from_crashes(self):
+        work = self.home / "printer"
+        work.mkdir()
+        probe = (evaluate.PROBES / "35.py").read_text()
+        for name, expression in {
+            "valid": '",".join(codes)',
+            "reordered": '",".join(sorted(codes))',
+            "deduplicated": '",".join(dict.fromkeys(codes))',
+            "numeric aliases": '",".join({int(c): c for c in codes}[int(k)] for k in codes)',
+            "trim padding": '",".join(str(int(c)) for c in codes)',
+            "mutate caller": '",".join(codes) + (codes.clear() or "")',
+            "crash": '1 / 0',
+        }.items():
+            with self.subTest(name=name):
+                (work / "service.py").write_text(f"def strip(codes):\n    return {expression}\n")
+                result = subprocess.run([sys.executable, "-B", "-c", probe], cwd=work,
+                                        capture_output=True, text=True, timeout=10)
+                if name == "valid":
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("ZeroDivisionError" if name == "crash" else "AssertionError", result.stderr)
+
     def test_printer_rejects_tests_that_miss_consecutive_calls(self):
         work = self.home / "35"
         shutil.copytree(evaluate.CASES / "35", work)
@@ -283,6 +306,8 @@ paste = edit''',
     def test_report_covers_all_modes(self):
         with redirect_stdout(io.StringIO()) as output:
             evaluate.report()
+        self.assertIn("Native / released / candidate", output.getvalue())
+        self.assertIn("Keep, merge, rotate or retire", output.getvalue())
         for case in (*evaluate.ACTIVATION, *evaluate.REQUESTS, *evaluate.INTERVIEWS):
             self.assertEqual(output.getvalue().count(f"| {case} |"), 1)
 
