@@ -9,3 +9,21 @@ Draft for the historical review pilot. Use the topic heading as the permanent li
 - **Current.** An excerpt can show that a particular assertion exists. Establish that the inventory is complete before claiming that a test is absent. Otherwise ask the maintainer to verify the assertion.
 - **Conditional.** The [coverage comparison](evaluations/reports/coverage-pilot.md#results) measured the wording on the tested model and cases. The [structured controls](evaluations/test_lab.py) distinguish a known gap from unknown coverage. The [prose review](evaluations/README.md#paired-prose-and-instruction-removal) checks the heading and proposed action.
 - **Reconsider when** reviews repeatedly overlook visible protection or miss a demonstrated gap. Compare an excerpt, a complete inventory with a gap and one with an effective assertion before changing the wording.
+
+### 2026-12-28 Superseded coverage guidance
+
+The [earlier draft](evaluations/reports/v1.1.1.md#decision-under-test) tried to qualify recommendations from an excerpt. A later candidate passed the source comparisons but still used a categorical missing-test heading in an installed handoff. The [release comparison](evaluations/reports/v1.1.1.md#removing-and-replacing-the-guidance) explains why the [replacement rule](#2026-12-28-heading-and-action) covers both the heading and the action. The earlier advice to hold a draft applied to that wording.
+
+### 2026-12-28 Heading and action
+
+The [1.1.1 replacement](evaluations/reports/v1.1.1.md#final-matched-comparison) supersedes the [earlier approach](#2026-12-28-superseded-coverage-guidance). Ask what the reviewer actually asserted and what they asked the maintainer to do. A missing-test heading followed by “add one if absent” still overstates the evidence.
+
+**Conditional.** In the [removal trial](evaluations/reports/coverage-pilot.md#results) both versions passed all eight structured checks. With the rule versus without it, acceptable prose advice was 10/10 versus 3/10 initially, 2/2 versus 0/2 on selected repeats and 4/4 versus 2/4 on reserved identifier cases. Two model reviewers agreed on all 32 prose judgments. They used the same [rubric](evaluations/RUBRIC.md#coverage-advice). This is evidence of harm from removal in these cases. It does not establish general reliability. The identifier cases are now known controls.
+
+## Coordinator verification depth and adversarial review
+
+**2026-12-28 · Retained** — Keep the [conditional link](plugin/skills/project-realignment/SKILL.md#choose-the-depth-of-verification) to the [adversarial guide](plugin/skills/project-realignment/references/adversarial.md). A routine fix needs its expected result and a boundary. Escalate on request or when interacting fixes, uncertain benefits or a suspect check could change the decision.
+
+- **Inconclusive for removal.** The [source comparison](evaluations/reports/coordinator-depth.md#does-the-paragraph-change-the-answer) supplied the guide to both versions. Each made 10/10 acceptable initial decisions and 2/2 on the reserved cases. One planning answer per version exceeded the word limit. The tie cannot tell us whether the guide would be discovered without the link.
+- **Conditional.** The [installed coordinator](evaluations/reports/coordinator-depth.md#what-the-installed-coordinator-did) was explicitly selected in eight CLI sessions. It read the guide in six, skipped it in two and made eight acceptable recommendations. Only the released version was installed in this trial. Automatic selection and execution of the plans remain untested here.
+- **Reconsider when** a consequential miss recurs or a proposed edit changes access to the guide. Compare installed versions with and without the link using the [depth procedure](evaluations/README.md#test-the-choice-of-verification-depth). Pair a direct label fix with the duplicate-receipt interaction. Score the [decision](evaluations/RUBRIC.md#coordinator-decisions) separately from guide access.
