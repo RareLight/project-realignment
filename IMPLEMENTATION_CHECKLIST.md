@@ -1,5 +1,7 @@
 # Project Realignment implementation checklist
 
+The [draft decision register](DECISIONS.md#missing-tests-and-incomplete-inventories) records the evidence and limits behind the coverage rule.
+
 **Coordinator and Code Review pilots complete.** Keep the current [conditional guidance](plugin/skills/project-realignment/references/adversarial.md). The [evaluation report](evaluations/reports/coordinator-depth.md) records ten paired decisions, two reserved examples and eight installed checks. The [Code Review pilot](evaluations/reports/coverage-pilot.md) supports retaining the coverage rule in 1.1.1. Use the [shared protocol](https://github.com/RareLight/regression-lab/blob/4d29be146399fbf60a21b73fa0225eb28a72ce35/EXPERIMENTS.md) for development. The installed skills remain independent of Regression Lab.
 
 ## 1. Check when the coordinator recommends an experiment
