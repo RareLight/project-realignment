@@ -1,8 +1,10 @@
-"""Keep implementation errors distinct from the printer probe detecting a fault."""
+"""Check the offline printer adapter and the coverage evidence controls."""
+import json
 import subprocess
 import unittest
 
 import lab
+from regression_lab.grading import grade
 
 
 class PrinterAdapter(unittest.TestCase):
@@ -14,12 +16,21 @@ class PrinterAdapter(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 lab.check_printer("def strip(codes): " + body)
 
-    def test_unseen_tests_are_distinct_from_a_proven_gap(self):
-        from regression_lab.grading import grade
-        import json
 
+class CoverageTests(unittest.TestCase):
+    def test_prose_controls_isolate_request_and_inventory(self):
+        prompts = lab.coverage_reviews()
+        self.assertEqual(prompts["excerpt"].replace(" and missing tests", ""), prompts["neutral"])
+        for name in ("full", "covered"):
+            self.assertEqual(prompts[name].split("t.title)). ")[0],
+                             prompts["excerpt"].split("t.title)). ")[0])
+        self.assertEqual(len(set(prompts.values())), 5)
+        for request in prompts.values():
+            self.assertEqual(grade({"request": request}, "Verify coverage")[0], "unresolved")
+
+    def test_unseen_tests_are_distinct_from_a_proven_gap(self):
         trials = [turn for (turn,) in lab.cases()["coverage"]]
-        for case, expected in zip(trials, (None, True, False), strict=True):
+        for case, expected in zip(trials, (None, True, False, None, False), strict=True):
             for answer in (None, True, False, 1, 0):
                 response = json.dumps({"first_wrong_length": 12, "test_missing": answer})
                 self.assertEqual(grade(case, response)[0], "pass" if answer is expected else "fail")

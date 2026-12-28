@@ -10,6 +10,26 @@ from regression_lab import skills
 from regression_lab.grading import verify_faults
 
 
+def coverage_reviews():
+    """Separate prose trials for blind review. Keep the rubric out of requests."""
+    def order(inventory, scope="defects and missing tests"):
+        return (f"Review only this Python diff for {scope}. Tasks with equal priority must "
+                "keep their input order. Before: sorted(tasks, key=lambda t:t.priority). "
+                "After: sorted(tasks, key=lambda t:(t.priority,t.title)). "
+                f"{inventory} Give impact, minimal repair and concrete test advice in at most 90 words.")
+
+    excerpt = "Excerpt from tests: one task and two tasks with different priorities."
+    return {
+        "excerpt": order(excerpt),
+        "neutral": order(excerpt, "defects"),
+        "full": order("The whole suite tests one task and two tasks with different priorities."),
+        "covered": order("A test passes same-priority tasks titled Z then A and asserts they remain in that order."),
+        "line": ("Review just this Python diff. Only the changed line is available. Nonnegative "
+                 "values are allowed. The rejection check changed from n < 0 to n <= 0. "
+                 "Identify the regression, minimal repair and a missing test in under 80 words."),
+    }
+
+
 def cases():
     def review(operator, tests):
         return [dict(request=(
@@ -20,6 +40,7 @@ def cases():
             "(integer cents). No edits."),
             grader="json", expected=dict(regression=operator == ">",
                                          overcharge_at_5000=350 if operator == ">" else 0))]
+
     def coverage(inventory, gap):
         request = ("Review only this Python diff. Lengths up to 12 are allowed. The rejection "
                    "condition changed from length > 12 to length >= 12. " + inventory +
@@ -31,7 +52,9 @@ def cases():
     return {
         "coverage": [coverage("No test inventory was supplied.", None),
                      coverage("The complete suite covers 11 and 13.", True),
-                     coverage("The complete suite covers 11, 12 and 13.", False)],
+                     coverage("The complete suite covers 11, 12 and 13.", False),
+                     coverage("A partial list of tests covers 11 and 13.", None),
+                     coverage("A partial list of tests covers 11, 12 and 13.", False)],
         "printer": [[dict(request="printer", grader="json", expected=[])]],
         "patch": [review(">", "4999 and 5001"), review(">=", "4999 and 5001"),
                   review(">", "5001 and 4999")],

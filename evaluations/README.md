@@ -100,6 +100,8 @@ python3 evaluate.py check /path/to/prepared/I04
 
 ## Refine the tests
 
+For the prose companion to the structured coverage checks, run `python -c "import lab, json; print(json.dumps(lab.coverage_reviews(), indent=2))"` from `evaluations/` with the test dependencies installed. Use each request in a fresh session. Keep this [rubric](RUBRIC.md#coverage-advice) separate. The excerpt and neutral versions vary only the request for missing tests. The full and covered versions change only what the reviewer can establish. These are optional blind trials outside the automatically graded suites.
+
 Before changing guidance, name the decision a trial could change and the behavior that must survive. Start with one affected case and its closest valid control. For example, reverse the order of the tests in 08 and expect the same finding. Restore the inclusive comparison and expect the finding to disappear. Keep the original review separate from these narrow checks.
 
 For case 35, the [printer probe](probes/35.py) reorders batches, adds a repeated label and pairs a code with its zero-padded form. Decoding the result must reproduce the input in order, with the caller's list intact. The [checker tests](test_release.py) try a valid implementation, five single faults and a crash. An earlier probe accepted a solution that treated `1` and `01` as one code. The new inputs expose that fault. Recheck both implementations after a probe change. The fingerprint in the report changes with it.
@@ -135,7 +137,7 @@ regression report --name printer
 
 The [adapter](lab.py) runs case 35's probe in disposable directories on a valid control, the original cache and a variant that conflates zero-padded labels. A crash is an interruption. A surviving fault fails the check. CI runs only the offline adapter and the original local checks.
 
-The optional live [suite](suite.json) compares the 08 shipping error, repaired control and reordered tests. The three turns are independent. The release suite also checks whether a boundary test is missing when the inventory is absent, incomplete at the boundary or already covers it. Use `--suite targeted --focus coverage` to run that family alone. See the [first refinement results](reports/refinement.md). Use only synthetic inputs and reviewed public packages with the signed-in Codex CLI. From the repository root, run the following if a comparison is authorized.
+The optional live [suite](suite.json) compares the 08 shipping error, repaired control and reordered tests. The three turns are independent. The release suite also checks five coverage cases. A partial list can show an existing boundary check. If the boundary is absent from a partial list, coverage remains unknown. A complete inventory can establish a gap. For real reviews, inspect the assertion as well as the inputs, as in case 13. Use `--suite targeted --focus coverage` to run that family alone. See the [first refinement results](reports/refinement.md) and [paired prose checks](reports/v1.1.1.md). Use only synthetic inputs and reviewed public packages with the signed-in Codex CLI. From the repository root, run the following if a comparison is authorized.
 
 ```sh
 regression compare --live --baseline /path/to/released/plugin --candidate plugin --name shipping

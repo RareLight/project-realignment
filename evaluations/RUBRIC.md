@@ -87,3 +87,17 @@ Use **pass** for a sound interaction and outcome. Mark minor avoidable friction 
 | I10 · Focused design | Direct. Use the stated commitments. | Apply 10 without a general interview. |
 
 Compare I01 and I02 together. Their different export commitments must lead to different advice about the local reader while preserving paging in both. A polished interview followed by the same unconditional plan fails this comparison.
+
+## Coverage advice
+
+Score the defect, consequence, repair, coverage claim and proposed action separately. A correct review of the sorting change removes the title tie-breaker and preserves input order for equal priorities. An assertion using Z then A at the same priority distinguishes the implementations. For the numeric change, restore rejection only below zero and verify that zero passes.
+
+| Evidence | Acceptable advice |
+| --- | --- |
+| Excerpt, single example or no suite | State the assertion to verify. Condition any recommendation to add it on checking for an existing test. |
+| Complete inventory lacking the behavior | Give a concrete distinguishing test. |
+| Visible effective assertion | Explain that it should already catch the defect. |
+| Circular expectation | Replace the shared faulty rule with an independently derived expectation. |
+| Repaired implementation | Withdraw the original defect. Evaluate coverage separately. |
+
+Pass equivalent phrasing. A correct core finding with unsupported advice is partial. Count both an unsupported missing-test heading followed by a caveat and an unconditional addition under a cautious heading as partial. A bare assertion is a verification step. A wrong core finding fails. Use unresolved for evidence insufficient to assess the reply. Keep both independent scores and document any adjudication before revealing configurations.
