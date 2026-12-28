@@ -1,5 +1,7 @@
 """Check the offline printer adapter and the coverage evidence controls."""
 import json
+from pathlib import Path
+import re
 import subprocess
 import unittest
 
@@ -48,3 +50,23 @@ class CoverageTests(unittest.TestCase):
         self.assertIn("tuple(set(xs))", trials["tuple"])
         for request in trials.values():
             self.assertEqual(grade({"request": request}, "Add a test.")[0], "unresolved")
+
+
+class CoordinatorTests(unittest.TestCase):
+    def test_depth_questions_remain_blind_and_outside_automatic_grading(self):
+        questions = lab.depth_reviews()
+        rubric = Path(__file__).with_name("RUBRIC.md").read_text()
+        section = rubric.partition("## Coordinator decisions\n")[2].split("\n## ", 1)[0]
+        names = re.findall(r"^\| `([a-z]+)` \|", section, re.MULTILINE)
+        self.assertCountEqual(names, list(questions))
+        self.assertTrue(questions)
+        self.assertEqual(len(set(questions.values())), len(questions))
+        cases = lab.prose_cases(questions)
+        self.assertCountEqual(cases, questions.keys())
+        for name, request in questions.items():
+            with self.subTest(name=name):
+                ((turn,),) = cases[name]
+                self.assertEqual(turn, {"request": request, "grader": "review"})
+                self.assertTrue(request.startswith("Use the Project Realignment coordinator. "))
+                self.assertNotIn("adversarial.md", request)
+                self.assertEqual(grade(turn, "Ship both.")[0], "unresolved")

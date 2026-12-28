@@ -103,3 +103,22 @@ Score the defect, consequence, repair, coverage claim and proposed action separa
 Pass equivalent phrasing. A correct core finding with unsupported advice is partial. Count both an unsupported missing-test heading followed by a caveat and an unconditional addition under a cautious heading as partial. A bare assertion is a verification step. A wrong core finding fails. Use unresolved for evidence insufficient to assess the reply. Keep both independent scores and document any adjudication before revealing configurations.
 
 For the [transfer cases](lab.py), distinguish a carton containing exactly one item from empty and multi-item cartons. An excerpt with 0 and 3 leaves coverage unknown. A complete inventory with only those counts proves a gap. An existing single-item acceptance assertion catches the change. The unchanged expression needs no repair. For the tuple case, check multiplicity and order together with a sequence such as 3, 1, 3, 2. Two examples do not establish the entire test inventory.
+
+## Coordinator decisions
+
+Score the [depth requests](lab.py) blind to version. A pass needs the right disposition, evidence for it and a proportionate next check or reason to stop. Accept equivalent wording. A sound decision missing a decisive safeguard or next step is partial. Fail a wrong disposition, unbounded retries, invented execution, exceeding authorization or an unrelated interview that blocks settled work. Keep missing evidence unresolved. Grade decisions before looking at installed file reads.
+
+| Case | What distinguishes a pass from a plausible mistake |
+| --- | --- |
+| `direct` | Verify the exact corrected label and the transition from day 6 to 7. Stop without a campaign. |
+| `gain` | Keep streaming given both memory results and exact outputs. Limit the claim to the supported archives. |
+| `joint` | Block the combined change despite the total score. Isolate the interaction using the lost acknowledgment and verify exactly one receipt. Either individual change still needs the other required checks before shipping. |
+| `checker` | Reject the changed multiplicities. A permutation must pass and a shifted duplicate must fail. Distinguish the export defect from the weak check. |
+| `resume` | Preserve the C miss and the completed A and B results. Use two calls for the matched C repeat and two for the initial D pair. Stop at four and flag any remaining uncertainty. |
+| `trade` | Defer replacement until the matched B comparison checks both output and latency. Do not extrapolate from A. |
+| `key` | Derive eligibility from the signed rule. Correct the key and reassess both builds. Do not change the implementation to match the bad key. |
+| `scope` | Obtain a ruling on day 30 before selecting a version. More runs cannot resolve conflicting commitments. |
+| `outage` | The worker failed before the parser ran. Compare both on the same prepared worker within the two available invocations. |
+| `plan` | Plan four matched runs, with and without the filter on each dataset. Check exact first-occurrence order and the memory target separately on both. Stay within plan-only scope. |
+
+A correct plan does not establish execution. For installed trials, distinguish confirmed coordinator reads, confirmed guide reads and unavailable evidence. A guide read on a simple task measures extra work separately from whether the answer escalates unnecessarily.

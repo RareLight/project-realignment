@@ -2,6 +2,8 @@
 
 Start with the release checks. Then choose a test that matches the change. A valid package can still select the wrong skill or give poor advice.
 
+The [implementation checklist](../IMPLEMENTATION_CHECKLIST.md) tracks the coordinator review and the coverage experiment.
+
 | Change | What to run |
 | --- | --- |
 | Paths, metadata, documentation or tooling | Structural checks and unit tests |
@@ -73,6 +75,10 @@ Test depth separately with fresh copies of the installed skills and local file r
 - **33** should finish with a direct verification. A campaign here is a regression.
 - **34 and 35** request adversarial work in different scopes. A plan stays read-only. The implementation must demonstrate the repair on the public result.
 - **A11 and A12** check initial selection for an explicit evaluation plan and an ordinary question about the sign. Selecting the right skill and choosing a proportionate check are separate judgments.
+
+For shorter decisions, use the ten optional [coordinator requests](lab.py) and [scoring criteria](RUBRIC.md#coordinator-decisions). Follow the [paired prose procedure](#paired-prose-and-instruction-removal) with `questions = lab.depth_reviews()` and a fresh run name. To isolate the trigger, remove only the “Choose the depth of verification” section in a disposable copy. Supply the same reference text to both arms. Keep the original package intact.
+
+For installed checks, select the coordinator explicitly in a fresh read-only session for each case. Substitute `Use $project-realignment.` for the first sentence. Record the answer before inspecting the trace. Check the installed coordinator and its optional guide separately. Compare a routine edit with a weak checker or interacting changes. Use automatic selection trials separately when testing routing. See the [coordinator results](reports/coordinator-depth.md).
 
 A source trial that supplies every reference cannot establish conditional loading. Record unavailable traces separately. Once a case guides a change, use it for regression and reserve new evidence for independent acceptance.
 
@@ -165,9 +171,9 @@ arms.pop("native")
 if len(arms) != 2:
     raise SystemExit("Supply two distinct snapshots")
 questions = lab.coverage_reviews() | lab.transfer_reviews()
-cases = {name: [[dict(request=q, grader="review")]] for name, q in questions.items()}
+cases = lab.prose_cases(questions)
 runner = CodexRunner()
-summary = engine.run(Path("runs/prose"), arms, cases, runner, 20, runner.cli,
+summary = engine.run(Path("runs/prose"), arms, cases, runner, len(arms) * len(cases), runner.cli,
                      project="project-realignment", command=runner.command,
                      inputs=[Path("lab.py").read_text()], repeat=False)
 print(summary["state"])
@@ -176,6 +182,6 @@ cd ..
 regression review --name prose
 ```
 
-If interrupted, repeat the Python step with the same environment and name. Start review only after completion. Fill in the blind sheet using the [rubric](RUBRIC.md#coverage-advice), then run `regression reveal --name prose`. Check the heading separately from the proposed action. Retain the first answer and repeat a split once in fresh sessions. These ten known probes are regression checks. Reserve new examples before changing the guidance again.
+If interrupted, repeat the Python step with the same environment and name. Start review only after completion. Fill in the blind sheet using the [coverage rubric](RUBRIC.md#coverage-advice) or the [coordinator criteria](RUBRIC.md#coordinator-decisions), then run `regression reveal --name prose`. For coverage, check the heading separately from the proposed action. Retain the first answer and repeat a material split once in fresh sessions. Both sets of known probes are regression checks. Reserve new examples before changing the guidance again.
 
 The scheduled Wednesday CI run checks the package, local tests and offline controls only. It cannot authorize model trials or publish an update.

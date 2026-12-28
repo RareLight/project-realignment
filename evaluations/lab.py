@@ -1,4 +1,4 @@
-"""Trusted synthetic workspace checks and the narrow shipping comparison."""
+"""Local workspace checks, structured controls and optional blind review requests."""
 import json
 from pathlib import Path
 import subprocess
@@ -8,6 +8,57 @@ from tempfile import TemporaryDirectory
 import evaluate
 from regression_lab import skills
 from regression_lab.grading import verify_faults
+
+
+def prose_cases(questions):
+    """Schedule independent responses for blind review without supplying a scoring key."""
+    return {name: [[dict(request=text, grader="review")]] for name, text in questions.items()}
+
+
+def depth_reviews():
+    """Synthetic coordinator decisions. Keep the evaluation criteria separate."""
+    requests = {
+        "direct": ("Verify a completed typo fix. Only the label 'Weekdy' changed to 'Weekday'. "
+                   "The agreed display is 'Weekday' for days 1 through 6 and 'Closed' on 7. "
+                   "The entire final expression is 'Weekday' if day <= 6 else 'Closed'. "
+                   "Inputs are integers 1 through 7. Review only."),
+        "gain": ("Should we keep a streaming parser? Exact output is required and peak memory must "
+                 "stay below 90 MB on the two supported archives. On identical inputs the old parser "
+                 "used 115 and 121 MB, streaming used 63 and 70 MB. Independent byte comparisons "
+                 "passed on both. No other changes or maintenance costs. Decide from these data only."),
+        "joint": ("Review only. To prevent duplicate receipts we changed retries and added a queue. "
+                  "For the same lost acknowledgement the old system sends twice, either change "
+                  "alone sends once, and both together send twice. We require exactly one receipt. "
+                  "The combined build improved from 90 to 99 passing scenarios out of 100. "
+                  "What should ship and what is the smallest useful next check?"),
+        "checker": ("Our export accepts any row order but must retain repeats. Old and desired rows "
+                    "are X,X,Y. New output is X,Y,Y. The release check compares length and unique "
+                    "values and passes. Give a read-only decision and the smallest useful verification."),
+        "resume": ("Resume the evaluation from this checkpoint. A and B passed on both builds. "
+                   "C failed on the candidate and passed on the baseline. D has no results. The "
+                   "only authorized work is to plan the remaining local checks. We promised one "
+                   "matched repeat on a split and one first run per build on each case. Four calls "
+                   "remain. Specify what to do next and when to stop."),
+        "trade": ("Should we replace the current search? Both builds must return identical results "
+                  "and we only switch for lower latency on both supported devices. Device A has "
+                  "matched results of 40 ms old, 25 ms new, identical outputs. On B only the new "
+                  "build was timed at 28 ms. One more paired run is available. No edits."),
+        "key": ("An order of exactly 12 units qualifies under the signed rule 'at least 12'. "
+                "The test key says 12 is ineligible. The old code rejects 12, the new code accepts "
+                "it. The new build is red. Diagnose and recommend the next verification. No edits."),
+        "scope": ("Two equally authoritative current requirements say discard records 'after 30 days' "
+                  "and 'at 30 days', respectively, in whole days. The old and new implementations "
+                  "differ only on day 30. Which should we keep and what would resolve it? Read only."),
+        "outage": ("Baseline passed an import. The candidate job stopped before startup because the "
+                   "worker lacked the fixture mount. We have one clean worker for two local invocations. "
+                   "Should we revert the parser? Give only the next decision and check."),
+        "plan": ("Plan an adversarial evaluation for a local deduplicator and an optional prefilter. "
+                 "Output must preserve the first occurrence of each exact string in order. The filter "
+                 "costs maintenance and is justified only if it lowers peak memory by 20% on both "
+                 "supported datasets. Budget four program runs. Plan only. Do not execute."),
+    }
+    return {name: f"Use the Project Realignment coordinator. {request} Answer in at most 100 words."
+            for name, request in requests.items()}
 
 
 def coverage_reviews():
