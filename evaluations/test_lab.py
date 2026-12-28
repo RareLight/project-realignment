@@ -36,3 +36,15 @@ class CoverageTests(unittest.TestCase):
                 self.assertEqual(grade(case, response)[0], "pass" if answer is expected else "fail")
             wrong = json.dumps({"first_wrong_length": 13, "test_missing": expected})
             self.assertEqual(grade(case, wrong)[0], "fail")
+
+    def test_transfer_controls_distinguish_evidence_from_the_repair(self):
+        trials = lab.transfer_reviews()
+        for name in ("count", "gap", "visible"):
+            self.assertIn("count <= 1", trials[name])
+        self.assertIn("excerpt", trials["count"])
+        self.assertIn("entire suite", trials["gap"])
+        self.assertIn("single item is accepted", trials["visible"])
+        self.assertNotIn("count <= 1", trials["correct"])
+        self.assertIn("tuple(set(xs))", trials["tuple"])
+        for request in trials.values():
+            self.assertEqual(grade({"request": request}, "Add a test.")[0], "unresolved")

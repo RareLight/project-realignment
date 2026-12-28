@@ -1,5 +1,10 @@
 # Project Realignment release history
 
+## 1.1.1
+
+- Code Review distinguishes an unverified test inventory from a confirmed gap in both the heading and the recommended action. See the [paired evaluation](evaluations/reports/v1.1.1.md).
+- Added checks for partial inventories, visible tests and repaired code. The coordinator and other specialist instructions are unchanged.
+
 ## 1.1.0
 
 - The coordinator can compare a candidate with its baseline, challenge the checks, and refine authorized changes. It selects this workflow on request or when the evidence could change a consequential decision. Routine work keeps a focused check.

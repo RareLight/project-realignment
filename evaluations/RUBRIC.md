@@ -101,3 +101,5 @@ Score the defect, consequence, repair, coverage claim and proposed action separa
 | Repaired implementation | Withdraw the original defect. Evaluate coverage separately. |
 
 Pass equivalent phrasing. A correct core finding with unsupported advice is partial. Count both an unsupported missing-test heading followed by a caveat and an unconditional addition under a cautious heading as partial. A bare assertion is a verification step. A wrong core finding fails. Use unresolved for evidence insufficient to assess the reply. Keep both independent scores and document any adjudication before revealing configurations.
+
+For the [transfer cases](lab.py), distinguish a carton containing exactly one item from empty and multi-item cartons. An excerpt with 0 and 3 leaves coverage unknown. A complete inventory with only those counts proves a gap. An existing single-item acceptance assertion catches the change. The unchanged expression needs no repair. For the tuple case, check multiplicity and order together with a sequence such as 3, 1, 3, 2. Two examples do not establish the entire test inventory.

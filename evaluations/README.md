@@ -145,3 +145,37 @@ regression resume --live --name shipping
 ```
 
 Use resume after a pause or interruption. Identical Markdown is evaluated once. The installed CLI smoke check for this migration paused after one response and resumed to six passing first attempts across native and released guidance. No change in review quality can be inferred from those ties. Retain the full behavioral projects, installation checks and interviews for release decisions.
+
+### Paired prose and instruction removal
+
+From the repository root, use the reviewed release as the baseline. Change one instruction in a disposable candidate. For an ablation, delete only the instruction under test. Keep the other skills, cases, tools, model and settings fixed. Score the original and modified copies before revealing their labels. Include the defect, a nearby valid case and a case where an effective assertion is already visible.
+
+To run the optional prose trials with an authorized ChatGPT login, replace the baseline path and use a fresh run name. This sends public skill Markdown and synthetic requests. It does not send the rubric. The existing automatic release suite stays separate so ordinary checks do not require a human verdict.
+
+```sh
+cd evaluations
+python - <<'PY'
+from pathlib import Path
+import lab
+from regression_lab import engine
+from regression_lab.codex import CodexRunner
+
+arms = lab.arms(Path("/path/to/released/plugin"), Path("../plugin"))
+arms.pop("native")
+if len(arms) != 2:
+    raise SystemExit("Supply two distinct snapshots")
+questions = lab.coverage_reviews() | lab.transfer_reviews()
+cases = {name: [[dict(request=q, grader="review")]] for name, q in questions.items()}
+runner = CodexRunner()
+summary = engine.run(Path("runs/prose"), arms, cases, runner, 20, runner.cli,
+                     project="project-realignment", command=runner.command,
+                     inputs=[Path("lab.py").read_text()], repeat=False)
+print(summary["state"])
+PY
+cd ..
+regression review --name prose
+```
+
+If interrupted, repeat the Python step with the same environment and name. Start review only after completion. Fill in the blind sheet using the [rubric](RUBRIC.md#coverage-advice), then run `regression reveal --name prose`. Check the heading separately from the proposed action. Retain the first answer and repeat a split once in fresh sessions. These ten known probes are regression checks. Reserve new examples before changing the guidance again.
+
+The scheduled Wednesday CI run checks the package, local tests and offline controls only. It cannot authorize model trials or publish an update.

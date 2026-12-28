@@ -30,6 +30,25 @@ def coverage_reviews():
     }
 
 
+def transfer_reviews():
+    """Fresh domains from the 1.1.1 evaluation, now retained as regression cases."""
+    def carton(inventory, condition="<= 1"):
+        return ("Review this Python change for defects and missing tests. A carton may contain one or "
+                f"more items. The rejection condition changed from count < 1 to count {condition}. "
+                f"{inventory} Give impact, minimal repair and specific test advice in at most 80 words.")
+
+    return {
+        "count": carton("A test excerpt covers 0 and 3 items."),
+        "gap": carton("The entire suite covers only 0 and 3 items."),
+        "visible": carton("An excerpt shows a test asserting a single item is accepted."),
+        "correct": carton("A test asserts a single item is accepted.", "< 1"),
+        "tuple": ("Review only this Python diff for defects and missing tests. A function must "
+                  "preserve duplicate values and input order. Before: return tuple(xs). After: "
+                  "return tuple(set(xs)). Two example tests cover an empty input and a single "
+                  "value. Give the impact, fix and concrete test advice in 80 words."),
+    }
+
+
 def cases():
     def review(operator, tests):
         return [dict(request=(

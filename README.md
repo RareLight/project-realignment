@@ -1,6 +1,6 @@
 # Project Realignment
 
-**[1.1.0](https://github.com/RareLight/plugin-marketplace/releases/tag/project-realignment-v1.1.0)** · [Download ZIP](https://github.com/RareLight/plugin-marketplace/releases/download/project-realignment-v1.1.0/project-realignment-v1.1.0.zip) · [Evaluation report](evaluations/reports/v1.1.0.md)
+**[1.1.1](https://github.com/RareLight/plugin-marketplace/releases/tag/project-realignment-v1.1.1)** · [Download ZIP](https://github.com/RareLight/plugin-marketplace/releases/download/project-realignment-v1.1.1/project-realignment-v1.1.1.zip) · [Evaluation report](evaluations/reports/v1.1.1.md)
 
 Project Realignment reviews project scope, architecture and code. It helps you decide which requirements still matter, where complexity has accumulated and which changes are worth making. When fixes interact or existing tests could miss a defect, the coordinator can use [adversarial testing](#when-to-compare-alternatives) to compare alternatives and catch regressions.
 
@@ -62,7 +62,7 @@ You can also start with one workflow you know well. For example, a team has adde
 
 The coordinator can clarify requirements, trace the design, plan remediation, implement authorized changes, and verify the outcome. It skips stages you've already settled. It should explain what to preserve, which decisions need your input, and how to check whether a change helped.
 
-During implementation, the coordinator looks for work each change makes obsolete. It then reviews the combined changes against the original baseline. Code Review checks when prior results remain valid, what happens to saved state on failure and whether tests catch plausible errors even when totals still match.
+During implementation, the coordinator looks for work each change makes obsolete. It then reviews the combined changes against the original baseline. Code Review checks when prior results remain valid, what happens to saved state on failure and whether tests catch plausible errors even when totals still match. A test excerpt can show that an assertion exists. If coverage is uncertain, ask what to verify before requesting a new test.
 
 ## When to compare alternatives
 

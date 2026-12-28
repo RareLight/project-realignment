@@ -58,5 +58,11 @@
     "code-review": 590,
     "invariant-scope-review": 479,
     "project-realignment": 1041
+  },
+  "1.1.1": {
+    "architecture-review": 550,
+    "code-review": 591,
+    "invariant-scope-review": 479,
+    "project-realignment": 1041
   }
 }
