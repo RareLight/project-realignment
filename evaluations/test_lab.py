@@ -51,6 +51,26 @@ class CoverageTests(unittest.TestCase):
         for request in trials.values():
             self.assertEqual(grade({"request": request}, "Add a test.")[0], "unresolved")
 
+    def test_identifier_examples_distinguish_a_gap_from_an_effective_assertion(self):
+        prompts = lab.identifier_reviews()
+        for name in ("fragment", "complete", "effective"):
+            self.assertIn("After: s.strip('#').", prompts[name])
+        self.assertEqual(prompts["effective"].replace("s.strip('#')", "s.removeprefix('#')"),
+                         prompts["unchanged"])
+        self.assertEqual(prompts["fragment"].replace("A test excerpt shows checks for",
+                                                    "The entire suite checks only"),
+                         prompts["complete"])
+
+        # Both simple inputs pass under the defect. The visible assertion must catch it.
+        self.assertIn("'A' and '#A'", prompts["complete"])
+        for value in ("A", "#A"):
+            self.assertEqual(value.strip("#"), "A")
+            self.assertEqual(value.removeprefix("#"), "A")
+        value, expected = "##A#", "#A#"
+        self.assertIn(f"assert clean({value!r}) == {expected!r}", prompts["effective"])
+        self.assertNotEqual(value.strip("#"), expected)
+        self.assertEqual(value.removeprefix("#"), expected)
+
 
 class CoordinatorTests(unittest.TestCase):
     def test_depth_questions_remain_blind_and_outside_automatic_grading(self):

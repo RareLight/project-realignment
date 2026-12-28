@@ -1,6 +1,6 @@
 # Project Realignment implementation checklist
 
-**Coordinator review complete.** Keep the current [conditional guidance](plugin/skills/project-realignment/references/adversarial.md). The [evaluation report](evaluations/reports/coordinator-depth.md) records ten paired decisions, two reserved examples and eight installed checks. The separate [Code Review pilot](#3-pilot-the-protocol-on-code-review) is next. Use the [shared protocol](https://github.com/RareLight/regression-lab/blob/4d29be146399fbf60a21b73fa0225eb28a72ce35/EXPERIMENTS.md) for development. The installed skills remain independent of Regression Lab.
+**Coordinator and Code Review pilots complete.** Keep the current [conditional guidance](plugin/skills/project-realignment/references/adversarial.md). The [evaluation report](evaluations/reports/coordinator-depth.md) records ten paired decisions, two reserved examples and eight installed checks. The [Code Review pilot](evaluations/reports/coverage-pilot.md) supports retaining the coverage rule in 1.1.1. Use the [shared protocol](https://github.com/RareLight/regression-lab/blob/4d29be146399fbf60a21b73fa0225eb28a72ce35/EXPERIMENTS.md) for development. The installed skills remain independent of Regression Lab.
 
 ## 1. Check when the coordinator recommends an experiment
 
@@ -19,15 +19,15 @@ The coordinator chooses depth and scope. The optional guide covers controls, mat
 
 ## 3. Pilot the protocol on Code Review
 
-- [ ] Use the [1.1.1 results](evaluations/reports/v1.1.1.md) as known controls. Define the expected decision using the [coverage rubric](evaluations/RUBRIC.md#coverage-advice). Reserve a fresh domain before tuning. Keep grading keys out of the requests.
-- [ ] Compare the released skill with a disposable copy that omits or varies the coverage instruction. Hold the implementation and settings fixed. Vary only the available evidence between an excerpt, an effective assertion and a complete inventory with a gap.
-- [ ] Run the [structured controls and paired prose checks](evaluations/README.md#paired-prose-and-instruction-removal). Score diagnosis, heading and proposed action separately before revealing versions. Challenge the grader with correct reasoning followed by an unsupported request to add a test.
-- [ ] Preserve first attempts and review disagreements. Repeat consequential differences within the declared limit. Verify the frozen choice on unseen examples and check adjacent valid cases. Replace any reserved case used to guide another edit.
+- [x] Use the [1.1.1 results](evaluations/reports/v1.1.1.md) as known controls. Define the expected decision using the [coverage rubric](evaluations/RUBRIC.md#coverage-advice). Reserve a fresh domain before tuning. Keep grading keys out of the requests.
+- [x] Compare the released skill with a disposable copy that omits or varies the coverage instruction. Hold the implementation and settings fixed. Vary only the available evidence between an excerpt, an effective assertion and a complete inventory with a gap.
+- [x] Run the [structured controls and paired prose checks](evaluations/README.md#paired-prose-and-instruction-removal). Score diagnosis, heading and proposed action separately before revealing versions. Challenge the grader with correct reasoning followed by an unsupported request to add a test.
+- [x] Preserve first attempts and review disagreements. Repeat consequential differences within the declared limit. Verify the frozen choice on unseen examples and check adjacent valid cases. Replace any reserved case used to guide another edit.
 
 ## 4. Close the Code Review pilot
 
-- [ ] Retain the smallest diagnostic case and valid control in the appropriate behavior, activation or interview suite. Update the local rubric and test counts where affected. Check that the new regression distinguishes the failure from the repair.
-- [ ] Follow the [validation guide](evaluations/README.md) for affected checks. If skill text changes, verify the installed candidate and coordinate a handoff with the marketplace. Keep source-text results and observed selection separate.
-- [ ] Record the decision, exact snapshots, gains, losses, remaining uncertainty and next action in a sanitized evaluation report. Send recurring procedural problems to the framework review. Keep release decisions under the [project's release process](CONTRIBUTING.md#prepare-a-release).
+- [x] Retain the smallest diagnostic case and valid control in the appropriate behavior, activation or interview suite. Update the local rubric and test counts where affected. Check that the new regression distinguishes the failure from the repair.
+- [x] Follow the [validation guide](evaluations/README.md) for affected checks. If skill text changes, verify the installed candidate and coordinate a handoff with the marketplace. Keep source-text results and observed selection separate.
+- [x] Record the decision, exact snapshots, gains, losses, remaining uncertainty and next action in a sanitized evaluation report. Send recurring procedural problems to the framework review. Keep release decisions under the [project's release process](CONTRIBUTING.md#prepare-a-release).
 
-On interruption, record the last completed check and next decision here. Keep private run names, review sheets and resume details in the ignored evaluation directory.
+The four identifier controls are now retained in [lab.py](evaluations/lab.py). The released guidance passed all ten initial decisions and four reserved cases. No packaged files changed, so no new install, marketplace handoff or release was needed. The [pilot report](evaluations/reports/coverage-pilot.md) records the stopping decision and conditions for reconsidering it.

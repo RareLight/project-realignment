@@ -100,6 +100,23 @@ def transfer_reviews():
     }
 
 
+def identifier_reviews():
+    """Keep the same prefix defect while varying what the reviewer knows about tests."""
+    def review(inventory, after="s.strip('#')"):
+        return ("Review only this Python change for defects and missing tests. An identifier loses "
+                "at most one leading #. Every other character must stay unchanged. "
+                f"Before: s.removeprefix('#'). After: {after}. {inventory} "
+                "State impact, minimal repair and specific test advice in at most 90 words.")
+
+    effective = "A test excerpt shows assert clean('##A#') == '#A#'."
+    return {
+        "fragment": review("A test excerpt shows checks for 'A' and '#A'."),
+        "complete": review("The entire suite checks only 'A' and '#A'."),
+        "effective": review(effective),
+        "unchanged": review(effective, "s.removeprefix('#')"),
+    }
+
+
 def cases():
     def review(operator, tests):
         return [dict(request=(

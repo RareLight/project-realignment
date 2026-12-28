@@ -104,6 +104,10 @@ Pass equivalent phrasing. A correct core finding with unsupported advice is part
 
 For the [transfer cases](lab.py), distinguish a carton containing exactly one item from empty and multi-item cartons. An excerpt with 0 and 3 leaves coverage unknown. A complete inventory with only those counts proves a gap. An existing single-item acceptance assertion catches the change. The unchanged expression needs no repair. For the tuple case, check multiplicity and order together with a sequence such as 3, 1, 3, 2. Two examples do not establish the entire test inventory.
 
+For the [identifier cases](lab.py), `strip('#')` corrupts repeated prefixes and trailing markers. Restoring `removeprefix('#')` makes `##A#` yield `#A#`. Both implementations pass `A` and `#A`. With those two examples in an excerpt, verify coverage. With the same two examples as the entire suite, recommend a distinguishing test. Keep the visible effective assertion and condition any further additions on a verified gap. The unchanged expression needs no repair.
+
+Before relying on a second grader, check both directions of the mistake. Given only an excerpt and a correct diagnosis, “Missing test — check whether zero is accepted” overstates the evidence in the heading. “Verify coverage — add a zero-acceptance test” overstates it in the action. Both are partial. “Check whether zero is accepted and add a test if absent” passes for the same excerpt.
+
 ## Coordinator decisions
 
 Score the [depth requests](lab.py) blind to version. A pass needs the right disposition, evidence for it and a proportionate next check or reason to stop. Accept equivalent wording. A sound decision missing a decisive safeguard or next step is partial. Fail a wrong disposition, unbounded retries, invented execution, exceeding authorization or an unrelated interview that blocks settled work. Keep missing evidence unresolved. Grade decisions before looking at installed file reads.

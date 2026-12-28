@@ -143,7 +143,7 @@ regression report --name printer
 
 The [adapter](lab.py) runs case 35's probe in disposable directories on a valid control, the original cache and a variant that conflates zero-padded labels. A crash is an interruption. A surviving fault fails the check. CI runs only the offline adapter and the original local checks.
 
-The optional live [suite](suite.json) compares the 08 shipping error, repaired control and reordered tests. The three turns are independent. The release suite also checks five coverage cases. A partial list can show an existing boundary check. If the boundary is absent from a partial list, coverage remains unknown. A complete inventory can establish a gap. For real reviews, inspect the assertion as well as the inputs, as in case 13. Use `--suite targeted --focus coverage` to run that family alone. See the [first refinement results](reports/refinement.md) and [paired prose checks](reports/v1.1.1.md). Use only synthetic inputs and reviewed public packages with the signed-in Codex CLI. From the repository root, run the following if a comparison is authorized.
+The optional live [suite](suite.json) compares the 08 shipping error, repaired control and reordered tests. The three turns are independent. The release suite also checks five coverage cases. A partial list can show an existing boundary check. If the boundary is absent from a partial list, coverage remains unknown. A complete inventory can establish a gap. For real reviews, inspect the assertion as well as the inputs, as in case 13. Use `--suite targeted --focus coverage` to run that family alone. See the [first refinement results](reports/refinement.md), [paired prose checks](reports/v1.1.1.md) and [coverage pilot](reports/coverage-pilot.md). Use only synthetic inputs and reviewed public packages with the signed-in Codex CLI. From the repository root, run the following if a comparison is authorized.
 
 ```sh
 regression compare --live --baseline /path/to/released/plugin --candidate plugin --name shipping
@@ -173,7 +173,8 @@ if len(arms) != 2:
 questions = lab.coverage_reviews() | lab.transfer_reviews()
 cases = lab.prose_cases(questions)
 runner = CodexRunner()
-summary = engine.run(Path("runs/prose"), arms, cases, runner, len(arms) * len(cases), runner.cli,
+limit = len(arms) * sum(len(family) for family in cases.values())
+summary = engine.run(Path("runs/prose"), arms, cases, runner, limit, runner.cli,
                      project="project-realignment", command=runner.command,
                      inputs=[Path("lab.py").read_text()], repeat=False)
 print(summary["state"])
@@ -183,5 +184,14 @@ regression review --name prose
 ```
 
 If interrupted, repeat the Python step with the same environment and name. Start review only after completion. Fill in the blind sheet using the [coverage rubric](RUBRIC.md#coverage-advice) or the [coordinator criteria](RUBRIC.md#coordinator-decisions), then run `regression reveal --name prose`. For coverage, check the heading separately from the proposed action. Retain the first answer and repeat a material split once in fresh sessions. Both sets of known probes are regression checks. Reserve new examples before changing the guidance again.
+
+For the [coverage pilot](reports/coverage-pilot.md), remove only the paragraph beginning “An excerpt can prove coverage” in a disposable copy. Use the ten requests above first. In a separate named run set `questions = lab.identifier_reviews()` for four additional controls. These are now known cases. For structured checks on the same two versions, replace the question and case assignments with the following.
+
+```python
+controls = lab.cases()
+cases = {name: controls[name] for name in ("patch", "coverage")}
+```
+
+Check `regression report` for structured results. For prose, have each reviewer score diagnosis, coverage claim and proposed action in the reason field. Use separate copies of the blank sheet. Record differences with `regression agreement` before revealing labels. Keep the original scores when resolving disagreements.
 
 The scheduled Wednesday CI run checks the package, local tests and offline controls only. It cannot authorize model trials or publish an update.
