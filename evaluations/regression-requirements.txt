@@ -1,1 +1,1 @@
-regression-lab @ git+https://github.com/RareLight/regression-lab.git@e0bd9adce765da77cca2566a9392065cf2aabd46
+regression-lab @ git+https://github.com/RareLight/regression-lab.git@65424960cb80645482c9e07c9d2f5875b3849aa0
