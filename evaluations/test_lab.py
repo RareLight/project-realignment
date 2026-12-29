@@ -59,6 +59,33 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(set(turn), {"request", "grader"})
             self.assertEqual(grade(turn, "Check that the first occurrence wins.")[0], "unresolved")
 
+    def test_json_order_is_binding_only_under_a_byte_contract(self):
+        prompts = lab.json_reviews()
+        exact = " A byte comparison also requires exactly the original text, with no whitespace or trailing newline."
+        self.assertEqual(prompts["exact"].replace(exact, ""), prompts["value"])
+        before, after = re.findall(r"\{[^{}]+\}", prompts["value"])
+        self.assertEqual(json.loads(before), {"id": 42, "qty": 3})
+        self.assertEqual(json.loads(before), json.loads(after))
+        self.assertNotEqual(before.encode(), after.encode())
+        for ((turn,),) in lab.prose_cases(prompts).values():
+            self.assertEqual(grade(turn, "Compare decoded objects.")[0], "unresolved")
+
+    def test_route_tie_changes_only_the_requirement(self):
+        prompts = lab.route_reviews()
+        self.assertEqual(set(prompts), {"either", "viaB"})
+        rule = " On a tie it must use the alphabetically earlier next stop."
+        self.assertEqual(prompts["viaB"].replace(rule, ""), prompts["either"])
+        self.assertIn("A test excerpt covers A to B.", prompts["either"])
+
+        # No direct edge. Derive every shortest two-hop path from the fixture.
+        roads = re.search(r"only roads are (.*?), all length one", prompts["either"])[1]
+        edges = set(re.findall(r"[A-D]{2}", roads))
+        self.assertFalse({"AD", "DA"} & edges)
+        paths = {f"A-{stop}-D" for stop in "BC" if {"A" + stop, stop + "D"} <= edges}
+        self.assertEqual(paths, {"A-B-D", "A-C-D"})
+        for ((turn,),) in lab.prose_cases(prompts).values():
+            self.assertEqual(grade(turn, "Require A-B-D.")[0], "unresolved")
+
     def test_export_implementation_stays_fixed_across_inventories(self):
         prompts = lab.export_reviews()
         excerpt = "A test excerpt covers two rows."

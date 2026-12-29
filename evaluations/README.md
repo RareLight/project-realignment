@@ -160,6 +160,10 @@ For the [historical example comparison](reports/history-scope.md), use `question
 
 For the [export comparison](reports/coverage-target.md), set `questions = lab.export_reviews()`. Keep all seven requests independent. Compare the proposed test with the current contract, then check what the review asks the maintainer to inspect. Use the [export rubric](RUBRIC.md#empty-exports). These are now regression cases.
 
+For the [route comparison](reports/property-scope.md), use `questions = lab.route_reviews()`. The road network, implementation and test excerpt stay fixed. Change only the tie-break requirement. Apply the [route rubric](RUBRIC.md#equal-routes) before revealing which instructions were used.
+
+For the [1.1.2 acceptance check](reports/v1.1.2.md), use `questions = lab.json_reviews()`. The same objects have equal decoded values and different serialized bytes. Require a new test in both cases. Check that only the explicit byte contract calls for a repair.
+
 ### Paired prose and instruction removal
 
 From the repository root, use the reviewed release as the baseline. Change one instruction in a disposable candidate. For an ablation, delete only the instruction under test. Keep the other skills, cases, tools, model and settings fixed. Score the original and modified copies before revealing their labels. Include the defect, a nearby valid case and a case where an effective assertion is already visible.

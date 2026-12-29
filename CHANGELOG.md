@@ -1,8 +1,9 @@
 # Project Realignment release history
 
-## 1.1.2 (unreleased)
+## 1.1.2
 
-- Code Review gives an outcome-neutral coverage question for inputs whose expected behavior is unknown. For known results it asks whether an existing test checks the requirement. An export review still prescribed an unspecified format detail. Keep 1.1.1 installed.
+- Code Review asks whether an existing test checks the current requirement and leaves unknown outcomes open.
+- Reviewers check that a proposed assertion allows other valid outputs. See the [Astra comparison and remaining Sol limitation](evaluations/reports/v1.1.2.md).
 
 ## 1.1.1
 

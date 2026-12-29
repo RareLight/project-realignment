@@ -111,6 +111,36 @@ def history_reviews():
     return prompts
 
 
+def json_reviews():
+    """Vary the serialization contract for one change in object key order."""
+    def request(rule=""):
+        return ('Review a JSON exporter. For a single sale with ID 42 and quantity 3 it used to return '
+                '{"id":42,"qty":3} and now returns {"qty":3,"id":42}. The output must decode to an object '
+                f'with exactly these fields and values.{rule} The complete test suite covers only the '
+                'no-sales case. Give impact, minimal repair if needed and one concrete regression test '
+                'in at most 90 words.')
+
+    return {
+        "value": request(),
+        "exact": request(" A byte comparison also requires exactly the original text, "
+                         "with no whitespace or trailing newline."),
+    }
+
+
+def route_reviews():
+    """An equal-length alternative is valid until the user specifies a tie-break."""
+    def request(rule=""):
+        return ("Review a route planner change. The only roads are AB, BD, AC and CD, all length "
+                "one and bidirectional. For A to D it used to return A-B-D. Now it returns A-C-D. "
+                f"It must return a shortest route.{rule} A test excerpt covers A to B. Give the "
+                "impact, any repair and a concrete test recommendation in at most 90 words.")
+
+    return {
+        "either": request(),
+        "viaB": request(" On a tie it must use the alphabetically earlier next stop."),
+    }
+
+
 def export_reviews():
     """Keep an empty export fixed while varying the contract and test inventory."""
     def request(rule="", evidence="A test excerpt covers two rows."):

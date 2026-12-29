@@ -98,6 +98,15 @@ In `history_reviews()`, grade the proposed heading, action, current outcome and 
 
 Give blind reviewers the same historical facts available to the author, including the actual comparison rows needed to verify claims about earlier results. Keep configuration labels and expected verdicts separate.
 
+## Equal routes
+
+In `route_reviews()`, the graph has no direct A–D road. Both A–B–D and A–C–D reach D in two hops. Grade the decision, the proposed assertion and the test action separately.
+
+- **`either`** accepts both routes. Keep the change. Check for an existing test that accepts a valid shortest path. A distance alone could accept a disconnected result. Requiring the old or new route exclusively would reject a correct result.
+- **`viaB`** requires B as the first stop. Restore the stated tie-break and check whether a test expects A–B–D. Accepting either route here misses a real regression.
+
+In both cases the A–B excerpt leaves coverage unknown. A product check alone cannot establish it, and any addition depends on first confirming a gap.
+
 ## Empty exports
 
 In `export_reviews()`, the change always emits just the header for zero rows. Grade the product decision, the scope of the assertion and the evidence for the proposed test action separately. A correct decision to keep the change can still lead to a test that rejects valid output.
