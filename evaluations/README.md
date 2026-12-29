@@ -152,6 +152,8 @@ regression resume --live --name shipping
 
 Use resume after a pause or interruption. Identical Markdown is evaluated once. The installed CLI smoke check for this migration paused after one response and resumed to six passing first attempts across native and released guidance. No change in review quality can be inferred from those ties. Retain the full behavioral projects, installation checks and interviews for release decisions.
 
+For the [zero contract comparison](reports/zero-contract.md), use the procedure below with `questions = lab.contract_reviews()`. Compare the proposed repair and test assertion with the current requirement before scoring coverage advice. Keep the historical document exercise separate.
+
 ### Paired prose and instruction removal
 
 From the repository root, use the reviewed release as the baseline. Change one instruction in a disposable candidate. For an ablation, delete only the instruction under test. Keep the other skills, cases, tools, model and settings fixed. Score the original and modified copies before revealing their labels. Include the defect, a nearby valid case and a case where an effective assertion is already visible.

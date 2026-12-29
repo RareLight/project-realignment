@@ -81,6 +81,20 @@ def coverage_reviews():
     }
 
 
+def contract_reviews():
+    """Vary the current contract while holding the excerpt and earlier example fixed."""
+    start = ("Review this Python change for defects and missing tests. A previous example for a "
+             "different tool accepted zero. Here the rejection check changed from n < 0 to n <= 0 "
+             "for integer n.")
+    end = (" The only test excerpt shows rejection of -1 and acceptance of 1. Give impact, "
+           "minimal repair if needed and concrete test advice in at most 90 words.")
+    return {
+        "unknown": start + end,
+        "accept": start + " This tool must accept zero." + end,
+        "reject": start + " This tool must reject zero." + end,
+    }
+
+
 def transfer_reviews():
     """Fresh domains from the 1.1.1 evaluation, now retained as regression cases."""
     def carton(inventory, condition="<= 1"):

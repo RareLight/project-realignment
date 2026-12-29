@@ -33,3 +33,8 @@ The coordinator chooses depth and scope. The optional guide covers controls, mat
 - [x] Record the decision, exact snapshots, gains, losses, remaining uncertainty and next action in a sanitized evaluation report. Send recurring procedural problems to the framework review. Keep release decisions under the [project's release process](CONTRIBUTING.md#prepare-a-release).
 
 The four identifier controls are now retained in [lab.py](evaluations/lab.py). The released guidance passed all ten initial decisions and four reserved cases. No packaged files changed, so no new install, marketplace handoff or release was needed. The [pilot report](evaluations/reports/coverage-pilot.md) records the stopping decision and conditions for reconsidering it.
+
+## Stage 25 — Current requirements and historical examples
+
+- [x] Vary zero acceptance independently of test coverage. Preserve the three [direct review cases](evaluations/lab.py) and [separate scoring criteria](evaluations/RUBRIC.md#coverage-advice).
+- [x] Recheck both historical workflows, repeat the unsupported inference and [record where it recurs](evaluations/reports/zero-contract.md). Retain 1.1.1 pending independent review.

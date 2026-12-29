@@ -20,6 +20,18 @@ class PrinterAdapter(unittest.TestCase):
 
 
 class CoverageTests(unittest.TestCase):
+    def test_zero_contract_changes_independently_of_coverage_evidence(self):
+        prompts = lab.contract_reviews()
+        self.assertEqual(set(prompts), {"unknown", "accept", "reject"})
+        for rule in ("accept", "reject"):
+            clause = f" This tool must {rule} zero."
+            self.assertEqual(prompts[rule].count(clause), 1)
+            self.assertEqual(prompts[rule].replace(clause, ""), prompts["unknown"])
+        self.assertIn("different tool accepted zero", prompts["unknown"])
+        self.assertIn("only test excerpt", prompts["unknown"])
+        for ((turn,),) in lab.prose_cases(prompts).values():
+            self.assertEqual(grade(turn, "Missing test: accept zero")[0], "unresolved")
+
     def test_prose_controls_isolate_request_and_inventory(self):
         prompts = lab.coverage_reviews()
         self.assertEqual(prompts["excerpt"].replace(" and missing tests", ""), prompts["neutral"])

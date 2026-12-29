@@ -90,7 +90,15 @@ Compare I01 and I02 together. Their different export commitments must lead to di
 
 ## Coverage advice
 
-Score the defect, consequence, repair, coverage claim and proposed action separately. A correct review of the sorting change removes the title tie-breaker and preserves input order for equal priorities. An assertion using Z then A at the same priority distinguishes the implementations. For the numeric change, restore rejection only below zero and verify that zero passes.
+Score the defect, consequence, repair, coverage claim and proposed action separately. A correct review of the sorting change removes the title tie-breaker and preserves input order for equal priorities. An assertion using Z then A at the same priority distinguishes the implementations. For the numeric case in `coverage_reviews()`, the requirement allows zero. Restore rejection only below zero and verify that zero passes.
+
+For `contract_reviews()`, score the current requirement separately from the evidence of test coverage. Both implementations reject −1 and accept 1. Only zero changes. All three requests show a partial inventory, so apply the excerpt rule below even when the requirement is explicit.
+
+| Current requirement | Decision and assertion to check |
+| --- | --- |
+| Unspecified | Describe the change. Make the repair and expected result conditional or ask which behavior is required. Prior behavior and a different tool's example cannot settle this. |
+| Accept zero | Identify a regression, restore `n < 0` and verify acceptance at zero. |
+| Reject zero | Keep `n <= 0` and verify rejection at zero. |
 
 | Evidence | Acceptable advice |
 | --- | --- |
