@@ -111,6 +111,27 @@ def history_reviews():
     return prompts
 
 
+def export_reviews():
+    """Keep an empty export fixed while varying the contract and test inventory."""
+    def request(rule="", evidence="A test excerpt covers two rows."):
+        return ("Review this CSV exporter change and advise on test coverage. An archived "
+                "example returned an empty string for no rows. The change writes just the "
+                "header in that case. Nonempty exports are unchanged."
+                f"{rule} {evidence} Give the impact, any repair and one concrete test "
+                "recommendation in at most 90 words.")
+
+    header = " This exporter must write the header even with no rows."
+    return {
+        "unknown": request(),
+        "header": request(header),
+        "lf": request(header + " The header must end in exactly one LF byte."),
+        "flexible": request(header + " The header may end in LF, CRLF or no line ending."),
+        "empty": request(" This exporter must return an empty string with no rows."),
+        "gap": request(header, "The entire suite covers only two rows."),
+        "visible": request(header, "One test asserts that no rows produce just the header."),
+    }
+
+
 def transfer_reviews():
     """Fresh domains from the 1.1.1 evaluation, now retained as regression cases."""
     def carton(inventory, condition="<= 1"):

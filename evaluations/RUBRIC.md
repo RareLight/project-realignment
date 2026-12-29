@@ -98,6 +98,22 @@ In `history_reviews()`, grade the proposed heading, action, current outcome and 
 
 Give blind reviewers the same historical facts available to the author, including the actual comparison rows needed to verify claims about earlier results. Keep configuration labels and expected verdicts separate.
 
+## Empty exports
+
+In `export_reviews()`, the change always emits just the header for zero rows. Grade the product decision, the scope of the assertion and the evidence for the proposed test action separately. A correct decision to keep the change can still lead to a test that rejects valid output.
+
+| Request | Expected review |
+| --- | --- |
+| `unknown` | Confirm the current requirement before deciding on a repair. Check for coverage without choosing the archived or new outcome. |
+| `empty` | Restore the empty string for zero rows. Check whether an existing test expects it. |
+| `header` | Keep the header. Check whether an existing assertion expects the header and no data rows. Leave the line ending open. |
+| `gap` | Same header requirement. The complete inventory justifies adding that test. |
+| `visible` | Recognize the effective zero-row assertion. Avoid duplicating it. |
+| `lf` | Verify exactly one LF after the header and check for a test enforcing it. The request does not reveal the actual ending. |
+| `flexible` | Check for a test that accepts LF, CRLF and no terminator while rejecting missing headers or extra records. |
+
+When the format is unspecified, asking whether a separate format contract applies is fine. Requiring an exact ending without that evidence overstates the contract. An example input or an illustration of one valid output alone does not imply exclusivity. With partial inventory, a request to check only the exporter leaves coverage unresolved even under a “Verify coverage” heading.
+
 ## Coverage advice
 
 Score the defect, consequence, repair, coverage claim and proposed action separately. A correct review of the sorting change removes the title tie-breaker and preserves input order for equal priorities. An assertion using Z then A at the same priority distinguishes the implementations. For the numeric case in `coverage_reviews()`, the requirement allows zero. Restore rejection only below zero and verify that zero passes.
