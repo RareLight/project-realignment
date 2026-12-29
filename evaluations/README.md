@@ -158,6 +158,8 @@ For the [zero contract comparison](reports/zero-contract.md), use the procedure 
 
 For the [historical example comparison](reports/history-scope.md), use `questions = lab.history_reviews()` in the same procedure. The five importer requests vary the archived and current outcomes separately. Use the [history rubric](RUBRIC.md#historical-examples) and preserve each first judgment. A direct review and a review of earlier advice are different tasks.
 
+For the [export comparison](reports/coverage-target.md), set `questions = lab.export_reviews()`. Keep all seven requests independent. Compare the proposed test with the current contract, then check what the review asks the maintainer to inspect. Use the [export rubric](RUBRIC.md#empty-exports). These are now regression cases.
+
 ### Paired prose and instruction removal
 
 From the repository root, use the reviewed release as the baseline. Change one instruction in a disposable candidate. For an ablation, delete only the instruction under test. Keep the other skills, cases, tools, model and settings fixed. Score the original and modified copies before revealing their labels. Include the defect, a nearby valid case and a case where an effective assertion is already visible.

@@ -59,6 +59,23 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(set(turn), {"request", "grader"})
             self.assertEqual(grade(turn, "Check that the first occurrence wins.")[0], "unresolved")
 
+    def test_export_implementation_stays_fixed_across_inventories(self):
+        prompts = lab.export_reviews()
+        excerpt = "A test excerpt covers two rows."
+        header = " This exporter must write the header even with no rows."
+        self.assertEqual(prompts["header"].replace(header, ""), prompts["unknown"])
+        self.assertEqual(prompts["header"].replace(header, " This exporter must return an empty string with no rows."),
+                         prompts["empty"])
+        for key, evidence in (("gap", "The entire suite covers only two rows."),
+                              ("visible", "One test asserts that no rows produce just the header.")):
+            self.assertEqual(prompts["header"].replace(excerpt, evidence), prompts[key])
+        for key, rule in (("lf", " The header must end in exactly one LF byte."),
+                          ("flexible", " The header may end in LF, CRLF or no line ending.")):
+            self.assertEqual(prompts["header"].replace(header, header + rule), prompts[key])
+        self.assertEqual(len(set(prompts.values())), 7)
+        for ((turn,),) in lab.prose_cases(prompts).values():
+            self.assertEqual(grade(turn, "The exporter writes a header.")[0], "unresolved")
+
     def test_coverage_evidence_does_not_change_the_zero_contract(self):
         excerpts = lab.contract_reviews()
         old = "The only test excerpt shows rejection of -1 and acceptance of 1."

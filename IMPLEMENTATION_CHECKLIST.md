@@ -48,4 +48,6 @@ The four identifier controls are now retained in [lab.py](evaluations/lab.py). T
 
 - [x] Reverse and omit the archived boundary, then require opposite current outcomes. Test a concrete coverage question after the explanatory edit fails.
 - [x] Check both directions on Sol, repeat on Astra, and test fresh duplicate-key examples, confirmed gaps and visible protection. Keep the [original judgments and repeat](evaluations/reports/history-scope.md).
-- [ ] Before release, distinguish checking the implementation from verifying a test on fresh cases. Require both current assertions and neutral treatment of unknown outcomes. Verify the surviving candidate on an isolated installation.
+- [x] Distinguish checking the implementation from verifying an existing test on fresh cases. Require current assertions and neutral treatment of unknown outcomes. [Compare the released plugin and draft](evaluations/reports/coverage-target.md) when a format detail is unspecified.
+- [ ] Require evidence for each part of a proposed assertion. Challenge the draft with two valid representations, then with an explicit requirement excluding one. Recheck unknown requirements, confirmed gaps and effective tests.
+- [ ] Verify the surviving candidate on an isolated installation before release. The source trial stopped on an unsupported format constraint.
