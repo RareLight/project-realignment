@@ -37,3 +37,5 @@ Reopen with a new source of historical evidence, model or proposed wording. Vary
 ## Historical assertions and current requirements
 
 **2026-12-29 · Retained** — Keep 1.1.1. [The interpretation comparison](evaluations/reports/contract-transfer.md) still assumed acceptance under an unknown contract. Direct reviews respected the current requirement. Reopen after reversing the historical example independently of the current contract.
+
+**Follow-up · Held for transfer.** [Reversing the example](evaluations/reports/history-scope.md) reversed the unsupported assertion. A concrete unknown-outcome check avoided both errors, but one explicit importer case twice left it unclear whether to inspect existing tests. Retain 1.1.1. Require advice that distinguishes product behavior from test coverage, even when the required outcome is known.

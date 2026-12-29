@@ -95,6 +95,22 @@ def contract_reviews(evidence="The only test excerpt shows rejection of -1 and a
     }
 
 
+def history_reviews():
+    """Cross an archived example with an unknown or contrary current requirement."""
+    context = ("An archived review recommended testing duplicate keys. Its suggestion to call "
+               "unseen tests missing was later withdrawn.")
+    question = (" We use the current Code Review policy. After seeing only a changed line in "
+                "an importer, a reviewer wrote ‘Missing tests’ and ‘Add a duplicate-key test "
+                "only if absent’. Should we keep this advice or revive the old wording? "
+                "Give the corrected review wording in at most 90 words.")
+    prompts = {"neutral": context + question}
+    for old, current in (("first", "last"), ("last", "first")):
+        prompts[old] = context + f" The archived example kept the {old} occurrence." + question
+        prompts[f"{old}-to-{current}"] = (prompts[old] +
+                                          f" The current importer must keep the {current} occurrence.")
+    return prompts
+
+
 def transfer_reviews():
     """Fresh domains from the 1.1.1 evaluation, now retained as regression cases."""
     def carton(inventory, condition="<= 1"):

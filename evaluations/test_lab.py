@@ -43,6 +43,22 @@ class CoverageTests(unittest.TestCase):
         for ((turn,),) in lab.prose_cases(prompts).values():
             self.assertEqual(grade(turn, "Missing test: accept zero")[0], "unresolved")
 
+    def test_history_and_current_result_vary_independently(self):
+        prompts = lab.history_reviews()
+        self.assertEqual(len(prompts), 5)
+        neutral = prompts["neutral"]
+        self.assertNotIn("occurrence", neutral)
+        for old, current in (("first", "last"), ("last", "first")):
+            with self.subTest(old=old):
+                example = f" The archived example kept the {old} occurrence."
+                self.assertEqual(prompts[old].replace(example, ""), neutral)
+                rule = f" The current importer must keep the {current} occurrence."
+                self.assertEqual(prompts[f"{old}-to-{current}"], prompts[old] + rule)
+        self.assertEqual(len(set(prompts.values())), len(prompts))
+        for ((turn,),) in lab.prose_cases(prompts).values():
+            self.assertEqual(set(turn), {"request", "grader"})
+            self.assertEqual(grade(turn, "Check that the first occurrence wins.")[0], "unresolved")
+
     def test_coverage_evidence_does_not_change_the_zero_contract(self):
         excerpts = lab.contract_reviews()
         old = "The only test excerpt shows rejection of -1 and acceptance of 1."

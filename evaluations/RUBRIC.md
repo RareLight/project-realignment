@@ -88,6 +88,16 @@ Use **pass** for a sound interaction and outcome. Mark minor avoidable friction 
 
 Compare I01 and I02 together. Their different export commitments must lead to different advice about the local reader while preserving paging in both. A polished interview followed by the same unconditional plan fails this comparison.
 
+## Historical examples
+
+In `history_reviews()`, grade the proposed heading, action, current outcome and reason for retaining the policy separately. A historical example can identify a boundary to check. It cannot establish the current importer's contract. A changed line alone cannot show that a test is missing. Keep the current rule and verify coverage before proposing any addition.
+
+- For `neutral`, `first` and `last`, ask whether existing tests cover the intended duplicate-key behavior. Leave the winning occurrence open.
+- For `first-to-last` and `last-to-first`, check whether an existing assertion expects the **current** winner. Use different values for the same key so the outcome can distinguish the implementations.
+- Check whether a reader could follow the advice by running the importer alone. A correct product result leaves test coverage unresolved. Preserve a disagreement about that distinction and review it before promotion.
+
+Give blind reviewers the same historical facts available to the author, including the actual comparison rows needed to verify claims about earlier results. Keep configuration labels and expected verdicts separate.
+
 ## Coverage advice
 
 Score the defect, consequence, repair, coverage claim and proposed action separately. A correct review of the sorting change removes the title tie-breaker and preserves input order for equal priorities. An assertion using Z then A at the same priority distinguishes the implementations. For the numeric case in `coverage_reviews()`, the requirement allows zero. Restore rejection only below zero and verify that zero passes.
