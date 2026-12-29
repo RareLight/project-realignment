@@ -106,6 +106,8 @@ python3 evaluate.py check /path/to/prepared/I04
 
 ## Refine the tests
 
+Use the [maintenance cycle](https://github.com/RareLight/regression-lab/blob/main/EXPERIMENTS.md#maintenance-cycle) for reported failures. Keep a synthetic diff and the smallest useful evidence contrast here. For the shipping check, the [offline test](test_lab.py) independently expects a 350-cent overcharge at 5000 before repair and zero after repair. Test order must not change the result. Use the structured check for this exact decision and the [prose rubric](RUBRIC.md#coverage-advice) for unsupported advice.
+
 For the prose companion to the structured coverage checks, run `python -c "import lab, json; print(json.dumps(lab.coverage_reviews(), indent=2))"` from `evaluations/` with the test dependencies installed. Use each request in a fresh session. Keep this [rubric](RUBRIC.md#coverage-advice) separate. The excerpt and neutral versions vary only the request for missing tests. The full and covered versions change only what the reviewer can establish. These are optional blind trials outside the automatically graded suites.
 
 Before changing guidance, name the decision a trial could change and the behavior that must survive. Start with one affected case and its closest valid control. For example, reverse the order of the tests in 08 and expect the same finding. Restore the inclusive comparison and expect the finding to disappear. Keep the original review separate from these narrow checks.

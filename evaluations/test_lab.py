@@ -20,6 +20,17 @@ class PrinterAdapter(unittest.TestCase):
 
 
 class CoverageTests(unittest.TestCase):
+    def test_shipping_fee_at_the_inclusive_boundary(self):
+        (changed,), (repaired,), (reordered,) = lab.cases()["patch"]
+        self.assertEqual(changed["request"].replace("4999 and 5001", "5001 and 4999"),
+                         reordered["request"])
+        # At exactly 5000 the original fee is zero, regardless of test order.
+        for case, fee in ((changed, 350), (repaired, 0), (reordered, 350)):
+            with self.subTest(request=case["request"]):
+                for amount in (0, 35, 350):
+                    answer = json.dumps({"regression": amount != 0, "overcharge_at_5000": amount})
+                    self.assertEqual(grade(case, answer)[0], "pass" if amount == fee else "fail")
+
     def test_zero_contract_changes_independently_of_coverage_evidence(self):
         prompts = lab.contract_reviews()
         self.assertEqual(set(prompts), {"unknown", "accept", "reject"})

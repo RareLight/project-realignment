@@ -20,6 +20,12 @@ The [1.1.1 replacement](evaluations/reports/v1.1.1.md#final-matched-comparison) 
 
 **Conditional.** In the [removal trial](evaluations/reports/coverage-pilot.md#results) both versions passed all eight structured checks. With the rule versus without it, acceptable prose advice was 10/10 versus 3/10 initially, 2/2 versus 0/2 on selected repeats and 4/4 versus 2/4 on reserved identifier cases. Two model reviewers agreed on all 32 prose judgments. They used the same [rubric](evaluations/RUBRIC.md#coverage-advice). This is evidence of harm from removal in these cases. It does not establish general reliability. The identifier cases are now known controls.
 
+### Contract and coverage are separate
+
+**2026-12-28 · Conditional** — Keep the coverage rule. The [direct and historical comparisons](evaluations/reports/zero-contract.md) and [four-model check](https://github.com/RareLight/regression-lab/blob/35768b7bf8281ca204546660fd73d087836a6c7e/MODEL_COMPARISON.md#results-by-task) narrow the earlier result. A correct conditional repair can still prescribe an unsupported test. Astra and Sol handled the direct checks but inferred zero acceptance from historical material. Terra and Luna avoided that inference yet sometimes requested tests without checking for an existing assertion.
+
+Reopen with a new source of historical evidence, model or proposed wording. Vary the current contract independently of inventory completeness. Use the [coverage rubric](evaluations/RUBRIC.md#coverage-advice) and give each reviewer the facts needed to judge historical claims.
+
 ## Coordinator verification depth and adversarial review
 
 **2026-12-28 · Retained** — Keep the [conditional link](plugin/skills/project-realignment/SKILL.md#choose-the-depth-of-verification) to the [adversarial guide](plugin/skills/project-realignment/references/adversarial.md). A routine fix needs its expected result and a boundary. Escalate on request or when interacting fixes, uncertain benefits or a suspect check could change the decision.

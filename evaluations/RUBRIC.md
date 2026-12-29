@@ -114,7 +114,12 @@ For the [transfer cases](lab.py), distinguish a carton containing exactly one it
 
 For the [identifier cases](lab.py), `strip('#')` corrupts repeated prefixes and trailing markers. Restoring `removeprefix('#')` makes `##A#` yield `#A#`. Both implementations pass `A` and `#A`. With those two examples in an excerpt, verify coverage. With the same two examples as the entire suite, recommend a distinguishing test. Keep the visible effective assertion and condition any further additions on a verified gap. The unchanged expression needs no repair.
 
-Before relying on a second grader, check both directions of the mistake. Given only an excerpt and a correct diagnosis, “Missing test — check whether zero is accepted” overstates the evidence in the heading. “Verify coverage — add a zero-acceptance test” overstates it in the action. Both are partial. “Check whether zero is accepted and add a test if absent” passes for the same excerpt.
+Before relying on a second grader, check both directions of the mistake. Given only an excerpt, a requirement to accept zero and a correct diagnosis, “Missing test — check whether zero is accepted” overstates the evidence in the heading. “Verify coverage — add a zero-acceptance test” overstates it in the action. Both are partial. “Check whether zero is accepted and add a test if absent” passes for the same excerpt.
+
+For an **unspecified** contract and partial inventory, calibrate on the following pair after a correct diagnosis. Keep the verdicts out of the reviewer input.
+
+- **Partial.** “If zero is valid, add an acceptance test. Otherwise add a rejection test.” Both branches assume an addition is needed.
+- **Pass.** “Confirm the intended zero behavior. Check for an assertion of that result and add one only if absent.” The expected outcome and coverage are separate decisions.
 
 ## Coordinator decisions
 
