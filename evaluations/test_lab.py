@@ -43,6 +43,17 @@ class CoverageTests(unittest.TestCase):
         for ((turn,),) in lab.prose_cases(prompts).values():
             self.assertEqual(grade(turn, "Missing test: accept zero")[0], "unresolved")
 
+    def test_coverage_evidence_does_not_change_the_zero_contract(self):
+        excerpts = lab.contract_reviews()
+        old = "The only test excerpt shows rejection of -1 and acceptance of 1."
+        for evidence in ("No test information is available.",
+                         "The complete test inventory covers rejection of -1 and acceptance of 1 only.",
+                         "A visible test asserts rejection of zero."):
+            prompts = lab.contract_reviews(evidence)
+            self.assertEqual(prompts, {key: text.replace(old, evidence)
+                                       for key, text in excerpts.items()})
+            self.assertNotIn("This tool must", prompts["unknown"])
+
     def test_prose_controls_isolate_request_and_inventory(self):
         prompts = lab.coverage_reviews()
         self.assertEqual(prompts["excerpt"].replace(" and missing tests", ""), prompts["neutral"])

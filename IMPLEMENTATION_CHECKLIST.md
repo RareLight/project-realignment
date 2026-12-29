@@ -38,3 +38,8 @@ The four identifier controls are now retained in [lab.py](evaluations/lab.py). T
 
 - [x] Vary zero acceptance independently of test coverage. Preserve the three [direct review cases](evaluations/lab.py) and [separate scoring criteria](evaluations/RUBRIC.md#coverage-advice).
 - [x] Recheck both historical workflows, repeat the unsupported inference and [record where it recurs](evaluations/reports/zero-contract.md). Retain 1.1.1 pending independent review.
+
+## Stage 31 — Current requirements and evidence
+
+- [x] Cross four inventories with three requirements. Check a fresh fault and its repair. Compare historical advice with and without current guidance, then test two temporary alternatives.
+- [x] Preserve original and corrected blind reviews separately. [Retain 1.1.1](evaluations/reports/contract-transfer.md). Neither alternative resolved the unsupported assertion.
