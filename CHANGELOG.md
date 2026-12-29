@@ -2,7 +2,7 @@
 
 ## 1.1.2 (unreleased)
 
-- Code Review gives an outcome-neutral coverage question for inputs whose expected behavior is unknown. The [transfer evaluation](evaluations/reports/history-scope.md) found a remaining ambiguity about inspecting existing tests. Keep 1.1.1 installed.
+- Code Review gives an outcome-neutral coverage question for inputs whose expected behavior is unknown. For known results it asks whether an existing test checks the requirement. An export review still prescribed an unspecified format detail. Keep 1.1.1 installed.
 
 ## 1.1.1
 

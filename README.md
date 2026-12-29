@@ -1,6 +1,6 @@
 # Project Realignment
 
-**Development branch.** The 1.1.2 candidate is on hold pending [further coverage checks](evaluations/reports/history-scope.md). The stable download remains 1.1.1.
+**Development branch.** The 1.1.2 candidate is on hold. An export review required a line ending without evidence that one was mandatory. The stable download remains 1.1.1.
 
 **[1.1.1](https://github.com/RareLight/plugin-marketplace/releases/tag/project-realignment-v1.1.1)** · [Download ZIP](https://github.com/RareLight/plugin-marketplace/releases/download/project-realignment-v1.1.1/project-realignment-v1.1.1.zip) · [Evaluation report](evaluations/reports/v1.1.1.md)
 

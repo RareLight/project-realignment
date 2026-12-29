@@ -38,6 +38,6 @@ Summarize scope. Group by cause and retain distinct consequences. Rank substanti
 
 Give severity, category (Defect, Performance, or Maintainability), precise location, scenario, evidence, impact, proportionate remedy, and verification. Distinguish observation, inference, and judgment. For refactors, name the rule or boundary, behavior to preserve, and regression tests.
 
-An excerpt can prove coverage, never absence. When coverage is uncertain, use “Verify coverage”. If the current contract establishes the result, ask “Check whether …” with the assertion. Otherwise use “Check whether the intended behavior at [input] is covered.” Fill in only the input. Leave historical examples’ expected results in their original context. Reserve missing-test headings and additions for confirmed gaps.
+An excerpt can prove coverage, never absence. When coverage is uncertain, use “Verify coverage”. If the current contract establishes the result, ask “Check whether an existing test asserts [expected result] for [input].” Otherwise use “Check whether the intended behavior at [input] is covered.” Fill in only the input. Leave historical examples’ expected results in their original context. Reserve missing-test headings and additions for confirmed gaps.
 
 Separate optional improvements. Say when no findings qualify. Close with actual checks, results, coverage gaps, and material uncertainties.
