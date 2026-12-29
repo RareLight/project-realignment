@@ -1,5 +1,9 @@
 # Project Realignment release history
 
+## 1.1.2 (unreleased)
+
+- Code Review gives an outcome-neutral coverage question for inputs whose expected behavior is unknown. The [transfer evaluation](evaluations/reports/history-scope.md) found a remaining ambiguity about inspecting existing tests. Keep 1.1.1 installed.
+
 ## 1.1.1
 
 - Code Review distinguishes an unverified test inventory from a confirmed gap in both the heading and the recommended action. See the [paired evaluation](evaluations/reports/v1.1.1.md).

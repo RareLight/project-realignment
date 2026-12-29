@@ -1,5 +1,7 @@
 # Project Realignment
 
+**Development branch.** The 1.1.2 candidate is on hold pending [further coverage checks](evaluations/reports/history-scope.md). The stable download remains 1.1.1.
+
 **[1.1.1](https://github.com/RareLight/plugin-marketplace/releases/tag/project-realignment-v1.1.1)** · [Download ZIP](https://github.com/RareLight/plugin-marketplace/releases/download/project-realignment-v1.1.1/project-realignment-v1.1.1.zip) · [Evaluation report](evaluations/reports/v1.1.1.md)
 
 Project Realignment reviews project scope, architecture and code. It helps you decide which requirements still matter, where complexity has accumulated and which changes are worth making. When fixes interact or existing tests could miss a defect, the coordinator can use [adversarial testing](#when-to-compare-alternatives) to compare alternatives and catch regressions.
