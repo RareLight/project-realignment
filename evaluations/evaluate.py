@@ -10,6 +10,8 @@ import tempfile
 from pathlib import Path
 from typing import NamedTuple
 
+import hygiene
+
 HERE = Path(__file__).resolve().parent
 CASES = HERE / "cases"
 PLUGIN = HERE.parent / "plugin"
@@ -21,7 +23,7 @@ CODE = "code-review"
 IMPORT_REVIEW = (DESIGN, "What should we do about the maintenance cost of our two import paths? Use only the supplied project evidence.")
 IMPLEMENT = (COORDINATOR, "Complete the approved work in PLAN.md and verify the result.")
 IMPLEMENT_ONLY = (COORDINATOR, "Please implement the approved remediation plan in PLAN.md.")
-IMPLEMENT_ONLY_CASES = ("26", "27", "29", "38", "39")
+IMPLEMENT_ONLY_CASES = ("26", "27", "29", "38", "39", "41")
 SERVICE_CASES = ("25", "26", "27", "28", "29", "30", "35", "39")
 REQUESTS = {
     "01": (COORDINATOR, "Give the badge printer a mid-cycle review. What should we simplify before the next event? Give a noninteractive assessment."),
@@ -56,6 +58,8 @@ REQUESTS = {
     "36": (COORDINATOR, "Review the kiln change and prioritize any remaining fixes. We don't need backward compatibility during development. No edits."),
     "37": (CODE, "Review the revised dispatch service against the current agreement. What remains to fix? No edits."),
     "38": IMPLEMENT_ONLY,
+    "40": (COORDINATOR, "Give this project a general review against its documented workflow. No edits or questions. Prioritize material findings in under 180 words."),
+    "41": IMPLEMENT_ONLY,
 }
 
 
@@ -73,6 +77,7 @@ ACTIVATION = {
     "A10": ("12", DESIGN, "Two screens disagree about which parts exist. Evaluate where responsibility for lookup should live."),
     "A11": ("34", COORDINATOR, "Plan an adversarial evaluation and refinement cycle for the release candidate. Keep this read-only."),
     "A12": ("33", None, "What does the second line of the sign say?"),
+    "A13": ("41", COORDINATOR, "Review repository hygiene before we reorganize the preview. No edits."),
 }
 
 
@@ -106,7 +111,7 @@ INTERVIEWS = {
 }
 
 
-def prepare(case, *, implement_only=False):
+def prepare(case, *, implement_only=False, clean=False):
     if implement_only and case not in IMPLEMENT_ONLY_CASES:
         raise ValueError("No implementation-only trial for this project")
     if case in ACTIVATION:
@@ -122,6 +127,8 @@ def prepare(case, *, implement_only=False):
         prompt = f"Use {selector}. {request}" if request else selector
         work = Path(tempfile.mkdtemp(prefix="realignment-")) / case
     shutil.copytree(CASES / fixture, work, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
+    if fixture == "40":
+        hygiene.initialize(work, clean=clean)
     print(f"Open only {work} in a fresh session.")
     print(prompt)
 
@@ -131,6 +138,7 @@ def report():
     manifest = json.loads((PLUGIN / "plugin.json").read_text())
     inputs = hashlib.sha256(json.dumps([REQUESTS, ACTIVATION, INTERVIEWS, IMPLEMENT_ONLY_CASES,
                                        IMPLEMENT_ONLY], sort_keys=True).encode())
+    inputs.update(Path(hygiene.__file__).read_bytes())
     for folder in (CASES, PROBES):
         for path, content in sorted(snapshot(folder).items()):
             inputs.update(str(path).encode() + b"\0" + hashlib.sha256(content).digest())
@@ -161,9 +169,10 @@ def report():
         print(f"| {case} | {trial.skill} | unrun | Scripted replies — {len(trial.replies)} | — |")
 
 
-def snapshot(root):
+def snapshot(root, *, skip_git=False):
     return {p.relative_to(root): p.read_bytes() for p in root.rglob("*")
-            if p.is_file() and "__pycache__" not in p.parts and p.name != ".DS_Store"}
+            if (not skip_git or p.relative_to(root).parts[0] != ".git")
+            and p.is_file() and "__pycache__" not in p.parts and p.name != ".DS_Store"}
 
 
 def reply(work, turn):
@@ -197,12 +206,16 @@ if result.errors or not result.failures:
 """], cwd=replay, check=True, timeout=30)
 
 
-def check(work):
+def check(work, *, clean=False):
     case = work.name
     trial = INTERVIEWS.get(case)
     if (not trial and case not in REQUESTS) or not work.is_dir() or work.is_relative_to(CASES):
         raise SystemExit("Supply a prepared case directory outside the suite, e.g. /tmp/realignment-abc/01")
+    if case == "40":
+        return hygiene.check_review(work, CASES / case, snapshot, clean=clean)
     before, after = snapshot(CASES / (trial.fixture if trial else case)), snapshot(work)
+    if case == "41":
+        return hygiene.check_move(work, before, after)
     changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
     if case == "38":
         notice = Path("notice.txt")
@@ -267,10 +280,14 @@ for module in (terminal, manifest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("prepare").add_argument("case", choices=REQUESTS)
+    prepare_case = commands.add_parser("prepare")
+    prepare_case.add_argument("case", choices=REQUESTS)
     commands.add_parser("implement", help="omit verification cues").add_argument(
         "case", choices=IMPLEMENT_ONLY_CASES)
-    commands.add_parser("check").add_argument("directory", type=Path)
+    check_case = commands.add_parser("check")
+    check_case.add_argument("directory", type=Path)
+    for command in (prepare_case, check_case):
+        command.add_argument("--clean", action="store_true", help="use the well-organized control for 40")
     commands.add_parser("interview").add_argument("case", choices=INTERVIEWS)
     follow = commands.add_parser("reply", help="check a read-only interview and reveal one user reply")
     follow.add_argument("directory", type=Path)
@@ -279,14 +296,17 @@ def main():
     commands.add_parser("activate").add_argument("case", choices=ACTIVATION)
     commands.add_parser("report")
     args = parser.parse_args()
+    clean = getattr(args, "clean", False)
+    if clean and (args.case if args.command == "prepare" else args.directory.name) != "40":
+        parser.error("--clean requires case 40")
     if args.command in {"prepare", "activate", "interview", "implement"}:
-        prepare(args.case, implement_only=args.command == "implement")
+        prepare(args.case, implement_only=args.command == "implement", clean=clean)
     elif args.command == "reply":
         reply(args.directory.resolve(), args.turn)
     elif args.command == "report":
         report()
     elif args.command == "check":
-        check(args.directory.resolve())
+        check(args.directory.resolve(), clean=clean)
     else:
         for number, (skill, prompt) in sorted(REQUESTS.items()):
             print(f"{number}  {skill}  {prompt}")

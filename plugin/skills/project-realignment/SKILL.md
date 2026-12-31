@@ -1,6 +1,6 @@
 ---
 name: project-realignment
-description: Plan or run adversarial evaluations and refinement cycles. Resume, implement or verify an agreed remediation plan. Use for Project Realignment on its own or a guided review across scope, architecture and code. Use specialists for a single design question or patch.
+description: Plan or run adversarial evaluations and refinement cycles. Resume, implement or verify an agreed remediation plan. Use for repository hygiene, Project Realignment on its own or a guided review across scope, architecture and code. Use specialists for a single design question or patch.
 ---
 
 # Project Realignment
@@ -30,6 +30,7 @@ Load linked instructions relative to this file as needed. Skip settled stages. R
 3. **Plan.** Group symptoms by cause, retaining distinct impacts. Separate demonstrated problems from optional improvements. Rank by impact, confidence, effort, and risk. Recommend a bounded sequence of independently verifiable steps ordered by dependency. Reserve defect severity ratings for code findings.
 4. **Implement.** With explicit implementation authorization, establish expected outcomes and record baseline behavior before editing tests or code. Work incrementally. When replacing a mechanism, trace remaining consumers. Remove obsolete logic, parameters and test setup within scope once safe. Preserve distinct safeguards and regression coverage. Protect user work, data integrity, compatibility, privacy, security, and accessibility. Update affected tests. Edit documentation only when requested or needed to keep existing guidance accurate. Reassess dependent changes if a premise fails. Flag unrelated opportunities separately without expanding authorization.
 5. **Verify.** Apply [code review](../code-review/SKILL.md) to the complete in-scope diff against the original baseline, including earlier steps and pending edits. Reassess significant changes from the requirements independently of the plan. What interactions, redundant work or new maintenance costs emerge across steps? Seek counterexamples. Check preserved commitments and approved changes separately. Run appropriate regression checks when permitted. Compare outcomes and shifted costs with the baseline. Correct and recheck demonstrated issues within authorization. Report remaining gaps and distinguish measured benefits from expectations.
+6. **Repository hygiene (optional).** For general reviews, briefly inspect layout, tracked files and ignore rules read-only. After substantial implementation, check only for clutter introduced by the work. Skip unrelated focused tasks and respect declines. If requested or a material concern appears, follow [repository hygiene](references/hygiene.md). Otherwise stop without a cleanup prompt.
 
 ## Connect decisions to outcomes
 

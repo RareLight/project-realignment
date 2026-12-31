@@ -111,3 +111,14 @@ The [evaluation report](evaluations/reports/current-decisions.md) records the fi
 - [x] Compare the [linked-value refinement](evaluations/reports/linked-values.md) with the original 1.1.3 candidate in fresh installed profiles. Confirm coordinator reads, replay both gallery entry points against submitted tests, and separately score downstream safeguards, legitimate exceptions and a routine edit. No primary gain measured.
 - [x] Select the tested 44-word refinement for [1.1.3](evaluations/reports/v1.1.3.md). Keep the alternate ending experimental.
 - [ ] Check larger interacting changes in use. Repeat the coverage comparison on fresh projects, keep the compatibility and routine controls, and revisit the extra wording if the benefit fails to repeat.
+
+## Optional sixth workflow stage — Repository hygiene
+
+**Included in 1.2.0.** The [installed comparison](evaluations/reports/repository-hygiene.md) reproduced the cleanup choice in two trials. Detection tied on the synthetic project.
+
+- [x] Add a brief trigger at the end of the [coordinator workflow](plugin/skills/project-realignment/SKILL.md#coordinate-the-stages). Put the detailed procedure in a reference loaded only when relevant, following the [adversarial review pattern](plugin/skills/project-realignment/references/adversarial.md).
+- [x] Include a lightweight, read-only inspection in general reviews. After substantial implementation, check for clutter introduced by the change. Skip unrelated focused reviews and stop when no material issue is evident.
+- [x] Check repository layout, naming, documentation, obsolete builds, temporary scripts, test fixtures and experimental work against project conventions. Explain the maintenance cost before proposing moves or consolidation.
+- [x] Compare Git tracking and ignore rules. Look for generated artifacts, private run data and credentials without exposing contents. Check that legitimate source files, fixtures and templates remain visible. Flag sensitive files already tracked separately.
+- [x] When deeper cleanup would help, explain the findings and offer one choice between recommendations only, cleanup within authorized scope, or skipping. Respect read-only instructions, prior decisions and declines. Require evidence before retiring tests or historical material. Prefer archival when reuse remains plausible.
+- [x] Test cluttered and well-organized repositories, intentional layouts, focused reviews, excessive cleanup, accidental deletion, hidden source files and broken references. Verify affected links, imports, packaging, CI and regression coverage after proposed moves. Compare against the released coordinator using the [evaluation guide](evaluations/README.md).

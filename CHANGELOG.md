@@ -1,5 +1,9 @@
 # Project Realignment release history
 
+## 1.2.0
+
+- The coordinator adds an optional repository hygiene check for general reviews and substantial changes. It distinguishes tracked artifacts from hidden source files, protects intentional layouts and asks before expanding cleanup. See the [1.2.0 comparison](evaluations/reports/repository-hygiene.md).
+
 ## 1.1.3
 
 - The coordinator now asks for a separate review of the full diff and a fresh counterexample after consequential changes. Routine edits retain a direct check. See the [implementation-only comparison](evaluations/reports/unprompted-verification.md) for the observed gains and remaining test gaps.

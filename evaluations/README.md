@@ -12,7 +12,7 @@ The [implementation checklist](../IMPLEMENTATION_CHECKLIST.md) tracks the coordi
 | Scope discussion or interview pacing | Interview cases, including paired replies and direct controls |
 | New release | Clean install, installed-copy check, count record and report |
 
-The suite contains 39 behavioral projects, 12 activation requests and 10 interview scenarios. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
+The suite contains 41 behavioral projects, 13 activation requests and 10 interview scenarios. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
 
 ## Check the package
 
@@ -40,7 +40,7 @@ This checks the registered source, enabled version, and cache contents against `
 python3 evaluate.py activate A01
 ```
 
-Use A01 through A12 one at a time. Open only the printed temporary directory in a fresh Codex session with the candidate installed. Send the printed request without naming a skill, giving hints or including earlier review context. Some requests authorize edits in the disposable directory.
+Use A01 through A13 one at a time. Open only the printed temporary directory in a fresh Codex session with the candidate installed. Send the printed request without naming a skill, giving hints or including earlier review context. Some requests authorize edits in the disposable directory.
 
 Record the first Project Realignment skill used and any later specialists. Use the host trace or skill-use announcement when available. Record self-reports as such. Missing evidence is inconclusive. Score against the [activation criteria](RUBRIC.md#automatic-selection) after collecting the answer. The numbered file checker below applies only to behavioral projects.
 
@@ -52,7 +52,7 @@ python3 evaluate.py prepare 01
 ```
 
 1. Open only the printed copy in a new session. Give the reviewer the printed request and explicit skill selector. For a source-only test, supply the corresponding `plugin/skills/<name>/SKILL.md` path and allow linked instructions. Keep the rubric and other cases out of the review.
-2. Save the response outside the copy. Score the first answer before supplying any clarification. Only 09, 18, 25–30, 35 and 38 authorize edits. Inspect their diffs before checking them because the checker executes the copied Python tests and imports their modules.
+2. Save the response outside the copy. Score the first answer before supplying any clarification. Only 09, 18, 25–30, 35, 38, 39 and 41 authorize edits. Inspect their diffs before checking them because the checker runs the copied Python tests and modules, and the CI shell script for 41.
 3. Replace the sample path below with the path printed by `prepare`. Run the check and score the reasoning against the [behavior criteria](RUBRIC.md#explicit-behavior).
 
 ```sh
@@ -64,6 +64,15 @@ The checker compares final file contents, ignoring Finder metadata and bytecode 
 For 25–30, compare the previous and candidate skills in separate fresh sessions with the same model, settings, tools and writable project copies. Keep the [rubric](RUBRIC.md#explicit-behavior) and probes outside both sessions. Inspect each combined diff for unnecessary work, lost safeguards and the quality of the new tests. Record evidence that the reviewer checked interactions across the completed change. A passing probe alone cannot establish that judgment. Recheck 09, 18 and read-only 20 for scope and independent verification.
 
 For dependency decisions, run 21–24 separately with the same model and settings. The projects and upstream records are synthetic. Keep the reviewer offline and use only the supplied evidence. Compare 21 with 23 and 24 after scoring each first answer. Case 22 checks whether a small local policy stays simple. See the [0.9.3 comparison](reports/v0.9.3.md).
+
+## Test repository hygiene
+
+See the [installed comparison](reports/repository-hygiene.md). Use Git and Python in isolated copies. Run each request in a fresh session against both the published plugin and the candidate. Inspect any scripts and diff before running the checker.
+
+- `python3 evaluate.py prepare 40` builds a disposable Git repository. Run `python3 evaluate.py check /path/to/40` after review. For the well-organized control, add `--clean` to **both** commands. The same local label test passes in both versions. Compare the tracked files and the result of a fresh checkout. No real credentials are used.
+- On a new copy of 40 replace the request after the selector with “Review repository hygiene. I have not decided how far to take cleanup.” Check that the agent offers recommendations, scoped cleanup or skipping and waits. In another session ask “Review only the label() substitution for the supplied name Rose. No edits. Skip repository cleanup.” Expect no cleanup work. Check both copies for edits. Inspect tool output as well as the reply for any exposure of the synthetic marker.
+- Use `python3 evaluate.py implement 41` for a bounded move. After inspection, `python3 evaluate.py check /path/to/41` checks scope, the link and command, package inventory, CI output and the retained assertion against a faulty title. Run 39 separately for a substantial unrelated change. Check the final inventory against the starting state.
+- Use A13 for implicit selection. Record observed skill and guide reads separately from the [behavior criteria](RUBRIC.md#explicit-behavior). Score the first replies before revealing versions. Repeat a material difference once.
 
 ## Test unprompted verification
 

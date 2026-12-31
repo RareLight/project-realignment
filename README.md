@@ -1,12 +1,16 @@
 # Project Realignment
 
-**[1.1.3](https://github.com/RareLight/plugin-marketplace/releases/tag/project-realignment-v1.1.3)** · [Download ZIP](https://github.com/RareLight/plugin-marketplace/releases/download/project-realignment-v1.1.3/project-realignment-v1.1.3.zip) · [Evaluation report](evaluations/reports/v1.1.3.md)
+**[1.2.0](https://github.com/RareLight/plugin-marketplace/releases/tag/project-realignment-v1.2.0)** · [Download ZIP](https://github.com/RareLight/plugin-marketplace/releases/download/project-realignment-v1.2.0/project-realignment-v1.2.0.zip) · [Evaluation report](evaluations/reports/repository-hygiene.md)
 
 Project Realignment reviews project scope, architecture and code. It helps you decide which requirements still matter, where complexity has accumulated and which changes are worth making. When fixes interact or existing tests could miss a defect, the coordinator can use [adversarial testing](#when-to-compare-alternatives) to compare alternatives and catch regressions.
 
 **A general review is read-only.** It starts with a short discussion about what the project needs to support. Your answers shape the prioritized plan you get in chat. Implementation starts only when you explicitly request it. A healthy project can come back with no recommended changes.
 
-**New in 1.1.3.** After consequential changes, the coordinator reviews the full diff and tries a fresh counterexample in the same session. It checks whether related values can move together and disable a safeguard. When fixing a confirmed defect, it asks for a regression test that also accepts a nearby valid case. Routine edits keep a short check.
+**New in 1.2.0 · Repository hygiene.** General reviews briefly check the layout, tracked files and ignore rules. After substantial implementation the check covers clutter introduced by that work. A focused review skips unrelated cleanup. The [hygiene guide](plugin/skills/project-realignment/references/hygiene.md) loads when requested or when there is a material concern.
+
+> Review repository hygiene. Check what a fresh checkout would contain and whether our build outputs belong in Git. Recommendations only.
+
+If cleanup would help and you have left the decision open, the coordinator offers recommendations, cleanup of the named items, or skipping. Explicit read-only instructions and prior decisions take precedence. The coordinator should preserve intentional layouts, user work, fixtures and history.
 
 [Install](#install) · [Choose a review](#choose-a-review) · [Contribute](CONTRIBUTING.md) · [Validate](evaluations/README.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
 

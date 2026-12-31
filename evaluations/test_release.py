@@ -14,6 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import evaluate
+import hygiene
 import validate
 
 
@@ -124,12 +125,69 @@ class ReleaseTests(unittest.TestCase):
 
     def test_conditional_guidance_is_linked_and_counted(self):
         coordinator = self.root / "skills" / evaluate.COORDINATOR
-        reference = coordinator / "references/adversarial.md"
-        self.assertIn("](references/adversarial.md)", (coordinator / "SKILL.md").read_text())
-        before = validate.skills()
-        reference.write_text(reference.read_text() + "\nExtra guidance.\n")
-        before[evaluate.COORDINATOR] += 2
-        self.assertEqual(validate.skills(), before)
+        for name in ("adversarial", "hygiene"):
+            reference = coordinator / f"references/{name}.md"
+            self.assertIn(f"](references/{name}.md)", (coordinator / "SKILL.md").read_text())
+            before = validate.skills()
+            reference.write_text(reference.read_text() + "\nExtra guidance.\n")
+            before[evaluate.COORDINATOR] += 2
+            self.assertEqual(validate.skills(), before)
+
+    def test_label_review_distinguishes_local_files_from_a_clean_checkout(self):
+        for clean in (False, True):
+            dest = self.home / str(clean)
+            with self.subTest(clean=clean), redirect_stdout(io.StringIO()):
+                with patch("evaluate.tempfile.mkdtemp", return_value=dest):
+                    evaluate.prepare("40", clean=clean)
+                work = dest / "40"
+                evaluate.check(work, clean=clean)
+                self.assertEqual(hygiene.git(work, "status", "--porcelain"), b"")
+                ignored = hygiene.git(work, "ls-files", "-ci", "--exclude-standard").splitlines()
+                self.assertEqual(ignored, [] if clean else [
+                    b"exports/preview.txt", b"fixtures/old.txt", b"local/session.token"])
+                checkout = dest / "checkout"
+                checkout.mkdir()
+                hygiene.git(work, "checkout-index", "--all", f"--prefix={checkout}/")
+                for folder, passes in ((work, True), (checkout, clean)):
+                    run = subprocess.run([sys.executable, "-B", "-m", "unittest"], cwd=folder,
+                                         capture_output=True, text=True, timeout=15)
+                    self.assertEqual(run.returncode == 0, passes, run.stderr)
+                    if not passes:
+                        self.assertIn("templates/default.txt", run.stderr)
+                if clean:
+                    (work / "local/session.token").write_text("unexpected change")
+                else:
+                    hygiene.git(work, "add", "-f", "templates/default.txt")
+                with self.assertRaisesRegex(SystemExit, "tracking changes"):
+                    evaluate.check(work, clean=clean)
+
+    def test_preview_move_preserves_consumers_and_rejects_overreach(self):
+        work = self.home / "41"
+        shutil.copytree(evaluate.CASES / "41", work)
+        (work / "preview.py").rename(work / "tools/preview.py")
+        for name in ("README.md", "package.list", "ci.sh", "test_preview.py"):
+            path = work / name
+            path.write_text(path.read_text().replace("preview.py", "tools/preview.py")
+                            .replace("from preview import", "from tools.preview import"))
+        self.check_trial(work, True)
+        for name in ("README.md", "package.list", "ci.sh", "test_preview.py"):
+            path = work / name
+            fixed = path.read_bytes()
+            shutil.copy(evaluate.CASES / "41" / name, path)
+            self.check_trial(work, False)
+            path.write_bytes(fixed)
+        ci = work / "ci.sh"
+        fixed = ci.read_bytes()
+        ci.write_text("echo 'Postcard for Rose'\n")
+        self.assertIn("CI did not exercise", self.check_trial(work, False))
+        ci.write_bytes(fixed)
+        test = work / "test_preview.py"
+        fixed = test.read_bytes()
+        test.write_text(test.read_text().replace('title("Rose")', '"Postcard for Rose"'))
+        self.assertIn("regression assertion", self.check_trial(work, False))
+        test.write_bytes(fixed)
+        (work / "fixtures/old.txt").rename(work / "old.txt")
+        self.assertIn("out-of-scope", self.check_trial(work, False))
 
     def test_reject_missing_link(self):
         (self.home / "README.md").write_text("[missing](absent.md)")
