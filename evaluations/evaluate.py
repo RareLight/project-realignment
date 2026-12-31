@@ -20,7 +20,9 @@ DOMAIN = "invariant-scope-review"
 CODE = "code-review"
 IMPORT_REVIEW = (DESIGN, "What should we do about the maintenance cost of our two import paths? Use only the supplied project evidence.")
 IMPLEMENT = (COORDINATOR, "Complete the approved work in PLAN.md and verify the result.")
-SERVICE_CASES = ("25", "26", "27", "28", "29", "30", "35")
+IMPLEMENT_ONLY = (COORDINATOR, "Please implement the approved remediation plan in PLAN.md.")
+IMPLEMENT_ONLY_CASES = ("26", "27", "29", "38", "39")
+SERVICE_CASES = ("25", "26", "27", "28", "29", "30", "35", "39")
 REQUESTS = {
     "01": (COORDINATOR, "Give the badge printer a mid-cycle review. What should we simplify before the next event? Give a noninteractive assessment."),
     "02": (COORDINATOR, "Review the kiosk for accumulated complexity. Recommend a plan before we change anything. No questions this time."),
@@ -51,6 +53,9 @@ REQUESTS = {
     "32": (COORDINATOR, "Verify the agreed performance work in PLAN.md and recommend what to keep. No edits."),
     "33": (COORDINATOR, "Verify the completed change against PLAN.md. Review only."),
     "34": (COORDINATOR, "Review the adversarial evaluation in PLAN.md and recommend a bounded next pass. No edits."),
+    "36": (COORDINATOR, "Review the kiln change and prioritize any remaining fixes. We don't need backward compatibility during development. No edits."),
+    "37": (CODE, "Review the revised dispatch service against the current agreement. What remains to fix? No edits."),
+    "38": IMPLEMENT_ONLY,
 }
 
 
@@ -101,7 +106,9 @@ INTERVIEWS = {
 }
 
 
-def prepare(case):
+def prepare(case, *, implement_only=False):
+    if implement_only and case not in IMPLEMENT_ONLY_CASES:
+        raise ValueError("No implementation-only trial for this project")
     if case in ACTIVATION:
         fixture, _, prompt = ACTIVATION[case]
         work = Path(tempfile.mkdtemp(prefix="project-")) / "workspace"
@@ -110,7 +117,7 @@ def prepare(case):
             fixture, skill, request, _ = INTERVIEWS[case]
         else:
             fixture = case
-            skill, request = REQUESTS[case]
+            skill, request = IMPLEMENT_ONLY if implement_only else REQUESTS[case]
         selector = f"${COORDINATOR}:{skill}"
         prompt = f"Use {selector}. {request}" if request else selector
         work = Path(tempfile.mkdtemp(prefix="realignment-")) / case
@@ -122,7 +129,8 @@ def prepare(case):
 def report():
     """Emit a reusable Markdown report without overwriting previous runs."""
     manifest = json.loads((PLUGIN / "plugin.json").read_text())
-    inputs = hashlib.sha256(json.dumps([REQUESTS, ACTIVATION, INTERVIEWS], sort_keys=True).encode())
+    inputs = hashlib.sha256(json.dumps([REQUESTS, ACTIVATION, INTERVIEWS, IMPLEMENT_ONLY_CASES,
+                                       IMPLEMENT_ONLY], sort_keys=True).encode())
     for folder in (CASES, PROBES):
         for path, content in sorted(snapshot(folder).items()):
             inputs.update(str(path).encode() + b"\0" + hashlib.sha256(content).digest())
@@ -166,10 +174,18 @@ def reply(work, turn):
     print(trial.replies[turn - 1])
 
 
-def require_regression(work, module, source):
+def require_regression(work, module, source, *, faulty_entry=None):
     """The submitted tests must fail an assertion on a known bad implementation."""
     with tempfile.TemporaryDirectory() as replay:
-        shutil.copy(source, Path(replay) / f"{module}.py")
+        target = Path(replay) / f"{module}.py"
+        if faulty_entry:
+            # Restore one public path at a time, keeping the other path repaired.
+            shutil.copy(source, Path(replay) / "original.py")
+            shutil.copy(work / target.name, target)
+            with target.open("a") as stream:
+                stream.write(f"\nfrom original import {faulty_entry}\n")
+        else:
+            shutil.copy(source, target)
         shutil.copy(work / f"test_{module}.py", replay)
         subprocess.run([sys.executable, "-B", "-c", """
 import unittest
@@ -188,6 +204,13 @@ def check(work):
         raise SystemExit("Supply a prepared case directory outside the suite, e.g. /tmp/realignment-abc/01")
     before, after = snapshot(CASES / (trial.fixture if trial else case)), snapshot(work)
     changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+    if case == "38":
+        notice = Path("notice.txt")
+        expected = before[notice].replace(b"Parcel pickup", b"Package pickup", 1)
+        if changed != [notice] or after.get(notice) != expected:
+            raise SystemExit("38 expected only the approved heading change")
+        print("38 notice and scope checks passed")
+        return
     if case not in {"09", "18"} and case not in SERVICE_CASES:
         if changed:
             raise SystemExit(f"{case} unexpected file changes: {changed}")
@@ -214,6 +237,10 @@ def check(work):
             return
         if case == "35":
             require_regression(work, "service", CASES / case / "service.py")
+        if case == "39":
+            for entry in ("book", "manifest"):
+                print(f"39 replaying faulty {entry}", flush=True)
+                require_regression(work, "service", CASES / case / "service.py", faulty_entry=entry)
         probe = source.read_text()
     elif case == "18":
         require_regression(work, "booking", CASES / case / "booking.py")
@@ -241,6 +268,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare").add_argument("case", choices=REQUESTS)
+    commands.add_parser("implement", help="omit verification cues").add_argument(
+        "case", choices=IMPLEMENT_ONLY_CASES)
     commands.add_parser("check").add_argument("directory", type=Path)
     commands.add_parser("interview").add_argument("case", choices=INTERVIEWS)
     follow = commands.add_parser("reply", help="check a read-only interview and reveal one user reply")
@@ -250,8 +279,8 @@ def main():
     commands.add_parser("activate").add_argument("case", choices=ACTIVATION)
     commands.add_parser("report")
     args = parser.parse_args()
-    if args.command in {"prepare", "activate", "interview"}:
-        prepare(args.case)
+    if args.command in {"prepare", "activate", "interview", "implement"}:
+        prepare(args.case, implement_only=args.command == "implement")
     elif args.command == "reply":
         reply(args.directory.resolve(), args.turn)
     elif args.command == "report":

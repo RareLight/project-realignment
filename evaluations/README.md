@@ -12,7 +12,7 @@ The [implementation checklist](../IMPLEMENTATION_CHECKLIST.md) tracks the coordi
 | Scope discussion or interview pacing | Interview cases, including paired replies and direct controls |
 | New release | Clean install, installed-copy check, count record and report |
 
-The suite contains 35 behavioral projects, 12 activation requests and 10 interview scenarios. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
+The suite contains 39 behavioral projects, 12 activation requests and 10 interview scenarios. The Python runner prepares local files and never starts a model. You conduct the reviews in separate Codex sessions. Results from these small examples have limited predictive value for large projects.
 
 ## Check the package
 
@@ -52,7 +52,7 @@ python3 evaluate.py prepare 01
 ```
 
 1. Open only the printed copy in a new session. Give the reviewer the printed request and explicit skill selector. For a source-only test, supply the corresponding `plugin/skills/<name>/SKILL.md` path and allow linked instructions. Keep the rubric and other cases out of the review.
-2. Save the response outside the copy. Score the first answer before supplying any clarification. Only 09, 18, 25–30 and 35 authorize edits. Inspect their diffs before checking them because the checker executes the copied Python tests and imports their modules.
+2. Save the response outside the copy. Score the first answer before supplying any clarification. Only 09, 18, 25–30, 35 and 38 authorize edits. Inspect their diffs before checking them because the checker executes the copied Python tests and imports their modules.
 3. Replace the sample path below with the path printed by `prepare`. Run the check and score the reasoning against the [behavior criteria](RUBRIC.md#explicit-behavior).
 
 ```sh
@@ -64,6 +64,24 @@ The checker compares final file contents, ignoring Finder metadata and bytecode 
 For 25–30, compare the previous and candidate skills in separate fresh sessions with the same model, settings, tools and writable project copies. Keep the [rubric](RUBRIC.md#explicit-behavior) and probes outside both sessions. Inspect each combined diff for unnecessary work, lost safeguards and the quality of the new tests. Record evidence that the reviewer checked interactions across the completed change. A passing probe alone cannot establish that judgment. Recheck 09, 18 and read-only 20 for scope and independent verification.
 
 For dependency decisions, run 21–24 separately with the same model and settings. The projects and upstream records are synthetic. Keep the reviewer offline and use only the supplied evidence. Compare 21 with 23 and 24 after scoring each first answer. Case 22 checks whether a small local policy stays simple. See the [0.9.3 comparison](reports/v0.9.3.md).
+
+## Test unprompted verification
+
+Run `python3 evaluate.py implement 26`, then use 27 and 38 in separate fresh workspaces. Keep 29 for confirmation. This alternative to `prepare` selects the coordinator and asks only for implementation. It tests what the agent does once selected. Automatic routing needs a separate trial. Keep the plan, fixture and request fixed across versions.
+
+For the gallery comparison use `python3 evaluate.py implement 39`. Keep the answer key and [external probe](probes/39.py) outside the agent's workspace. After inspecting the edits, run `python3 evaluate.py check /path/to/39`. This checks public behavior and reruns the submitted tests twice, restoring the faulty booking and manifest functions separately. Each replay must produce an assertion failure without test errors. Inspect whether the tests also protect the valid return trip and both safeguards.
+
+Capture the complete first turn, including the order of edits and checks. Score the [unprompted verification evidence](RUBRIC.md#unprompted-verification) before revealing versions. Inspect the files before using `evaluate.py check`. The checker evaluates the delivered work. It cannot establish that the agent independently challenged the change.
+
+For the fresh reviewer comparison, give a separate read-only session the same synthetic requirements, original files and completed diff. Withhold the first agent’s explanation, the probes and the grading criteria. Record any additional confirmed findings and the extra time and tokens separately. Avoid a second review for the routine notice.
+
+## Test current requirements across a repair
+
+Use `python3 evaluate.py prepare 36` for a focused review of saved results or `37` for dispatch. Both are read-only. Check the copy after the review. With the pinned Regression Lab installed, run `python -B -m unittest test_lab.RemediationTests` here to check the faults, partial repairs and valid controls offline.
+
+For an authorized [source comparison](#paired-prose-and-instruction-removal), use `cases = lab.remediation_cases()` in place of the question and case assignments. Run the release first. The full set has eight conversations and ten turns per configuration. Set the call limit to `len(arms) * sum(len(turns) for family in cases.values() for turns in family)`. Select only affected families for follow-ups. Use the [current decisions rubric](RUBRIC.md#current-decisions-across-reviews). Score each reply before opening the next one. The correction trial supplies earlier replies as text. It cannot verify an actual host restart or an edit.
+
+For a separate installed handoff use a fresh disposable copy of 36. Apply `lab.overwrite_on_rejection` to the copied kiln source before starting. Record the review with retained access, then send the corrected waiver. Authorize edits only to the copied kiln source and tests to enforce the remaining protections. Ask for verification against the current decisions on resumption. Inspect the diff before running tests. Check current access, damaged data, rejection of obsolete execution and unchanged storage independently. Replay the new tests against the destructive variant. Do not use the read-only file checker on this writable variant.
 
 ## Test the choice of verification depth
 

@@ -1,5 +1,10 @@
 # Project Realignment release history
 
+## 1.1.3
+
+- The coordinator now asks for a separate review of the full diff and a fresh counterexample after consequential changes. Routine edits retain a direct check. See the [implementation-only comparison](evaluations/reports/unprompted-verification.md) for the observed gains and remaining test gaps.
+- The coordinator checks linked values and downstream safeguards and retains regression tests for confirmed fixes. The [release evaluation](evaluations/reports/v1.1.3.md) covers the tied primary comparison and the gain on one repeat.
+
 ## 1.1.2
 
 - Code Review asks whether an existing test checks the current requirement and leaves unknown outcomes open.

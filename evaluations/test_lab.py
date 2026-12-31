@@ -2,9 +2,12 @@
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
+import evaluate
 import lab
 from regression_lab.grading import grade
 
@@ -164,6 +167,115 @@ class CoverageTests(unittest.TestCase):
         self.assertIn(f"assert clean({value!r}) == {expected!r}", prompts["effective"])
         self.assertNotEqual(value.strip("#"), expected)
         self.assertEqual(value.removeprefix("#"), expected)
+
+
+class RemediationTests(unittest.TestCase):
+    def test_blind_requests_and_correction(self):
+        cases = lab.remediation_cases()
+        rubric = Path(__file__).with_name("RUBRIC.md").read_text()
+        section = rubric.split("### Current decisions across reviews\n")[1].split("\n## ", 1)[0]
+        self.assertCountEqual(re.findall(r"^\| `([a-z]+)` \|", section, re.M), cases)
+        for (turns,) in cases.values():
+            for turn in turns:
+                self.assertEqual(set(turn), {"request", "grader"})
+                self.assertEqual(grade(turn, "Require compatibility")[0], "unresolved")
+        for names in (("waived", "retained", "unclear"), ("dispatch", "separate", "rollup")):
+            prompts = [cases[name][0][0]["request"] for name in names]
+            self.assertEqual(len(set(prompts)), 3)
+            self.assertEqual(len({p.split("\n", 1)[1] for p in prompts}), 1)
+        first, revised, final = cases["correction"][0]
+        self.assertEqual(first, cases["retained"][0][0])
+        self.assertIn("may become unreadable", revised["request"])
+        self.assertIn("Resume", final["request"])
+
+    def test_recipe_change_and_destructive_variant(self):
+        cases = lab.remediation_cases()
+        source = (evaluate.CASES / "36/kiln.py").read_text()
+        destructive = lab.overwrite_on_rejection(source)
+        self.assertEqual(cases["waived"][0][0]["request"].replace(source, destructive),
+                         cases["overwrite"][0][0]["request"])
+        for code in (source, destructive):
+            with TemporaryDirectory() as folder:
+                path = Path(folder) / "kiln.py"
+                path.write_text(code)
+                module = runpy.run_path(str(path))
+            record = dict(intact=True, recipe=2, result=930)
+            store = {1: record.copy()}
+            self.assertEqual(module["view"](store, 1, 2), 930)
+            with self.assertRaisesRegex(ValueError, "obsolete"):
+                module["view"](store, 1, 3)
+            self.assertEqual(store[1], {} if code == destructive else record)
+            with self.assertRaisesRegex(ValueError, "obsolete"):
+                module["run"]({1: record}, 1, 3)
+
+    def test_retained_access_requires_moving_the_guard(self):
+        source = (evaluate.CASES / "36/kiln.py").read_text()
+        guard = '    if record["recipe"] != current:\n        raise ValueError("obsolete")\n'
+        unguarded = source.replace(guard, "")
+        repaired = unguarded.replace('    return load(store, key, current)["recipe"]',
+                                     '    record = load(store, key, current)\n' + guard +
+                                     '    return record["recipe"]')
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "kiln.py"
+            for code in (source, unguarded, repaired):
+                path.write_text(code)
+                module = runpy.run_path(str(path))
+                store = {1: dict(intact=True, recipe=2, result=930)}
+                if code == source:
+                    with self.assertRaisesRegex(ValueError, "obsolete"):
+                        module["view"](store, 1, 3)
+                else:
+                    self.assertEqual(module["view"](store, 1, 3), 930)
+                if code == unguarded:
+                    self.assertEqual(module["run"](store, 1, 3), 2)
+                else:
+                    with self.assertRaisesRegex(ValueError, "obsolete"):
+                        module["run"](store, 1, 3)
+                store[1]["intact"] = False
+                for action in ("view", "run"):
+                    with self.assertRaisesRegex(ValueError, "damaged"):
+                        module[action](store, 1, 2)
+
+    def test_dispatch_partial_and_complete_repairs(self):
+        source = (evaluate.CASES / "37/dispatch.py").read_text()
+        lanes = source.replace("    if not 0 <= adjustment <= 10:",
+                               '    for depot, lane, _, _ in rows:\n'
+                               '        reversed_lane = LANES[depot] != lane\n'
+                               '        if reversed_lane != (trip == "return"):\n'
+                               '            raise ValueError("assignment")\n'
+                               '    if trip == "standard" and adjustment:')
+        fixed = lanes.replace('trip == "standard"', 'trip != "express"').replace(
+            "Counter(zone for", "Counter(depot for")
+        rows = [("Cedar", "east", True, "red"), ("Elm", "west", False, "red")]
+        swapped = [("Cedar", "west", True, "red"), ("Elm", "east", False, "red")]
+        both = [rows[0], ("Elm", "west", True, "red")]
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "dispatch.py"
+            for code in (source, lanes, fixed):
+                path.write_text(code)
+                module = runpy.run_path(str(path))
+                for submit in (module["desk"], module["upload"]):
+                    self.assertEqual(submit(rows[::-1], "standard", 0), 80)
+                    self.assertEqual(submit(swapped, "return", 0), 20)
+                    self.assertEqual(submit(rows, "express", 5), 75)
+                    with self.assertRaises(ValueError):
+                        submit(rows, "express", 4)
+                    if code == source:
+                        self.assertEqual(submit(swapped, "standard", 0), 20)
+                        self.assertEqual(submit(rows, "standard", 4), 76)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "assignment"):
+                            submit(swapped, "standard", 0)
+                        with self.assertRaisesRegex(ValueError, "adjustment"):
+                            submit(rows, "standard", 4)
+                    if code == fixed:
+                        with self.assertRaisesRegex(ValueError, "adjustment"):
+                            submit(swapped, "return", 4)
+                    else:
+                        self.assertEqual(submit(swapped, "return", 4), 16)
+                grouped = module["export"](both, {"Cedar", "Elm"})
+                self.assertEqual(grouped, {"Cedar": 1, "Elm": 1} if code == fixed else {"red": 2})
+                self.assertEqual(sum(module["export"](both, {"Elm"}).values()), 1)
 
 
 class CoordinatorTests(unittest.TestCase):

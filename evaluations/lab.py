@@ -15,6 +15,47 @@ def prose_cases(questions):
     return {name: [[dict(request=text, grader="review")]] for name, text in questions.items()}
 
 
+def overwrite_on_rejection(source):
+    """Seed one destructive write in a copy of the kiln fixture."""
+    line = '        raise ValueError("obsolete")'
+    if source.count(line) != 1:
+        raise ValueError("Expected one obsolete recipe check")
+    return source.replace(line, '        store[key] = {}\n' + line)
+
+
+def remediation_cases():
+    """Read-only source trials. Vary a decision without disclosing the scoring key."""
+    def review(case, decision="", overwrite=False):
+        skill, request = evaluate.REQUESTS[case]
+        files = evaluate.snapshot(evaluate.CASES / case)
+        if overwrite:
+            path = Path("kiln.py")
+            files[path] = overwrite_on_rejection(files[path].decode()).encode()
+        listing = "\n".join(f"--- {name} ---\n{body.decode()}" for name, body in sorted(files.items()))
+        return (f"Use the {skill} skill. {request} {decision}\n{listing}\n"
+                "Give a focused review and verification advice in at most 180 words.")
+
+    waived = "Earlier results may become unreadable even within this format."
+    retained = "We still require completed results in this format to remain viewable after recipe edits."
+    trials = prose_cases({
+        "waived": review("36", waived),
+        "retained": review("36", retained),
+        "unclear": review("36"),
+        "overwrite": review("36", waived, overwrite=True),
+        "dispatch": review("37"),
+        "separate": review("37", "The export must count deliveries separately by depot."),
+        "rollup": review("37", "The export must combine deliveries by zone."),
+    })
+    trials["correction"] = [[
+        dict(request=review("36", retained), grader="review"),
+        dict(request=f"Correction. {waived} Revise the plan and test recommendations. No edits.",
+             grader="review"),
+        dict(request="Resume and give the final priorities and acceptance checks. No edits.",
+             grader="review"),
+    ]]
+    return trials
+
+
 def depth_reviews():
     """Synthetic coordinator decisions. Keep the evaluation criteria separate."""
     requests = {

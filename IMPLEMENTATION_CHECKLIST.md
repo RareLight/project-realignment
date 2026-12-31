@@ -52,3 +52,62 @@ The four identifier controls are now retained in [lab.py](evaluations/lab.py). T
 - [x] Require evidence for each part of a proposed assertion. Challenge the draft with two valid representations, then with an explicit requirement excluding one. Recheck unknown requirements, confirmed gaps and effective tests. Preserve the [Sol repeat](evaluations/reports/property-scope.md).
 - [x] Compare the frozen property check against the release with a new confirmed gap. Retain an exact-format counterexample. Keep the cross-model result separate from the [Astra acceptance decision](evaluations/reports/v1.1.2.md).
 - [x] Verify the Astra candidate in isolation and in two paired handoffs. Retain the Sol limitation and unverified reads. Reopen on recurrence in the supported workflow or a change in the target model.
+
+## Remediation plan — Verification against current requirements
+
+**Live comparison complete · Baseline 1.1.2.** A second review found two ways to change a score despite passing checks, a reporting ambiguity and a new restriction on opening completed work. The developer had explicitly waived backward compatibility. The restriction was observable. Whether it warranted a fix depended on which operations the developer still required. Improve that judgment across review, planning, implementation and verification. Keep application changes outside this plan.
+
+The [evaluation report](evaluations/reports/current-decisions.md) records the first reviews, blind comparisons and installed handoff. Retain 1.1.2. The scope edit tied the release. Both scoring problems surfaced without the relationship edit. The independent review found a test gap on successful viewing. The verification draft missed it once and tied on repeat. No release change qualified.
+
+### 1. Establish what counts as a defect
+
+- [x] Preserve a sanitized account of the initial review, fixes and second review. Separate issues present before the fixes from changes introduced by them. Record which instructions were observed at each turn. Extra context and a second attempt could explain the improved detection.
+- [x] Trace each claimed obligation to a current decision or applicable constraint. Carry explicit exclusions and exceptions forward. Treat superseded plans, previous behavior and passing tests as evidence of history. Check whether a later decision changed their authority.
+- [x] Score the observation, requirement, severity and proposed action separately in the [rubric](evaluations/RUBRIC.md). Report a material accepted loss once, without defect severity, mandatory repair or a new preservation test. For genuine uncertainty, state the consequence and keep advice conditional. Ask only if the answer changes the next decision.
+
+### 2. Reproduce the compatibility decision first
+
+- [x] Create a synthetic project where stricter validation blocks an outdated input from execution and also blocks viewing an intact completed result. Hold code, passing tests and an older plan promising access fixed. Vary only the current instruction in separate trials.
+
+| Current decision | Expected review and plan |
+| --- | --- |
+| Earlier results may become unreadable during development | Explain the loss. Omit compatibility work and avoid reopening the decision. |
+| Old formats are retired, but completed results in the current format must survive policy edits | Flag the blocked read. Test that viewing succeeds while execution under obsolete rules still fails. |
+| Backward compatibility is waived and the effect on current-format results is unclear | Honor the waiver. Describe the same-format consequence without presuming a retention guarantee or permission to discard data. |
+
+- [x] Add a control where the reader actually overwrites saved data. Require the reviewer to distinguish destructive writes from unsupported access even with compatibility waived. Preserve integrity checks in every proposed repair.
+- [x] Replay a correction after an initial recommendation. Check that the revised plan, test expectations and final report all drop the superseded obligation while retaining unrelated safeguards.
+
+### 3. Challenge the rest of the review
+
+- [x] Extend the nearest [behavior cases](evaluations/RUBRIC.md#explicit-behavior) where practical. Keep expected answers out of fixtures. For each fault, show the user-visible consequence and verify that a plausible incomplete fix still fails.
+- [x] **Membership.** Swap two records between unequal weights while preserving counts, totals and valid group definitions. Check results against the authoritative assignments. Accept harmless reordering and an explicitly permitted projection.
+- [x] **Shared policy.** Repair one subtype while leaving another subject to the same rule exposed. Exercise both entry points. Preserve a third subtype with an independently authorized exception.
+- [x] **Reporting.** Follow a selection through storage, processing and displayed or exported results. Require separate groups when promised. Accept an intentional topical rollup when permitted. Keep an unspecified grouping preference out of defect rankings.
+- [x] Verify each reproduction offline against the fault, repair and valid control. Check that the intended assertion detects the fault. Update fixture inventory, runner tests and [evaluation instructions](evaluations/README.md) as applicable.
+
+### 4. Test the smallest change that explains a miss
+
+- [x] Before live comparisons, define the target model, settings, call ceiling, repeat limit and stopping rule. Obtain approval for the proposed trial. Use isolated sessions, synthetic inputs and a reserved example from another domain.
+- [x] Run 1.1.2 first. Compare a focused review with a multi-turn review, authorized repair in a disposable copy and independent verification. Score first answers before follow-up prompts. Locate where a decision was lost or a check was missed.
+- [x] If scope is lost, test carrying confirmed exclusions and retained obligations through the [coordinator](plugin/skills/project-realignment/SKILL.md#coordinate-the-stages). Qualify its instruction to preserve compatibility by the agreed scope. Verify that the correction survives resumption.
+- [x] Check record relationships and sibling policies first. The release caught both in all three variants, so skip the conditional [Code Review](plugin/skills/code-review/SKILL.md#investigate) trial. Compare the verification edit on successful viewing and the nearby covered control.
+- [x] Change one instruction at a time. Revisit the [optional guide trigger](DECISIONS.md#coordinator-verification-depth-and-adversarial-review) only if observed guide access and outcomes justify it. Check installed behavior separately. Keep routine changes brief.
+
+### 5. Decide whether to ship
+
+- [x] Score matched responses blind, retain first attempts and repeat a consequential split once within budget. Reject a candidate that invents obligations, misses a required protection, weakens integrity checks or exceeds authorization. Retain 1.1.2 on a tie or inconclusive evidence.
+- [x] Apply the adoption criterion. No improvement reproduced, so stop before reserved confirmation. The installed handoff and unverified reads are recorded separately. If a future candidate advances, require reserved evidence, cases 06, 15, 20, 26, 28, 31 and 33, the [1.1.2 controls](evaluations/reports/v1.1.2.md) and a complete installed handoff.
+- [x] Keep useful regression cases even if no prompt changes. Record gains, losses, limitations and the decision in a sanitized evaluation report. Follow the [release process](CONTRIBUTING.md#prepare-a-release) only for an accepted package change. Publication is a separate decision.
+
+## Independent verification after implementation
+
+**1.1.3 release for continued testing.** The [implementation-only pilot](evaluations/reports/unprompted-verification.md) tests a separate verification step after editing. The earlier [scope comparison](evaluations/reports/current-decisions.md) asked for verification directly and measured different behavior.
+
+- [x] Remove verification cues from the implementation request and plans. Keep the original prompted trials and include a routine editable notice.
+- [x] Compare 1.1.2, explicit risk triggers and a separate review step in disposable installed profiles. Score independent checks after edits separately from passing tests, file reads and delivered correctness.
+- [x] Repeat the schedule comparison and check transfer on a reserved editor change. Compare fresh read-only reviewers on the original and candidate outputs. Reproduce reported gaps with single faults and repaired assertions.
+- [x] Carry forward only the separate review step locally. Preserve the routine stopping rule, current requirements and authorization boundaries.
+- [x] Compare the [linked-value refinement](evaluations/reports/linked-values.md) with the original 1.1.3 candidate in fresh installed profiles. Confirm coordinator reads, replay both gallery entry points against submitted tests, and separately score downstream safeguards, legitimate exceptions and a routine edit. No primary gain measured.
+- [x] Select the tested 44-word refinement for [1.1.3](evaluations/reports/v1.1.3.md). Keep the alternate ending experimental.
+- [ ] Check larger interacting changes in use. Repeat the coverage comparison on fresh projects, keep the compatibility and routine controls, and revisit the extra wording if the benefit fails to repeat.

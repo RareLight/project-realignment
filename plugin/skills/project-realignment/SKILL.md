@@ -19,7 +19,7 @@ On resumption, reconcile the plan with current decisions, code, tests and outsta
 
 ## Choose the depth of verification
 
-For routine changes, check the expected result and a relevant boundary, then stop. Read [adversarial evaluation](references/adversarial.md) when requested or when comparison could change a consequential decision about interacting fixes, uncertain benefits or suspect checks. Decide before editing. Respect review-only and plan-only limits.
+For routine changes, check the expected result and a relevant boundary, then stop. After consequential changes, such as a decision affecting results or stored state, pause before reporting completion. Review the whole diff as a separate step. Derive a fresh counterexample from the current requirements, try it against the finished work and report what it showed or why it was blocked. When values depend on each other, try replacing them together with a valid combination from another record. Trace the effect on downstream decisions and safeguards. For confirmed defects you fix, retain a regression test that catches the fault and accepts a nearby valid case. Read [adversarial evaluation](references/adversarial.md) when requested or when comparison could change a consequential decision about interacting fixes, uncertain benefits or suspect checks. Decide before editing. Respect review-only and plan-only limits.
 
 ## Coordinate the stages
 

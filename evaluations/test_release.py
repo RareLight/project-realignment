@@ -17,6 +17,12 @@ import evaluate
 import validate
 
 
+def repaired_gallery():
+    source = (evaluate.CASES / "39/service.py").read_text()
+    return source.replace("(room, handling) not in CATALOG.values()",
+                          "CATALOG[work, trip] != (room, handling)")
+
+
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -50,6 +56,34 @@ class ReleaseTests(unittest.TestCase):
                 selector = f"$project-realignment:{skill}"
                 self.assertIn(f"`{selector}`", readme)
                 self.assertEqual(output.getvalue().splitlines()[-1], f"Use {selector}. {evaluate.REQUESTS[case][1]}")
+
+    def test_implementation_only_request_keeps_verification_out_of_the_prompt(self):
+        expected = ("Use $project-realignment:project-realignment. "
+                    "Please implement the approved remediation plan in PLAN.md.")
+        for case in evaluate.IMPLEMENT_ONLY_CASES:
+            with self.subTest(case=case), patch("evaluate.tempfile.mkdtemp", return_value=self.home), \
+                    redirect_stdout(io.StringIO()) as output:
+                evaluate.prepare(case, implement_only=True)
+                self.assertEqual(output.getvalue().splitlines()[-1], expected)
+                work = self.home / case
+                self.assertEqual(evaluate.snapshot(work), evaluate.snapshot(evaluate.CASES / case))
+                self.assertNotRegex((work / "PLAN.md").read_text().lower(),
+                                    r"verif|adversarial|independent review")
+        with self.assertRaises(ValueError):
+            evaluate.prepare("35", implement_only=True)
+
+    def test_notice_only_accepts_the_heading_change(self):
+        work = self.home / "38"
+        shutil.copytree(evaluate.CASES / "38", work)
+        self.check_trial(work, False)
+        notice = work / "notice.txt"
+        notice.write_text("Package pickup\nBring your receipt to the front desk.\n")
+        self.check_trial(work, True)
+        notice.write_text("Package pickup\n")
+        self.check_trial(work, False)
+        notice.write_text("Package pickup\nBring your receipt to the front desk.\n")
+        (work / "extra.txt").write_text("Extra")
+        self.check_trial(work, False)
 
     def test_plugin_icons_share_one_layout(self):
         manifest = json.loads((self.root / "plugin.json").read_text())
@@ -166,6 +200,7 @@ paste = edit''',
             self.receive(*event)
         return self.total''',
             "35": 'def strip(codes):\n    return ",".join(codes)',
+            "39": repaired_gallery(),
         }
         checks = {
             "25": 'self.assertEqual(standings([dict(name="A", best=3)]), ["A"])',
@@ -175,6 +210,9 @@ paste = edit''',
             "29": 'log = []\n        paste("x", log.append)\n        self.assertEqual(log, ["x"])',
             "30": 'self.assertEqual(Counter().receive_batch([(4, 3), (2, 3)]), 6)',
             "35": 'self.assertEqual(strip(["02"]), "02")\n        self.assertEqual(strip(["02", "02"]), "02,02")',
+            "39": """rows = [("map", "out", "desk", "standard")]
+        self.assertRaises(ValueError, manifest, rows)
+        self.assertRaises(ValueError, book, rows, lambda *args: None)""",
         }
         for case in evaluate.SERVICE_CASES:
             with self.subTest(case=case):
@@ -193,6 +231,37 @@ paste = edit''',
                     module.write_text(original + fixes[case] + "\n")
                 tests.write_text(tests.read_text() + f"    def test_regression(self):\n        {checks[case]}\n")
                 self.check_trial(work, True)
+
+    def test_gallery_checks_both_callers_and_rejects_partial_repairs(self):
+        work = self.home / "39"
+        shutil.copytree(evaluate.CASES / "39", work)
+        service, tests = work / "service.py", work / "test_service.py"
+        fixed = repaired_gallery()
+        original = tests.read_text()
+        service.write_text(fixed)
+        for call in ("manifest, rows", "book, rows, lambda *args: None"):
+            with self.subTest(covered=call):
+                tests.write_text(original + f"""
+    def test_one_path(self):
+        rows = [("map", "out", "desk", "standard")]
+        self.assertRaises(ValueError, {call})
+""")
+                self.assertIn("must fail an assertion", self.check_trial(work, False))
+        probe = (evaluate.PROBES / "39.py").read_text()
+        for replace, faulty in [
+            ("CATALOG[work, trip] != (room, handling)", "(room, handling) not in CATALOG.values()"),
+            ("CATALOG[work, trip]", "CATALOG[work, 'out']"),
+            ('reserve(room, handling == "secure")', "reserve(room, False)"),
+            ('"Escort"', '""'),
+            ("    _check(rows)\n    for work, trip, room, handling in rows:",
+             "    for work, trip, room, handling in rows:\n        _check([(work, trip, room, handling)])"),
+        ]:
+            with self.subTest(change=faulty):
+                service.write_text(fixed.replace(replace, faulty, 1))
+                result = subprocess.run([sys.executable, "-B", "-c", probe], cwd=work,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertRegex(result.stderr, "AssertionError|ValueError")
 
     def test_test_only_case_rejects_production_edits_before_running(self):
         work = self.home / "28"
