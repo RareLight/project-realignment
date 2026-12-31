@@ -1,54 +1,46 @@
 # Contributing to Project Realignment
 
-Start with a concrete review that went wrong. A good issue includes a short request, the relevant project constraint, what Codex did, and the decision you expected. Include the plugin version and whether you selected a skill explicitly. Remove secrets, private code, personal paths and identifying data.
+Did a review miss something? Send a short request, the project constraint, what Codex did and what you expected. Include the plugin version and whether you selected a skill. Remove private code, secrets, personal paths and identifying details.
 
 ## Engineering principles
 
-- **Start with the user's workflow.** Distinguish an actual commitment from behavior inherited from a previous implementation. Code, tests and documentation can share the same mistaken assumption.
-- **Demonstrate the cost.** Trace a realistic failure or future change. Compare keeping the design, making a local fix and consolidating responsibilities. Include migration, compatibility, maintenance and verification costs.
-- **Protect necessary complexity.** Explain what a proposed removal would lose. Unexplained mechanisms need investigation. Missing structure can be as costly as excessive abstraction.
-- **Respect the scope of the request.** Review read-only by default. Agreement about product behavior does not authorize edits. Keep unrelated changes separate.
-- **Define success before changing anything.** Identify a check that could prove the recommendation wrong. Report actual observations, unresolved decisions and verification gaps.
+- What does the user still need? Code, tests and documentation can all agree on the wrong answer.
+- What would break or get harder to maintain? Compare leaving things alone, fixing the immediate problem and combining responsibilities. Include migration, compatibility and testing costs.
+- What would we lose by simplifying? Investigate unfamiliar code before removing it. Look for missing structure too.
+- What could prove us wrong? Define that check up front. Report what you saw, what you couldn’t verify and what still needs a decision.
+
+Keep reviews read-only until the user authorizes edits. Agreeing on a requirement doesn’t grant that permission.
 
 ## Where changes belong
 
-| Path | Responsibility |
-| --- | --- |
-| [Marketplace](.agents/plugins/marketplace.json) | Registers the installable directory relative to the repository root |
-| [Plugin manifest](plugin/plugin.json) | Stable identity, version, display text and starter prompts |
-| [Artwork](plugin/assets/light.svg) | Light and dark SVGs with matching 512 × 512 PNG exports |
-| `plugin/skills/<name>/` | One skill's `SKILL.md`, optional references and `agents/openai.yaml` |
-| [Evaluations](evaluations/README.md) | Fixtures, evaluation runner, scoring guide, release checks and reports |
-| [Changelog](CHANGELOG.md) | Changes users and maintainers need to know about |
+Codex installs only `plugin/`. Edit the source checkout and keep runtime links inside the package. Reinstalling replaces the cache.
 
-Codex copies only `plugin/`. Keep runtime links inside it. Edit the source files in this checkout. Local Codex cache files are replaced during installation.
+- [Local registration](.agents/plugins/marketplace.json), [manifest](plugin/plugin.json) and [artwork](plugin/assets/light.svg) cover identity, version, starter prompts and icons. Match both SVGs to their 512 × 512 PNGs.
+- The coordinator selects stages, handles permissions and handoffs, and writes the final report. Each specialist in `plugin/skills/<name>/` must also work independently. Keep its `SKILL.md`, references and `agents/openai.yaml` together.
 
 ## Style requirements
 
-- Write direct, concrete instructions. State the decision a reviewer must make, the evidence to examine and the condition for stopping. Avoid generic expertise claims, exhaustive checklists and arbitrary quotas.
-- Put activation criteria in the skill description. Separate adjacent use cases with a specific example when they overlap. Use lowercase, hyphenated IDs without a publisher prefix. Match each skill folder to its `name` and keep published selectors stable.
-- Keep stage selection, authorization, handoffs and the final report in the coordinator. Put specialist reasoning in the skill that owns it. Each specialist must still work independently.
-- Favor a short revision to an existing instruction over a new section. Explain meaningful prompt growth in the pull request. Word counts help spot drift and carry no hard budget.
-- Keep interview questions concrete and easy to answer. Put one decision in each item and show the tradeoff briefly. Test both the opening and what happens after a correction. Keep question counts flexible.
-- Use plain Markdown, descriptive relative links, UTF-8 and LF line endings. Keep YAML metadata and user-facing names consistent. Use runnable examples with synthetic data.
-- Keep evaluation tooling compatible with Python 3.9+. Use four-space indentation, descriptive names and standard-library facilities where practical. Keep checks local and isolate writable tests in temporary copies.
+Describe when to use each skill. Give an example where two overlap. State the decision, evidence and stopping point. Prefer a small edit over a longer checklist. Ask one concrete question at a time with a brief tradeoff. Let the answers determine how many questions you need.
+
+Match skill names to folders. Use lowercase, hyphenated IDs without a publisher prefix. Keep YAML and display names consistent. Use UTF-8, LF, plain Markdown, relative links and runnable examples with synthetic data.
+
+Keep evaluation code compatible with Python 3.9+. Use four spaces, descriptive names and the standard library where practical. Run checks locally and isolate writes in temporary copies.
 
 ## Submit a change
 
-1. Fork the repository, clone your fork and create a focused branch from `main`.
-2. Reproduce the problem. For a prompt change, add or adapt a small case that distinguishes the intended judgment from a plausible mistake. Keep the answer key outside the fixture.
-3. Make the smallest change that resolves the issue. Preserve the documented user-facing behavior and existing IDs unless a migration is part of the proposal.
-4. Follow the [validation guide](evaluations/README.md). Run the relevant activation or behavior cases in fresh sessions. Inspect the diff for accidental fixture edits and private data. Keep scratch output under `evaluations/runs/` or outside the checkout.
-5. Open a pull request describing the problem, tradeoffs, evidence before and after, changed prompt lengths and checks you could not run. Include an anonymized reproduction for any remaining failure.
+1. Fork, clone and branch from `main`. Reproduce the problem. For prompt changes, add a case that distinguishes good judgment from a plausible mistake. Keep the answer key outside the fixture.
+2. Make the smallest fix. Preserve published selectors and behavior unless you’re proposing a migration. Keep unrelated edits separate.
+3. Follow the [validation guide](evaluations/README.md). Test relevant cases in fresh sessions, including the opening and responses to corrections. Keep scratch files in `evaluations/runs/` or outside the checkout.
+4. Check the diff for private data and unintended fixture changes. In the pull request, explain tradeoffs, before-and-after results, prompt length changes and skipped checks. Include an anonymized example of any remaining failure.
 
 ## Prepare a release
 
-Use one version for the plugin. Change the [manifest](plugin/plugin.json) and add the matching heading at the top of the [changelog](CHANGELOG.md). Use a patch increment for compatible fixes, a minor increment for new capabilities and a major increment for incompatible workflows. When changing a published prompt, bump the version before running release validation so the previous count record stays intact.
+Update the [manifest](plugin/plugin.json), README and top [changelog](CHANGELOG.md) entry together. Use a patch for compatible fixes, minor for new features and major for incompatible workflows. For a published prompt change, bump the version before validation to preserve prior counts. Documentation outside the package can keep the current version.
 
-Run the release checks in a clean checkout, install the candidate and compare the installed files. Once the content is final, record the word counts and save a reviewed evaluation report. Preserve earlier reports and distinguish the first result from any retest. Documentation-only changes outside the installed package can use the current version.
+Run release checks in a clean checkout. Install the candidate and compare the files. Record final word counts and a reviewed evaluation report. Explain significant growth without imposing a quota. Preserve earlier reports and distinguish first results from retests.
 
 ## Automatic marketplace publication
 
-Increase `version` in [plugin.json](plugin/plugin.json) and update the README and changelog in the same push to `main`. Once the package checks pass, GitHub Actions publishes that commit’s `plugin/` directory and updates the marketplace link. The marketplace then creates a GitHub Release with an installable ZIP. Pull requests and unchanged versions skip automatic publication.
+When a higher version passes checks on `main`, GitHub Actions copies that commit’s `plugin/` directory to the marketplace and updates the version link. The marketplace publishes a GitHub Release with an installable ZIP. Pull requests and unchanged versions skip publication.
 
-For recovery, run the package workflow manually on `main`. It revalidates the current commit and publishes only a newer version. See [marketplace maintenance](https://github.com/RareLight/plugin-marketplace#maintenance) for release retries and deploy key rotation.
+If publication fails, rerun the package workflow on `main`. It rechecks the current commit and publishes only a newer version. See [marketplace maintenance](https://github.com/RareLight/plugin-marketplace#maintenance) for ZIP retries and deploy key rotation.

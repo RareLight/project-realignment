@@ -1,28 +1,57 @@
 # Project Realignment
 
-**[1.2.0](https://github.com/RareLight/plugin-marketplace/releases/tag/project-realignment-v1.2.0)** · [Download ZIP](https://github.com/RareLight/plugin-marketplace/releases/download/project-realignment-v1.2.0/project-realignment-v1.2.0.zip) · [Evaluation report](evaluations/reports/repository-hygiene.md)
+Project Realignment is a plugin for ChatGPT and Codex that helps you review a software project. What do we still need? Where have we made things unnecessarily complicated? What’s worth fixing first?
 
-Project Realignment reviews project scope, architecture and code. It helps you decide which requirements still matter, where complexity has accumulated and which changes are worth making. When fixes interact or existing tests could miss a defect, the coordinator can use [adversarial testing](#when-to-compare-alternatives) to compare alternatives and catch regressions.
+You can start with a few questions about the project or go straight to a design decision or a patch. You get recommendations in priority order and a way to check whether the changes helped. **Your files stay as they are until you ask for changes.**
 
-**A general review is read-only.** It starts with a short discussion about what the project needs to support. Your answers shape the prioritized plan you get in chat. Implementation starts only when you explicitly request it. A healthy project can come back with no recommended changes.
+[Version 1.2.0](https://github.com/RareLight/plugin-marketplace/releases/tag/project-realignment-v1.2.0) · [Download ZIP](https://github.com/RareLight/plugin-marketplace/releases/download/project-realignment-v1.2.0/project-realignment-v1.2.0.zip) · [Install](#install) · [Evaluation results](evaluations/reports/repository-hygiene.md)
 
-**New in 1.2.0 · Repository hygiene.** General reviews briefly check the layout, tracked files and ignore rules. After substantial implementation the check covers clutter introduced by that work. A focused review skips unrelated cleanup. The [hygiene guide](plugin/skills/project-realignment/references/hygiene.md) loads when requested or when there is a material concern.
+## Try a review
 
-> Review repository hygiene. Check what a fresh checkout would contain and whether our build outputs belong in Git. Recommendations only.
+> We’ve added quite a bit to this project since I started it. Do we still need all of it? Have a look at the code and the original plan. Let’s talk through anything that’s unclear before you recommend changes.
 
-If cleanup would help and you have left the decision open, the coordinator offers recommendations, cleanup of the named items, or skipping. Explicit read-only instructions and prior decisions take precedence. The coordinator should preserve intentional layouts, user work, fixtures and history.
+Or start with one specific concern.
 
-[Install](#install) · [Choose a review](#choose-a-review) · [Contribute](CONTRIBUTING.md) · [Validate](evaluations/README.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
+> We added retries in the app and in the network client. How many times could one refresh actually hit the server? We agreed to a maximum of three. Review only.
+
+For a review without a follow-up discussion, add “No questions. Tell me what you had to assume.”
+
+## Choose a review
+
+| What do you want to know? | Skill | Codex selector |
+| --- | --- | --- |
+| Where should we start? Can we pick up an existing plan? | [Project Realignment](plugin/skills/project-realignment/SKILL.md) | `$project-realignment:project-realignment` |
+| Which requirements still apply? What are the exceptions? | [Domain & Scope](plugin/skills/invariant-scope-review/SKILL.md) | `$project-realignment:invariant-scope-review` |
+| Would replacing this code with a library actually simplify maintenance? | [Architecture Review](plugin/skills/architecture-review/SKILL.md) | `$project-realignment:architecture-review` |
+| What could this change break? Would our tests catch it? | [Code Review](plugin/skills/code-review/SKILL.md) | `$project-realignment:code-review` |
+
+## Working from a plan
+
+The main Project Realignment skill coordinates the review and can implement an agreed plan. Tell it how far to go.
+
+> Implement step 1 of PLAN.md. Leave the public API alone. Run the tests and show me whether the change helped. Hold off on the other steps.
+
+After a consequential change, the coordinator reviews the full diff and tries a fresh counterexample in the same session. For instance, an export can have the right row count even if a duplicate replaced a missing record. The review should tell you what was actually checked and what’s still uncertain.
+
+### When to compare alternatives
+
+> We changed the grouping and added an index at the same time. Reports are twice as fast. How much of that improvement came from the index? Is it worth keeping?
+
+With access to your project tools, the coordinator can [compare alternatives](plugin/skills/project-realignment/references/adversarial.md) by running the same workload with and without the index, keeping the grouping change in both.
+
+### Repository hygiene
+
+> Would this build from a fresh checkout? Please check what we’re tracking and whether .gitignore is hiding anything we need. Recommendations only.
+
+A general review includes a quick [repository check](plugin/skills/project-realignment/references/hygiene.md). After substantial changes, the coordinator also checks for clutter the work introduced. You can ask for recommendations, approve specific cleanup or skip it. Focused reviews stay on topic.
 
 ## Install
 
-Upgrading from 0.x? Follow the [migration steps](#moving-from-0x) first.
-
-For ChatGPT, see the [RareLight marketplace](https://github.com/RareLight/plugin-marketplace#readme). For Codex, choose one installation method below. Both use Git and a Codex CLI with `codex plugin` support. This skills-only plugin needs no separate runtime.
+For ChatGPT, follow the [RareLight marketplace instructions](https://github.com/RareLight/plugin-marketplace#chatgpt-desktop). For Codex, use Git and a CLI with `codex plugin` support. The plugin needs no separate runtime. [Upgrading from 0.x?](#moving-from-0x)
 
 ### Published version
 
-Add the shared marketplace once, then install Project Realignment.
+If you’ve already added the RareLight marketplace, start with the second line.
 
 ```sh
 codex plugin marketplace add RareLight/plugin-marketplace
@@ -30,11 +59,11 @@ codex plugin add project-realignment@rarelight
 codex plugin list --marketplace rarelight --json
 ```
 
-Check that `project-realignment@rarelight` is installed and enabled. Open a fresh Codex chat in the project you want to review and select **Project Realignment**.
+Check that Project Realignment is enabled, then open a new chat in the project you want to review.
 
 ### Local development
 
-To test changes from source, register a checkout as its own marketplace.
+To try changes from a source checkout, register it separately. Keep the checkout in place or register its new path if you move it.
 
 ```sh
 git clone https://github.com/RareLight/project-realignment.git
@@ -44,86 +73,24 @@ codex plugin add project-realignment@project-realignment-local
 codex plugin list --marketplace project-realignment-local --json
 ```
 
-Check that `project-realignment@project-realignment-local` is installed and enabled. Keep the checkout in place and open a fresh Codex chat. If you move the checkout, register it again from the new location.
-
 ### Moving from 0.x
 
-Version 1.0.0 changed the plugin ID, the checkout marketplace ID and all four skill IDs. The display names stayed the same.
+Version 1.0 changed the plugin ID, local marketplace ID and all four skill IDs. The display names stayed the same.
 
-1. Before updating, find your old Project Realignment entry with `codex plugin list --json`. Run `codex plugin remove PLUGIN@MARKETPLACE` using that entry’s full ID.
-2. For a local checkout, use `codex plugin marketplace list` to identify the old checkout catalog. Remove just that registration with `codex plugin marketplace remove NAME`, pull the update and repeat the three Codex commands under [Local development](#local-development). For the shared RareLight catalog, run `codex plugin marketplace upgrade rarelight` and `codex plugin add project-realignment@rarelight`.
-3. Update saved prompts and automations using the selectors below. Start a fresh chat.
-
-## Try a review
-
-Invoke **Project Realignment** on its own for a guided review. After inspecting the project, the coordinator summarizes its understanding and pauses for your input. Expect one question if the scope is clear, or a short round of two to four decisions. For example, a review of a library app might start here.
-
-> **Does the export still need to work offline?** The local reader keeps a complete scan available when the catalog service is down.
-
-You can confirm several answers together, correct an assumption, explore one exception or say “continue with what we know.” Unresolved choices stay conditional. Returning reviews reuse confirmed decisions. Focused code and design reviews and verification of an agreed plan skip the general interview. For a single response, add “No questions. State your assumptions.”
-
-You can also start with one workflow you know well. For example, a team has added retries in a network client and again in the calling application. Each layer looks reasonable on its own. Together, they might make nine requests against a three-request budget.
-
-> Review our refresh workflow from the user action through the provider call. Check which retry guarantees we actually need. Rank the smallest worthwhile changes and tell me how to verify them. Keep this read-only.
-
-The coordinator can clarify requirements, trace the design, plan remediation, implement authorized changes, and verify the outcome. It skips stages you've already settled. It should explain what to preserve, which decisions need your input, and how to check whether a change helped.
-
-During implementation, the coordinator looks for work each change makes obsolete. It then reviews the combined changes against the original baseline. Code Review checks when prior results remain valid, what happens to saved state on failure and whether tests catch plausible errors even when totals still match. A test excerpt can show that an assertion exists. If coverage is uncertain, ask what to verify before requesting a new test.
-
-## When to compare alternatives
-
-The coordinator chooses how much verification to do based on the decision at stake. These examples illustrate the difference.
-
-| Request | What to expect |
-| --- | --- |
-| “Verify the new sign title. Keep the return instructions unchanged.” | A focused check of both lines is enough. |
-| “Grouping and an index together halved report time. Are both worth keeping?” | The coordinator can automatically compare grouping alone with grouping plus the index under the same workload. That isolates the benefit of maintaining the index. |
-
-You can also request [adversarial evaluation](plugin/skills/project-realignment/references/adversarial.md) explicitly. This is useful when a passing test could hide a defect.
-
-```text
-$project-realignment:project-realignment
-Run an adversarial review of our export changes. Compare the baseline
-and candidate using synthetic data. Verify the imported records, including
-duplicates and leading zeros. Stay read-only and report any untested claims.
-```
-
-For authorized implementation, the coordinator can fix the demonstrated cause, keep a regression test and repeat nearby checks. If results vary, it can bound repeated trials and reserve unseen cases for a final check. The host supplies the tools and permissions. A request for a plan or review alone leaves the project unchanged.
-
-## Choose a review
-
-| Choose this skill | Codex selector | When you want to know |
-| --- | --- | --- |
-| [Project Realignment](plugin/skills/project-realignment/SKILL.md) | `$project-realignment:project-realignment` | What should we tackle first across scope, architecture, and code? |
-| [Domain & Scope](plugin/skills/invariant-scope-review/SKILL.md) | `$project-realignment:invariant-scope-review` | What must the product support? Which assumptions are unconfirmed? |
-| [Architecture Review](plugin/skills/architecture-review/SKILL.md) | `$project-realignment:architecture-review` | Would a simpler design reduce the cost of future changes? |
-| [Code Review](plugin/skills/code-review/SKILL.md) | `$project-realignment:code-review` | What could break in this implementation or patch? Which tests are missing? |
-
-**Considering a dependency?** Ask Architecture Review what code a library could retire, what your team would still own and what evidence would justify switching. It checks project health separately from whether the library preserves required behavior. A small, stable local rule may be cheaper to keep.
-
-**Resuming a plan?** Select the coordinator explicitly. In [1.1.0 activation testing](evaluations/reports/v1.1.0.md#routing-and-refinement), Codex handled the request to resume remediation as a direct coding task and skipped the coordinator. Give it the plan and the precise boundary for edits.
-
-```text
-$project-realignment:project-realignment
-Implement only step 1 of PLAN.md. Preserve the public API, run the regression
-tests, and verify the expected improvement. Leave other steps untouched.
-```
+1. Find the old ID with `codex plugin list --json`. Before upgrading, run `codex plugin remove PLUGIN@MARKETPLACE` with that ID.
+2. For a local installation, find the old registration with `codex plugin marketplace list`, remove it with `codex plugin marketplace remove NAME`, pull the update and repeat the [local Codex commands](#local-development). For the shared marketplace, follow the update instructions below.
+3. Replace the old selectors in saved prompts and automations with the [current ones](#choose-a-review).
 
 ## Update or remove
 
-Use the same source you installed from. Open a fresh chat after updating.
+To update, run `codex plugin marketplace upgrade rarelight` or, in a local checkout, `git pull --ff-only`. Repeat the corresponding `codex plugin add` command and open a new chat.
 
-| Source | Update | Remove |
-| --- | --- | --- |
-| Shared marketplace | Run `codex plugin marketplace upgrade rarelight`, then `codex plugin add project-realignment@rarelight`. | `codex plugin remove project-realignment@rarelight` |
-| Local development | In the checkout, run `git pull --ff-only`, then `codex plugin add project-realignment@project-realignment-local`. | `codex plugin remove project-realignment@project-realignment-local` |
-
-Removal leaves your checkout intact. If you no longer need its local catalog, run `codex plugin marketplace remove project-realignment-local`.
+To remove the plugin, run `codex plugin remove project-realignment@rarelight` or `codex plugin remove project-realignment@project-realignment-local`. You can remove the local registration with `codex plugin marketplace remove project-realignment-local`. Your checkout stays in place.
 
 ## Contribute
 
-See the [engineering principles and style guide](CONTRIBUTING.md) and [validation instructions](evaluations/README.md). Reports of incorrect skill selection, unnecessary rewrites, and missed constraints are especially helpful. Share a small anonymized example and the outcome you expected.
+[Contributing](CONTRIBUTING.md) · [Testing](evaluations/README.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
 
 ## License
 
-Copyright © 2026 RareLight. Licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`).
+Copyright © 2026 RareLight. [GNU AGPL v3 only](LICENSE).

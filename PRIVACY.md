@@ -1,17 +1,15 @@
 # Project Realignment privacy policy
 
-Project Realignment is a set of review instructions for AI assistants. RareLight, the project maintainer, collects no personal data or telemetry through the plugin. The plugin has no publisher-operated server, analytics, account system or payment flow.
+RareLight collects no personal data or telemetry through Project Realignment. The plugin consists of review instructions. RareLight runs no server, analytics, accounts or payments for it and has no usage records to share, retain or delete.
 
 ## When you run a review
 
-Your assistant uses the context you provide and the tools and permissions available in your session. Depending on the task, it may read project files, diffs, tests, documentation and relevant history. The plugin provides no mechanism to send that material to RareLight. RareLight has no plugin usage records to share, retain or delete.
+Your assistant may read files, diffs, tests, documentation and project history within your session’s permissions. The plugin has no way to send these to RareLight.
 
-Your assistant and any connected services process data under their own policies and your account or workspace settings. Review their permissions and retention controls before sharing private material. For ChatGPT and Codex, see [OpenAI’s privacy policy](https://openai.com/policies/privacy-policy/). Follow your organization’s rules for working with source code and keep credentials out of examples.
+Your assistant and connected services have their own policies. Check your workspace permissions and retention settings, follow your organization’s rules and keep credentials out of examples. See [OpenAI’s privacy policy](https://openai.com/policies/privacy-policy/) for ChatGPT and Codex.
 
 ## When you ask for help
 
-[GitHub Issues](https://github.com/RareLight/project-realignment/issues) is public. If you choose to file an issue, your GitHub username and anything you post may be visible to maintainers and anyone else. Maintainers use reports to answer questions and investigate problems. Use a small, anonymized example. Omit private code, personal details, secrets and raw chat logs.
+[GitHub Issues](https://github.com/RareLight/project-realignment/issues) is public. Your username and posts may remain visible indefinitely, even after an issue closes. We use reports to investigate problems and answer questions, including questions about this policy. Share a small, anonymized example. Leave out personal details, private code, secrets and chat logs.
 
-Public reports can remain visible indefinitely, including after an issue closes. You can edit your posts, delete your comments where available, or ask a maintainer for help in the issue without repeating sensitive details. For account or data removal requests, use [GitHub Support](https://support.github.com/). See [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) for how GitHub handles data.
-
-For questions about this policy, open a [project issue](https://github.com/RareLight/project-realignment/issues) without including personal information.
+You can edit posts, delete comments where available or ask a maintainer for help without repeating sensitive details. For account or data removal, contact [GitHub Support](https://support.github.com/). See [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
